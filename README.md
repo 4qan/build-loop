@@ -46,6 +46,26 @@ Nothing happens just because it is installed. There are two ways to start it:
 
 A short reminder runs next to each message to bring the loop in when you asked for it. It never blocks anything.
 
+## Bring your own skills
+
+The loop knows two jobs that go better with a skill you trust, and you choose the skill:
+
+| Job | When it happens |
+|---|---|
+| Design | On the screens you are shown before the build, and again on the built ones |
+| Writing | On guides, READMEs and release notes, before QA |
+
+Write your choice in `~/.claude/build-loop-skills.md`. It counts in every project, and changing a skill means changing one line:
+
+```
+| Job | Skills |
+|---|---|
+| Design | `my-design-skill` |
+| Writing | `my-writing-skill` |
+```
+
+Without that file, Claude picks the installed skill that fits best, or does the check itself. Small changes skip both jobs.
+
 ## How it differs from other harnesses
 
 I compared it rule by rule with [Superpowers](https://github.com/obra/superpowers), GSD, [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) and Anthropic's feature-dev plugin, and most of the structure follows what they already do. [WHY.md](WHY.md) has the full comparison and the reason behind each rule.
@@ -65,7 +85,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
-- The medium size and version 1.5's rules have been tried on made-up cases, and not yet on a real change.
+- The medium size, version 1.5's rules and the design and writing checks have been tried on made-up cases, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.
 - Whether it should ever block Claude, for example from calling something done while tests fail. For now it only reminds.
 

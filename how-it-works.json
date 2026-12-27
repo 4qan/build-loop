@@ -41,7 +41,7 @@
   },
   {
    "id": "bug",
-   "label": "A bug goes straight to its cause"
+   "label": "Claude, looking closely"
   },
   {
    "id": "workers",
@@ -64,6 +64,7 @@
   "decide",
   "brief",
   "builder",
+  "looks",
   "qa",
   "judge",
   "golive",
@@ -95,7 +96,7 @@
    "icon": "edit",
    "label": "Show it first",
    "sublabel": "and raise objections",
-   "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out."
+   "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out. Your own design skills check them before you see them."
   },
   {
    "id": "cause",
@@ -131,6 +132,15 @@
    "label": "Builder",
    "sublabel": "code, tests, documents",
    "detail": "Writes the code, its tests, and the feature's document in the same change. A change without its document is not finished."
+  },
+  {
+   "id": "looks",
+   "lane": "bug",
+   "type": "backend",
+   "icon": "search",
+   "label": "Check the look",
+   "sublabel": "with your own skills",
+   "detail": "For a medium or full change. The skills you chose check the design of the built screens, and the writing in guides, READMEs and release notes. The screens you agreed on stay as they are."
   },
   {
    "id": "qa",
@@ -261,8 +271,15 @@
   {
    "id": "e6",
    "from": "builder",
-   "to": "qa",
+   "to": "looks",
    "label": "running copy",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e22",
+   "from": "looks",
+   "to": "qa",
+   "label": "looks right",
    "variant": "emphasis"
   },
   {

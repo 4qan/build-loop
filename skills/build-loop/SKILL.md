@@ -70,7 +70,7 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Measure.** Write down how it is now (seconds, steps, clicks, or a picture) and what better means. Measure the same way at the end. When only a real run gives a true number, use the records of past runs, and ask before starting a new one.
 
-**Show.** For something new, show the whole flow from end to end. For a change to what exists, show only what changes, in its place in the flow. Audit screens with the user's design skills (`impeccable:impeccable` and `deslop-ui` where installed) until nothing is left to fix. Then get their yes. Ask open product decisions one at a time.
+**Show.** For something new, show the whole flow from end to end. For a change to what exists, show only what changes, in its place in the flow. Do the design job (see Skills for a job) on screens until nothing is left to fix. Then get their yes. Ask open product decisions one at a time.
 
 **Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work.
 
@@ -85,6 +85,10 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Try to break the promise.** Only when the brief has "Must never happen" lines. Each line gets a test that tries to make it happen by every way in, not only the one people see: calling the code directly, twice at once, after an interruption, and, where an AI or a script does the work, with the tools it really has. Do this only in a copy where everything outside is a stand-in. See each test fail with the protection taken out, or it proves nothing. Run these yourself: QA uses the product as a person and will not see them.
 
+**Check the look and the words.** After the build and before QA, for every change that is not small:
+- When it shows on a screen, do the design job on what changed, in the running copy. The screens the user said yes to stand: fix what differs from them or looks broken, and bring any other idea to the user at the end.
+- When it adds or changes a page people read (a guide, a README, release notes), do the writing job on it. Buttons, labels and messages belong to the design job.
+
 **Review the code.** Only for a full change, while QA works. Someone who did not write it reads the change against the brief: `/code-review` where it is installed and the project uses git, otherwise a `general-purpose` agent with the brief and the old and new files. It looks for what is wrong, missing from the brief, or more complicated than it needs to be, and runs no tests again. What it finds is sorted like everything else.
 
 **QA.** Start a running copy with practice data in which nothing can reach the outside world: sending, paying and signing in go to a stand-in. The tester never opens the code. Give it:
@@ -95,7 +99,7 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 Beyond small edits, skip QA only when nothing a person sees or does has changed and saved data keeps its shape.
 
-**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything QA reports. This table decides, also when a check in the brief failed:
+**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything the look and words check and QA report. This table decides, also when a check in the brief failed:
 
 | The problem | What you do |
 |---|---|
@@ -132,6 +136,19 @@ Then the loop's own log, when there is a `LOG.md` in the folder of this package,
 | Finding files or listing things | `Explore`, started on the spot | Haiku, low |
 
 Start other workers on the spot. Define a new agent only after the same instructions have been written several times. Redo a weak result once, one model up. One builder at a time per set of files.
+
+## Skills for a job
+
+The loop names the job. The user's own list, `~/.claude/build-loop-skills.md`, names the skills for it, so they can swap one without touching the loop.
+
+| Job | Done at |
+|---|---|
+| **Design** | Show, and Check the look and the words |
+| **Writing** | Check the look and the words |
+
+- Use every skill listed for the job, in that order. When two disagree, the project's own design rules decide, then the first one listed.
+- When there is no list, or a listed skill is not installed, use the installed one whose description fits best, or do the check yourself. Tell the user in one line when a listed one was missing.
+- A skill does its job inside the step it is called from. The brief sets the scope, the answers to its questions come from the brief, and it adds no files of its own to the project.
 
 ## The record
 

@@ -1,5 +1,10 @@
 # Changes
 
+## 1.7, 2026-12-27: bring your own skills
+- You choose which skills check the design and the writing, in one file that counts in every project. The loop used to carry two fixed names.
+- Built screens get a design check before QA. Before, only the drawings did.
+- Guides, READMEs and release notes get a writing check.
+
 ## 1.6, 2026-12-27: first public version
 - Added a license, this list and steps for releasing.
 - The maintainer's own notes stay out of the package, and the loop works without them.

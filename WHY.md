@@ -20,6 +20,8 @@ Background for changing the loop. Nothing reads this at run time. Researched 202
 | Three sizes: small, medium, full | Job Desk, 2026-12-27: a menu change got the full treatment and took 78 minutes. The numbers (5 checks, one QA pass) are judgment | First-hand, once |
 | A fault is sorted by who caused it and whether it matters | Same build: 31 minutes on four small faults, one of them from the change. The fix for an old one added the most complicated code | First-hand, once |
 | Related tests while building, the full set once | Same build: 51 of 78 minutes were spent waiting on tests. 15 full runs of one test found no fault in the product that a single run would have missed | First-hand, once |
+| The loop names a job, and the user's own list names the skills for it | The loop carried the names of the author's two design skills, so a swap meant editing the loop for everyone. GSD keeps the same kind of list in its settings. Only the jobs a build has needed are named: design and writing | Shared pattern, new here |
+| The built screen gets a design check, before QA so that QA sees the fixes | 2026-12-27: only the drawings were checked. The builder was not told to look, and QA is told to leave out taste | Found by reading, not yet by a build |
 | Three rounds at most | Judgment | None |
 
 ## How it compares with known harnesses
@@ -48,6 +50,7 @@ Read in their own files on 2026-12-27: Superpowers, Compound Engineering, Anthro
 | Someone else reads the code | Superpowers after every task and at the end. Anthropic's plugin has separate reviewers | For a full change only, since 1.5 |
 | Separate judge | Anthropic: worth its cost only when the task is beyond what the model does reliably alone | None for small, one pass for medium, repeated for full |
 | Written plan between design and code | Superpowers, GSD, Spec Kit | None. Anthropic dropped the splitting into pieces with a newer model and kept the scoping, which is our brief |
+| Outside skills | Superpowers: use any skill with even a 1% chance of fitting. GSD: a list per agent in its settings, a missing one is skipped with a warning. Compound: its own checkers, picked by what the change touches | A list per job, kept by the user and shared by all projects. A missing one is replaced by the closest installed skill, and the user is told. Matching by description alone is the fallback: with many skills installed, Claude Code [leaves out some descriptions](https://code.claude.com/docs/en/skills) |
 | Versions | Git for each change | Git where the project has it, a dated copy where it does not |
 | Strong wording ("you must", tables of excuses) | Superpowers | None: plain rules, a reminder hook, and cases to test them |
 
