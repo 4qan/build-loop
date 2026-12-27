@@ -87,7 +87,14 @@
    "icon": "decision",
    "label": "Sort the request",
    "sublabel": "what kind, how big",
-   "detail": "What kind of request it is, and its size. Claude tells you the size, and what is left out, before it starts. Small: checked in one look. Medium: at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm."
+   "detail": "What kind of request it is, and its size. Claude tells you the size, and what is left out, before it starts. Small: checked in one look. Medium: at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm.",
+   "drilldowns": [
+    {
+     "href": "how-it-works-sorting.html",
+     "label": "Sorting and sizing a request",
+     "diagram_type": "workflow"
+    }
+   ]
   },
   {
    "id": "draw",
@@ -129,9 +136,16 @@
    "lane": "workers",
    "type": "messagebus",
    "icon": "tool",
-   "label": "Builder",
+   "label": "Build it",
    "sublabel": "code, tests, documents",
-   "detail": "Writes the code, its tests, and the feature's document in the same change. A change without its document is not finished. Uses the coding skills you attached to this step."
+   "detail": "The builder writes the code, its tests, and the feature's document in the same change. A change without its document is not finished. Uses the coding skills you attached to this step. In a service outside the project it only reads, unless it was told it may write there.",
+   "drilldowns": [
+    {
+     "href": "how-it-works-building.html",
+     "label": "Building and checking a change",
+     "diagram_type": "workflow"
+    }
+   ]
   },
   {
    "id": "looks",
@@ -149,7 +163,7 @@
    "icon": "eye",
    "label": "QA",
    "sublabel": "never sees the code",
-   "detail": "Uses a running copy like a person would, with made-up data, and compares it with the brief and with the feature's document. Nothing it does can reach the outside world."
+   "detail": "Uses a running copy like a person would, with made-up data, and compares it with the brief and with the feature's document. Nothing it does can reach the outside world. It works with Playwright or the Claude app's browser. When a project names another browser tool, a stand-in tests with that one."
   },
   {
    "id": "judge",
@@ -167,7 +181,7 @@
    "icon": "flag",
    "label": "Go live",
    "sublabel": "with a way back",
-   "detail": "Save a version, switch over when nothing is running, and try the main thing once. Claude asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
+   "detail": "Save a version, switch over when nothing is running, and try the main thing once. Claude asks you first when other people use it, when it cannot be undone, or when saved data changes shape. Before anything changes in a service outside the project, you see what would change there and say yes, unless you already said exactly what to change."
   },
   {
    "id": "result",
@@ -193,7 +207,7 @@
    "icon": "bookmark",
    "label": "Facts and plan",
    "sublabel": "what is true here, what is next",
-   "detail": "Facts: who uses it, how to start a practice copy, how to test it, how it goes live and what must never happen in it. Plan: what waits on you, what is being built, what comes next. Every new chat reads both first."
+   "detail": "Facts: who uses it, how to start a practice copy, how to test it, how it goes live, what must never happen in it, and which connected tool it uses for what. Plan: what waits on you, what is being built, what comes next. Every new chat reads both first."
   },
   {
    "id": "features",
@@ -381,7 +395,8 @@
     "How a request is sorted, sized, built and put live",
     "Who does what: one contact, a builder, a separate QA",
     "Installed once, and quiet until you call it",
-    "Your own list of skills, each attached to a step"
+    "Your own list of skills, each attached to a step",
+    "Works with the tools you have connected"
    ]
   },
   {

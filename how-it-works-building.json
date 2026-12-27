@@ -1,0 +1,370 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Building and checking a change",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "output": "how-it-works-building.html",
+  "feedback_links": false,
+  "parentHref": "how-it-works.html",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "You"
+    },
+    "backend": {
+     "label": "Claude, your contact"
+    },
+    "messagebus": {
+     "label": "Separate worker"
+    },
+    "database": {
+     "label": "Written down"
+    },
+    "security": {
+     "label": "Stuck"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "lanes": [
+  {
+   "id": "you",
+   "label": "You"
+  },
+  {
+   "id": "claude",
+   "label": "Claude, your one contact"
+  },
+  {
+   "id": "care",
+   "label": "Only when needed"
+  },
+  {
+   "id": "workers",
+   "label": "Separate workers"
+  },
+  {
+   "id": "choice",
+   "label": "Written down"
+  },
+  {
+   "id": "ex",
+   "label": "When it does not work",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "pick",
+  "outside",
+  "builder",
+  "check",
+  "qa",
+  "matters",
+  "tests"
+ ],
+ "nodes": [
+  {
+   "id": "pick",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "filter",
+   "label": "Pick skills and tools",
+   "sublabel": "once the brief is ready",
+   "detail": "For a bug, once there is a failing test and the cause. Skills: every listed one whose step and purpose fit. Connected tools, such as a database or an error tracker: one you named comes first, otherwise the one that fits the job. The builder and the reviewer are told which to use. QA gets no skills."
+  },
+  {
+   "id": "choices",
+   "lane": "choice",
+   "type": "database",
+   "icon": "bookmark",
+   "label": "Your own choices",
+   "sublabel": "skills and tools",
+   "detail": "Skills: one list for all your projects, with a step and a purpose for each skill, and a line in a project for its own. Tools: a line in the project that says which connected tool it uses for what, and whether Claude may write there. It is added when you name a tool or answer a question."
+  },
+  {
+   "id": "which",
+   "lane": "you",
+   "type": "external",
+   "icon": "person",
+   "label": "You pick one",
+   "sublabel": "asked once per project",
+   "detail": "Only when several tools fit, the choice changes the result, such as two databases, and the project does not say which. The answer is kept in the project."
+  },
+  {
+   "id": "outside",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "decision",
+   "label": "Change a service?",
+   "sublabel": "outside the project",
+   "detail": "Reading there needs no question. Anything that adds, changes, deletes or sends there does, because going back to an earlier version does not undo it."
+  },
+  {
+   "id": "okay",
+   "lane": "you",
+   "type": "external",
+   "icon": "lock",
+   "label": "You say yes",
+   "sublabel": "you see what changes",
+   "detail": "There is no question when you already said exactly what to change there, or when the project says Claude may write there."
+  },
+  {
+   "id": "builder",
+   "lane": "workers",
+   "type": "messagebus",
+   "icon": "tool",
+   "label": "Builder",
+   "sublabel": "related tests only",
+   "detail": "Writes the tests first, then the code, and updates the feature's document in the same change. It writes in an outside service only when it was told it may."
+  },
+  {
+   "id": "harm",
+   "lane": "care",
+   "type": "backend",
+   "icon": "lock",
+   "label": "Try to cause harm",
+   "sublabel": "in a copy",
+   "detail": "Only when the brief lists what must never happen. Each line gets a test that tries to make it happen by every way in."
+  },
+  {
+   "id": "check",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "search",
+   "label": "Check it",
+   "sublabel": "design and writing",
+   "detail": "For a medium or full change. The design of built screens and the writing in guides, READMEs and release notes, with your skills for this step."
+  },
+  {
+   "id": "review",
+   "lane": "care",
+   "type": "messagebus",
+   "icon": "search",
+   "label": "Code review",
+   "sublabel": "full changes only",
+   "detail": "Runs while QA works, by someone who did not write the code, with your review skills. What it finds is sorted like everything else."
+  },
+  {
+   "id": "qa",
+   "lane": "workers",
+   "type": "messagebus",
+   "icon": "eye",
+   "label": "QA",
+   "sublabel": "tests like a person",
+   "detail": "Uses a running copy with made-up data and is not given the code. It works with Playwright or the Claude app's browser. For another browser tool a stand-in tests, which is told to leave the code closed but could open it."
+  },
+  {
+   "id": "matters",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "decision",
+   "label": "Does it matter?",
+   "sublabel": "asked for each fault",
+   "detail": "Yes, whoever caused it: it could lose data, send something or stop someone's work. Yes too: this change broke it in normal use. Everything else can wait."
+  },
+  {
+   "id": "fix",
+   "lane": "workers",
+   "type": "messagebus",
+   "icon": "edit",
+   "label": "Fix it now",
+   "sublabel": "the same builder",
+   "detail": "Then what failed is tried again: by Claude for a medium change, by QA for a full one."
+  },
+  {
+   "id": "later",
+   "lane": "choice",
+   "type": "database",
+   "icon": "clock",
+   "label": "Noted for later",
+   "sublabel": "does not hold it back",
+   "detail": "Old faults, cosmetic ones and those that take an unusual path. One line in the work list and one line to you."
+  },
+  {
+   "id": "tests",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "flag",
+   "label": "Test all, go live",
+   "sublabel": "with a way back",
+   "detail": "The full set of tests runs once, after the last fix. Then Claude saves a version, switches over when nothing is running, and tries the main thing once. It asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
+  },
+  {
+   "id": "stuck",
+   "lane": "ex",
+   "type": "security",
+   "icon": "stop",
+   "label": "Stop and ask you",
+   "sublabel": "after 3 rounds",
+   "detail": "Or sooner, when the faults stop getting fewer. You get the one decision that is left, with what was tried."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "pick",
+   "to": "choices",
+   "label": "reads",
+   "role": "async",
+   "variant": "dashed"
+  },
+  {
+   "id": "e2",
+   "from": "pick",
+   "to": "which",
+   "label": "several tools fit",
+   "role": "branch"
+  },
+  {
+   "id": "e3",
+   "from": "which",
+   "to": "outside",
+   "label": "saved",
+   "role": "branch"
+  },
+  {
+   "id": "e4",
+   "from": "pick",
+   "to": "outside",
+   "label": "picked",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "outside",
+   "to": "okay",
+   "label": "yes, ask first",
+   "role": "branch",
+   "fromSide": "right",
+   "toSide": "bottom"
+  },
+  {
+   "id": "e6",
+   "from": "okay",
+   "to": "outside",
+   "label": "your answer",
+   "role": "branch",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "e7",
+   "from": "outside",
+   "to": "builder",
+   "label": "build",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "builder",
+   "to": "check",
+   "label": "running copy",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e9",
+   "from": "builder",
+   "to": "harm",
+   "label": "could do harm",
+   "role": "branch"
+  },
+  {
+   "id": "e10",
+   "from": "harm",
+   "to": "check",
+   "label": "held",
+   "role": "branch"
+  },
+  {
+   "id": "e11",
+   "from": "check",
+   "to": "qa",
+   "label": "in order",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e12",
+   "from": "check",
+   "to": "review",
+   "label": "full change",
+   "role": "branch"
+  },
+  {
+   "id": "e13",
+   "from": "qa",
+   "to": "matters",
+   "label": "what it found",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e14",
+   "from": "review",
+   "to": "matters",
+   "label": "what it found",
+   "role": "branch"
+  },
+  {
+   "id": "e15",
+   "from": "matters",
+   "to": "fix",
+   "label": "yes",
+   "role": "error",
+   "variant": "security"
+  },
+  {
+   "id": "e16",
+   "from": "fix",
+   "to": "qa",
+   "label": "try again",
+   "role": "branch"
+  },
+  {
+   "id": "e17",
+   "from": "fix",
+   "to": "stuck",
+   "label": "still failing",
+   "role": "error",
+   "variant": "security"
+  },
+  {
+   "id": "e18",
+   "from": "matters",
+   "to": "later",
+   "label": "can wait",
+   "role": "async",
+   "variant": "dashed"
+  },
+  {
+   "id": "e19",
+   "from": "matters",
+   "to": "tests",
+   "label": "nothing to fix",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "violet",
+   "title": "What the size changes",
+   "items": [
+    "Small: Claude does it alone, with none of these workers",
+    "Medium: one QA pass, and Claude checks the fixes itself",
+    "Full: a code review, and QA repeats what failed"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "A tool that is not connected",
+   "items": [
+    "To read, Claude uses another one that fits and tells you",
+    "To write, it leaves that part and asks",
+    "It never saves somewhere else on its own"
+   ]
+  }
+ ]
+}

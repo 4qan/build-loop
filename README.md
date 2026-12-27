@@ -6,7 +6,23 @@ I'm a product manager, and I built this because I wanted to ask for a change the
 
 ![How a request moves through the loop](how-it-works.svg)
 
-Download [how-it-works.html](how-it-works.html) and open it in a browser for a version where you can click each step.
+Two steps have a picture of their own:
+
+<details>
+<summary><b>Sorting and sizing:</b> what each kind and size of request goes through</summary>
+
+![How a request is sorted and sized](how-it-works-sorting.svg)
+
+</details>
+
+<details>
+<summary><b>Building and checking:</b> how skills and tools are picked, who tests what, and which faults get fixed</summary>
+
+![How a change is built and checked](how-it-works-building.svg)
+
+</details>
+
+To click through the steps, download [how-it-works.html](how-it-works.html), [how-it-works-sorting.html](how-it-works-sorting.html) and [how-it-works-building.html](how-it-works-building.html) into the same folder and open the first one in a browser. "Sort the request" and "Build it" open the other two.
 
 ## How it works
 
