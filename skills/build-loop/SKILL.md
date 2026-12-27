@@ -91,7 +91,7 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Review the code.** Only for a full change, while QA works. Someone who did not write it reads the change against the brief, with the skills listed for Review. When none of those reviews code in general, add `/code-review` where it is installed and the project uses git, otherwise a `general-purpose` agent with the brief and the old and new files. It looks for what is wrong, missing from the brief, or more complicated than it needs to be, and runs no tests again. What it finds is sorted like everything else.
 
-**QA.** Start a running copy with practice data in which nothing can reach the outside world: sending, paying and signing in go to a stand-in. The tester never opens the code. Give it:
+**QA.** Start a running copy with practice data in which nothing can reach the outside world: sending, paying and signing in go to a stand-in. The tester never opens the code. The `qa` agent can only use the browser tools its own file lists. When the project names another one, or only another one is connected, start a `general-purpose` agent instead, with the text of [qa.md](../../agents/qa.md) and the name of the tool. That agent is able to open the code, so tell it not to, and tell the user in one line that this stand-in did the testing. Give the tester:
 - the checks: the brief's, or for a bug the steps that caused it plus what sits next to it, as numbered checks
 - the `FEATURES.md` entries it touches, pasted in without the code lines
 - how to reach the copy, the window sizes if it has screens, and an empty folder in the scratchpad for its evidence
@@ -151,6 +151,20 @@ The user decides which skills the loop uses, for any kind of work: coding, testi
 - **Missing:** when a listed skill is not installed, use the installed one whose description fits best, or do the step as it is written. Tell the user in one line.
 
 **When the user wants to add, swap or remove a skill,** change the list for them, or the project's line when it is for one project only. Read the skill first, and propose its step and what it is for. Leave it out and say why when it is not installed, when only the user can start it (`disable-model-invocation: true`), or when it runs a whole process of its own from plan to finished.
+
+## Connected tools
+
+A project can have tools connected through MCP servers: a browser, a database, an error tracker, a place for documents. The "Tools" line in "This project" says which one the user wants for what.
+
+- **Pick:** a tool the user or the project names for this kind of work comes first. When none is named, use the connected one that fits the job. Search for it before you call it missing, because connected tools are often listed by name only.
+- **Ask:** when several fit and the choice changes the result, such as two databases, look for the answer in the project first. When it is not there, ask once and write the answer in the "Tools" line. In a project that is not switched on, it counts for this request only. When the choice makes no difference, take one and go on.
+- **Say it:** before you use a service outside the project, name it and what it is for, in one line.
+- **Write:** you may read. Before anything that adds, changes, deletes or sends in a service outside the project, whatever the size, show what would change there and wait for the user's yes, because going back to an earlier version does not undo it. "Fix it" or "add it" is the request and not that yes. Skip the question only when the user already said exactly what to change there ("set this price to 35"), or a "Tools" line says "may write" for that place.
+- **Documents:** `WORK.md` and the record stay in the project, where new chats and tests read them. When the user wants documents in another place, put a copy there at Finish.
+- **Hand over:** the builder and a reviewer have the same connected tools and cannot see this chat. Name the ones to use, what for, and where they may write.
+- **Missing:** to read, use another one that fits and say so in one line. To write, leave that part, go on with the rest, and ask. Save it nowhere else on your own.
+
+**When the user says which tool to use for something,** write it in the project's "Tools" line for them.
 
 ## The record
 

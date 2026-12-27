@@ -64,5 +64,6 @@ The first part is the same in every project. The second holds only what is true 
 - **Goes live:** <how a version is saved, how it is switched on, how to go back>
 - **Must never happen:** <the harms that count for every change here>
 - **Skills:** <step: skill, and what it is for. Only when this project needs one that is not on the user's own list>
+- **Tools:** <kind of work: the connected tool, the exact place in it, and "read only" or "may write". Only when the user named one, or answered which of several to use>
 - **Record:** <the folder with PRODUCT.md, FEATURES.md, HISTORY.md and design/>
 ```

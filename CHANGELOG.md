@@ -1,5 +1,11 @@
 # Changes
 
+## 1.9, 2026-12-28: it works with the tools you have connected
+- The loop picks the connected tool (MCP) that fits the job, such as a database or an error tracker. When several fit and it matters which, it asks once and remembers the answer for that project.
+- Say "in this project, use X for Y" and it keeps to that.
+- It reads from an outside service on its own, and asks before it changes anything there. Going back to an earlier version of your code does not undo such a change.
+- QA can use another browser tool than Playwright when a project names one. A general agent then does the testing.
+
 ## 1.8, 2026-12-28: any skill, at any step
 - You can attach any skill to a step of the loop, for coding, testing, security or anything else. Version 1.7 only had room for design and writing.
 - Ask for it in plain words, such as "add my-react-skill to the build loop".

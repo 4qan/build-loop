@@ -33,7 +33,7 @@ You need Claude Code. In a chat, run:
 /plugin install build-loop@furqan-loop
 ```
 
-Testing a page or an app also needs a browser that Claude can control, such as the [Playwright MCP server](https://github.com/microsoft/playwright-mcp).
+Testing a page also needs a browser that Claude can control. The [Playwright MCP server](https://github.com/microsoft/playwright-mcp) or the Claude app's own browser works right away. For another one, see [Connected tools](#connected-tools).
 
 ## Use
 
@@ -76,6 +76,17 @@ Your list is kept in `~/.claude/build-loop-skills.md` and counts in every projec
 - QA gets no skills, because it tests as a person who only has the product.
 - A skill that runs a whole process of its own, from plan to finished, does not fit inside a step.
 
+## Connected tools
+
+The loop also uses the tools you have connected through MCP servers, such as a database, an error tracker or a place for documents. You do not have to assign them:
+
+- **It picks the one that fits.** When several fit and it matters which, it asks you once and keeps the answer in that project.
+- **What you name comes first.** Say "in this project, use X for Y".
+- **It asks before it changes anything in an outside service,** unless you said exactly what to change, or that it may write there. Reading needs no question.
+- **For QA it uses Playwright or the Claude app's browser.** When a project names another browser tool, a general agent does the testing with it. That agent is told to leave the code closed, but it is able to open it.
+
+These are instructions and no lock. For something that must never change by accident, such as a live database, connect it with read-only access.
+
 ## How it differs from other harnesses
 
 I compared it rule by rule with [Superpowers](https://github.com/obra/superpowers), GSD, [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) and Anthropic's feature-dev plugin, and most of the structure follows what they already do. [WHY.md](WHY.md) has the full comparison and the reason behind each rule.
@@ -95,7 +106,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
-- The medium size, version 1.5's rules and the use of your own skills have been tried on made-up cases, and not yet on a real change.
+- The medium size, version 1.5's rules, your own skills and connected tools have been tried on made-up cases, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.
 - Whether it should ever block Claude, for example from calling something done while tests fail. For now it only reminds.
 

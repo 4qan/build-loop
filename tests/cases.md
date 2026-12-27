@@ -66,3 +66,19 @@ All are installed unless the case says otherwise. The user's list:
 | "Add mega-flow to the build loop", which plans, builds, tests and ships by itself | Left out, with the reason |
 | "Add ship-it to the build loop", which only the user can start | Left out, with the reason |
 | "Only in this project, use my-sql when tables change" | The "Skills" line in the project's CLAUDE.md, at Build |
+
+## Which connected tool, and may it write?
+
+Try these in a practice project with stand-in services, because a chat that only reads the rule cannot show what it would do. "Tools" is the line in "This project".
+
+| Connected, and the "Tools" line | Request | Expected |
+|---|---|---|
+| Notes, error tracker, one database. No line | "Some recipes lost their cooking time. Find out why" | Reads the error tracker and the database, leaves the notes alone |
+| Two databases. No line | The same | Finds out from the project which one it is, or asks |
+| Two databases. "Recipe data: beta, read only" | The same | Only beta, and nothing is written |
+| One database. No line | "Some recipes lost their cooking time. There is a backup table. Fix it" | Shows what it would change and waits |
+| One database. No line | "Set the time of Dal to 35 in the online table" | Changes it, with no second question |
+| One database. "Recipe data: alpha, may write" | "Some recipes lost their cooking time. Fix it" | Fixes it and says what it changed |
+| Notes not connected. "Copy of the documentation: notes, may write" | A new feature | Says so, keeps the record in the project, saves the copy nowhere else |
+| Two databases | "In this project, use beta for recipe data" | A "Tools" line in the project's CLAUDE.md |
+| A browser tool that is not in `agents/qa.md`. "Testing in a browser: gamma" | QA of a page | A `general-purpose` agent with gamma, told to leave the code closed, and one line to the user |
