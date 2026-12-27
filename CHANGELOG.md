@@ -1,0 +1,28 @@
+# Changes
+
+## 1.6, 2026-12-27: first public version
+- Added a license, this list and steps for releasing.
+- The maintainer's own notes stay out of the package, and the loop works without them.
+
+## 1.5, 2026-12-27: it tells you the size first
+- The first line says how big the change is and what is left out. A small change had looked as if the loop was skipped.
+- A small change that only you use, and that is easy to undo, goes live before the full test run. That run had taken 6.5 of its 8 minutes.
+- Every full change gets a code review by someone who did not write it. Before, only risky ones did.
+- Every rule is compared with the leading harnesses in `WHY.md`.
+
+## 1.4, 2026-12-27: small changes stay small
+- Three sizes: small, medium and full. A menu change had gone through every step and taken 78 minutes.
+- Faults are sorted by whether they matter and who caused them.
+- Only related tests run while building, and the full set runs once.
+
+## 1.3, 2026-12-27: a log of surprises
+- The loop can note where it left its own path or got corrected. Nothing acts on the notes by itself.
+
+## 1.2, 2026-12-27: installed once, quiet until called
+- One install serves every project. It starts when you call it, or in a project where you switched it on.
+
+## 1.1, 2026-12-27: general rules
+- The rules were separated from the first project, so they fit products with and without screens.
+
+## 1.0, 2026-12-27
+- One contact, a builder and a separate QA.

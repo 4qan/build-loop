@@ -1,0 +1,9 @@
+# Notes of whoever maintains this copy
+WORK.md
+LOG.md
+PROJECTS.md
+CLAUDE.local.md
+
+*.delivery.json
+__pycache__/
+.DS_Store

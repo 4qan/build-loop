@@ -1,0 +1,67 @@
+---
+name: project-setup
+disable-model-invocation: true
+description: Bring the build loop into a project: one contact, a shared record every new chat reads, and one place for what is true for this project only. Switches the loop on for that project. Starts only when the user asks for it.
+---
+
+# Set up the build loop in a project
+
+The loop stays the same everywhere and lives in its package. The project gets only its own facts and its own record.
+
+When invoked:
+1. Read the project's CLAUDE.md, its README and any planning or handoff files. Look at what is unfinished.
+2. Write `WORK.md` in the project root from the first template below, filled with what you found. Bring open items over from an old handoff file, and replace that file's text with one line that points to `WORK.md`. Delete nothing.
+3. Add the second template near the top of the project's CLAUDE.md, with the user's name. Create that file if it is missing. Keep a copy of the old one outside the project's own files if the project has no version control.
+4. Fill in "This project" from what you find, and try the first two lines before writing them down. Point to a file that already says it. Leave a line out when there is no answer yet.
+5. When the project holds software and has no version control, start git in it, on this computer only. First list what stays out (passwords and keys, personal or customer data, large generated files), then read the list of files before the first save.
+6. For software that already exists, write `PRODUCT.md` and `FEATURES.md` from the code, in the shape the `build-loop` skill's record.md gives. Hand a large one to a `general-purpose` agent and check a few claims yourself. Leave `design/screens.json` and its script to the first build.
+7. Switch it on: write `{"on": true}` to `.claude/build-loop.json`. Setting it to false, or removing the file, switches it off.
+8. When there is a `PROJECTS.md` in the folder of this package, add the project to it. Tell the user what they can do now, in two sentences, and ask about the first unfinished item only if it needs them.
+
+When other people share the project's files, keep the loop's part private to this computer: put the text for CLAUDE.md in `CLAUDE.local.md`, and list that file, `WORK.md`, `.claude/build-loop.json` and any record file the team did not ask for in `.git/info/exclude`.
+
+Change nothing else in the project.
+
+## WORK.md
+
+```
+# Work in progress
+
+## Waiting on <name>
+Nothing right now.
+
+## In progress
+Nothing right now.
+
+## Next
+
+## Decided, with no other home
+```
+
+## Text for CLAUDE.md
+
+The first part is the same in every project. The second holds only what is true here.
+
+```
+## One contact
+
+<name> talks to you as their single point of contact, in their own words. You choose the command, skill, agent and model, run them, and come back with the result or the one decision only they can make. Never ask them to run a command or start a new chat to get something done.
+
+@WORK.md
+
+- `WORK.md` is the shared memory between chats. When <name> opens with something unrelated, do that first. When asked where things stand, answer from it and check anything that could have changed.
+- Update it in the same turn that something starts, stops, finishes or gets decided, so a chat can be closed at any point. Read it again right before editing, since another chat may have changed it, and touch only your own lines.
+- **In progress:** each item says what was asked for, where the brief and files are, which checks pass, the round, and the next step. A chat that has seen nothing else can carry on from it.
+- **Waiting on <name>:** each item has the question and your recommended answer.
+- Remove what is finished. A decision goes to the file that owns the topic, and stays here only when none does. Keep the file under about 100 lines.
+- Any change to software, however small, goes through the build loop, which is switched on here. It decides which steps to skip.
+
+## This project
+
+- **Used through:** <screens, commands, or nothing directly>, by <who>
+- **Start a practice copy:** <command, and what stands in for the outside world>
+- **Tests:** <the full set and how long it takes, and how to run one test alone>
+- **Goes live:** <how a version is saved, how it is switched on, how to go back>
+- **Must never happen:** <the harms that count for every change here>
+- **Record:** <the folder with PRODUCT.md, FEATURES.md, HISTORY.md and design/>
+```

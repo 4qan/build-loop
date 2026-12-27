@@ -1,0 +1,88 @@
+# Build loop
+
+A small [Claude Code](https://code.claude.com/docs) plugin that takes a software request from idea to finished. You talk to one contact in plain words. It works out what kind of request it is and how much care it needs, agrees with you on what will change, and has it built and tested by separate agents.
+
+I'm a product manager, and I built this because I wanted to ask for a change the way I would ask a small agency, without choosing agents, models or commands myself. It is a work in progress. So far it has one user and one product behind it, the Job Desk in [claude-job-pipeline](https://github.com/4qan/claude-job-pipeline).
+
+![How a request moves through the loop](how-it-works.svg)
+
+Download [how-it-works.html](how-it-works.html) and open it in a browser for a version where you can click each step.
+
+## How it works
+
+1. **It sorts the request.** A question gets an answer. A bug is reproduced before anything is changed. An improvement is measured first. A feature is shown to you before any code is written.
+2. **It picks a size and tells you.** The first line you read says what will happen and what is left out, and you can ask for another size.
+
+   | Size | For | What happens |
+   |---|---|---|
+   | Small | A label, a color, a default | Make it, test it, switch it on |
+   | Medium | A change to something you already use | A brief of at most 5 checks, a builder, one QA pass |
+   | Full | A new flow, a change to saved data, or anything that could do harm | Every step, a code review, and QA again after the fixes |
+
+3. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code.
+4. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Old and cosmetic faults are written down and do not hold the change back.
+5. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone.
+6. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
+
+## Install
+
+You need Claude Code. In a chat, run:
+
+```
+/plugin marketplace add 4qan/build-loop
+/plugin install build-loop@furqan-loop
+```
+
+Testing a page or an app also needs a browser that Claude can control, such as the [Playwright MCP server](https://github.com/microsoft/playwright-mcp).
+
+## Use
+
+Nothing happens just because it is installed. There are two ways to start it:
+
+| Way in | What happens |
+|---|---|
+| **For one request:** type `/build-loop:build-loop` and your request, or write "use the build loop" in your message | That request goes through the loop, in any project. It leaves none of its own files behind |
+| **For a whole project:** say "set up the build loop here" | From then on, every change to software in that project goes through it. Set `on` to `false` in `.claude/build-loop.json` to stop |
+
+A short reminder runs next to each message to bring the loop in when you asked for it. It never blocks anything.
+
+## How it differs from other harnesses
+
+I compared it rule by rule with [Superpowers](https://github.com/obra/superpowers), GSD, [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) and Anthropic's feature-dev plugin, and most of the structure follows what they already do. [WHY.md](WHY.md) has the full comparison and the reason behind each rule.
+
+**It may suit you when:**
+- you work alone or nearly alone, on products that are easy to roll back
+- you would rather decide what the product does than manage how it gets built
+- you want small changes to stay quick. They skip the brief, the agents and QA, and go live before the full test run when you are the only user
+- you want it to start only when you ask
+
+**Something else will suit you better when:**
+- you want a detailed technical plan to approve before the code. Superpowers, GSD and [Spec Kit](https://github.com/github/spec-kit) do that, and this loop leaves it out
+- you want test-first work and a code review on every task. Superpowers is stricter there
+- a whole team works through pull requests
+
+I have not measured it against any of them, and I have found no independent test showing that one of these harnesses beats Claude Code on its own.
+
+## What is still open
+
+- The medium size and version 1.5's rules have been tried on made-up cases, and not yet on a real change.
+- It has not been used on a product without screens, although the steps for one are written.
+- Whether it should ever block Claude, for example from calling something done while tests fail. For now it only reminds.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `skills/build-loop` | How each kind of request is handled, and the shape of the record |
+| `skills/project-setup` | Brings the loop into a project |
+| `agents` | The builder and QA |
+| `hooks` | The reminder |
+| `tests` | When the reminder speaks, what a new chat does with a request, and made-up cases for the rules |
+| `WHY.md` | The evidence and the reasoning behind the rules |
+| `CHANGELOG.md` | What changed in each version |
+
+The loop never names a project in its rules. What is true for one product only stays in that product's own files.
+
+## License
+
+[MIT](LICENSE)

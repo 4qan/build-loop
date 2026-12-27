@@ -1,0 +1,8 @@
+{
+  "description": "Points Claude to the loop when the user asks for it, or when it is switched on for the project. Silent everywhere else.",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/called.sh\"", "timeout": 5 } ] }
+    ]
+  }
+}

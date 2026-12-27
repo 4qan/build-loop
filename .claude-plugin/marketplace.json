@@ -1,0 +1,14 @@
+{
+  "name": "furqan-loop",
+  "description": "The build loop: one contact who takes a software request from idea to finished.",
+  "owner": {
+    "name": "Furqan Tariq"
+  },
+  "plugins": [
+    {
+      "name": "build-loop",
+      "source": "./",
+      "description": "Request to finished software, with one contact."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Why the loop is built this way
+
+Background for changing the loop. Nothing reads this at run time. Researched 2026-12-27 by two research agents; pages were mostly read through a summarizing tool, so open a source before quoting a figure. "Job Desk" is the first product built with it, part of [claude-job-pipeline](https://github.com/4qan/claude-job-pipeline).
+
+| Choice | Resting on | Strength |
+|---|---|---|
+| One builder, one separate QA that never sees the code | [Cognition](https://cognition.com/blog/multi-agents-working), [Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps): agents praise their own work | First-hand |
+| No separate test-writer. Checks come from the brief, the builder turns them into tests first | No source found that a separate test-writer does better | Gap |
+| Few agents, one at a time on the same files | [Multi-agent setups did 39 to 70% worse on step-by-step planning](https://arxiv.org/abs/2512.08296) | Measured, not on coding |
+| One `WORK.md`, no board or ticket system | No study compares them. [Beads was too much for short lists](https://llbbl.com/posts/2026-06-21-six-months-git-native-issue/) | First-hand, one user |
+| Read `WORK.md` again right before editing it | [Parallel chats overwrote each other's notes](https://dev.to/kenimo49/i-ran-3-claude-code-sessions-in-parallel-for-8-hours-they-overwrote-each-others-context-twice-4bba) | First-hand, one user |
+| `FEATURES.md` is read one entry at a time and never loaded into every chat | Same source as the next line | Measured |
+| Lessons become tests, and notes stay short | [Context files gave no clear gain and cost about 20% more](https://arxiv.org/html/2602.11988v3), [OpenAI moves rules into code](https://openai.com/index/harness-engineering/) | Measured and first-hand |
+| Ask before building, a few questions with a recommendation | [Asking first nearly matched a full spec](https://arxiv.org/html/2603.26233v3) | Measured, simulated user |
+| Sonnet at medium for builder and QA | [Anthropic's starting point for Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) | Maker's advice |
+| Harm is asked about while sorting, and tested by trying to cause it | Job Desk, 2026-12-27: a run that only prepares could have sent an application. The loop had passed it, and writing the documents found it | First-hand, once |
+| Going live has a fixed order, and each project writes down its own way | Job Desk, 2026-12-27: 17 dated copies made by hand, and no step in the loop | First-hand, once |
+| Looking back only for a bet, with no numbers by default | The author, 2026-12-27: useful, but it depends on the project and is not for each simple request | Judgment |
+| A log of surprises, and nothing that acts on it | An idea from 2026-12-27. See "What is known about loops that learn": first find out whether anything repeats. 10 builds and 3 repeats are judgment | Trial |
+| Three sizes: small, medium, full | Job Desk, 2026-12-27: a menu change got the full treatment and took 78 minutes. The numbers (5 checks, one QA pass) are judgment | First-hand, once |
+| A fault is sorted by who caused it and whether it matters | Same build: 31 minutes on four small faults, one of them from the change. The fix for an old one added the most complicated code | First-hand, once |
+| Related tests while building, the full set once | Same build: 51 of 78 minutes were spent waiting on tests. 15 full runs of one test found no fault in the product that a single run would have missed | First-hand, once |
+| Three rounds at most | Judgment | None |
+
+## How it compares with known harnesses
+
+Read in their own files on 2026-12-27.
+
+| Part | [Superpowers](https://github.com/obra/superpowers) | GSD 1.42.3 | [Spec Kit](https://github.com/github/spec-kit) | [EGM](https://github.com/google/elephant-goldfish-model) | This loop |
+|---|---|---|---|---|---|
+| Installed | Once, for all projects | Once, for all projects | A tool once, then `specify init` in each project | Once, for all projects | Once, for all projects (since 1.2) |
+| Starts | By itself: a hook loads its main rule in every new chat | By command | By command | By command. Its skills carry a setting that keeps Claude from starting them | By command with the same setting, or by itself in a project that is switched on. A loop that starts everywhere was turned down |
+| Kept in the project | Its plans | `.planning/` | `.specify/` and the specs | The documents it reviews | `WORK.md`, `FEATURES.md`, `HISTORY.md`, `design/` |
+| Fresh eyes | Separate reviewers | Separate agents for each step | Not checked | Separate reviewers | Separate QA |
+| Can block Claude | No, strong wording | A guard that only warns, off by default | Not checked | Not checked | No |
+
+### Rule by rule
+
+Read in their own files on 2026-12-27: Superpowers, Compound Engineering, Anthropic's `feature-dev` plugin and its article on [harness design](https://www.anthropic.com/engineering/harness-design-long-running-apps), and the installed GSD.
+
+| Rule | What they do | Ours |
+|---|---|---|
+| Size the work | Superpowers: a change shown whole, a small change, a project. GSD: fast, quick, full. Compound: a trivial route | Same, three sizes. Compound takes the fuller route when unsure and we take the smaller: one user, easy to undo |
+| Say the size first | Superpowers says it in plain words and the user can override | Same, since 1.5 |
+| Related tests while building, the full set once at the end | Superpowers: the focused test while iterating, the full suite once before the commit | Same |
+| Full set for a small change | Superpowers: always before finishing. GSD fast: existing tests, or a quick check | Between them: live first, full set right after, only when one person has it and it can be undone at once |
+| Which faults hold a change back | Superpowers: critical and important ones, minor ones are noted. Problems in code the fix did not touch do not block. Anthropic's reviewer leaves out what was there before | Same, plus: anything that loses data or stops someone, whoever caused it |
+| Someone else reads the code | Superpowers after every task and at the end. Anthropic's plugin has separate reviewers | For a full change only, since 1.5 |
+| Separate judge | Anthropic: worth its cost only when the task is beyond what the model does reliably alone | None for small, one pass for medium, repeated for full |
+| Written plan between design and code | Superpowers, GSD, Spec Kit | None. Anthropic dropped the splitting into pieces with a newer model and kept the scoping, which is our brief |
+| Versions | Git for each change | Git where the project has it, a dated copy where it does not |
+| Strong wording ("you must", tables of excuses) | Superpowers | None: plain rules, a reminder hook, and cases to test them |
+
+No independent test found so far shows that any of these harnesses beats Claude without one: a [search in October 2026](https://wider-group.com/blog/which-claude-code-framework) came up empty, and the public comparisons are single tasks. So a rule is copied because its reason holds here, and never only because the harness is popular.
+
+One change at a time, as Anthropic advises: after cutting a lot at once they could not tell which part had mattered.
+
+The words for the parts come from [Fowler's site](https://martinfowler.com/articles/harness-engineering.html): guides steer before the work, sensors check after it, and each is either run by a program or judged by a model.
+
+A line in CLAUDE.md was not enough to start it in a switched-on project: on 2026-12-27 one of four small requests still skipped it after the line was made firm. So a hook repeats it next to each message, as GSD does with its own optional hooks.
+
+## What is known about loops that learn
+
+Read as abstracts on 2026-12-27, before the author's own log of surprises started.
+
+- [Learned rules, admitted by a second agent, gave no measurable gain](https://arxiv.org/abs/2611.29727) over 880 changes. Too few review comments to learn from was one cause.
+- [Instruction files more than triple over their life](https://arxiv.org/abs/2608.11095), because nobody dares to delete a rule whose reason is gone. Keeping the reason next to it stopped nearly all of that growth in tests.
+- [Gains kept building only when each change was checked for making older things worse](https://arxiv.org/abs/2607.14004).
+- GSD writes lessons per phase and shows a repeat to the person after 3 sightings. Everything Claude Code watches every action and scores what it learns by itself.
+
+## Why it is split into loop, project and person
+
+The Job Desk is only the first project, so the loop has to stay general. Version 1.0 carried copies of three Job Desk scripts, assumed every product has screens, and gave project facts no fixed place. The scripts went back to the project, because a general version would be guesswork with one user of it. Write a shared one when a second project with screens needs it.
+
+## When to move up to one file per task, and after that a board
+
+Any of these happening again and again (the numbers are guesses):
+1. More than 3 items in progress across chats.
+2. Chats repeat or overwrite each other's work.
+3. `WORK.md` will not stay short.
+4. Items block each other in chains.
