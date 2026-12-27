@@ -1,5 +1,11 @@
 # Changes
 
+## 1.8, 2026-12-28: any skill, at any step
+- You can attach any skill to a step of the loop, for coding, testing, security or anything else. Version 1.7 only had room for design and writing.
+- Ask for it in plain words, such as "add my-react-skill to the build loop".
+- A project can add skills of its own.
+- A list written for 1.7 needs new columns: Step, Skill, and Use it for.
+
 ## 1.7, 2026-12-27: bring your own skills
 - You choose which skills check the design and the writing, in one file that counts in every project. The loop used to carry two fixed names.
 - Built screens get a design check before QA. Before, only the drawings did.

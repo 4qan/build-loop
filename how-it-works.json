@@ -96,7 +96,7 @@
    "icon": "edit",
    "label": "Show it first",
    "sublabel": "and raise objections",
-   "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out. Your own design skills check them before you see them."
+   "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out. Screens are checked for design before you see them."
   },
   {
    "id": "cause",
@@ -131,16 +131,16 @@
    "icon": "tool",
    "label": "Builder",
    "sublabel": "code, tests, documents",
-   "detail": "Writes the code, its tests, and the feature's document in the same change. A change without its document is not finished."
+   "detail": "Writes the code, its tests, and the feature's document in the same change. A change without its document is not finished. Uses the coding skills you attached to this step."
   },
   {
    "id": "looks",
    "lane": "bug",
    "type": "backend",
    "icon": "search",
-   "label": "Check the look",
+   "label": "Check it",
    "sublabel": "with your own skills",
-   "detail": "For a medium or full change. The skills you chose check the design of the built screens, and the writing in guides, READMEs and release notes. The screens you agreed on stay as they are."
+   "detail": "For a medium or full change. The design of the built screens and the writing in guides, READMEs and release notes are always checked, plus whatever the skills you attached to this step look at. The screens you agreed on stay as they are."
   },
   {
    "id": "qa",
@@ -279,7 +279,7 @@
    "id": "e22",
    "from": "looks",
    "to": "qa",
-   "label": "looks right",
+   "label": "in order",
    "variant": "emphasis"
   },
   {
@@ -380,7 +380,8 @@
    "items": [
     "How a request is sorted, sized, built and put live",
     "Who does what: one contact, a builder, a separate QA",
-    "Installed once, and quiet until you call it"
+    "Installed once, and quiet until you call it",
+    "Your own list of skills, each attached to a step"
    ]
   },
   {

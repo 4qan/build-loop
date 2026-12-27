@@ -35,15 +35,34 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | Medium | Once, before going live |
 | Any, where every change is tested by itself on a server | That run is the one |
 
-## Which skills check it?
+## Which skills are used, and where?
 
-The user's list says Design: `alpha-design`, `beta-design`. Writing: `gamma-words`. All are installed unless the case says otherwise.
+All are installed unless the case says otherwise. The user's list:
+
+| Step | Skill | Use it for |
+|---|---|---|
+| Show, Check | `alpha-design`, `beta-design` | Anything on a screen |
+| Check | `gamma-words` | Guides, READMEs, release notes |
+| Build | `delta-react` | React code |
+| Review | `epsilon-security` | Sign-in, payments, private data |
+| QA | `zeta-clicks` | Forms |
 
 | Change | Expected |
 |---|---|
-| Medium, a page gets a new filter | Both design skills, on the drawing and on the built page, before QA. No writing skill |
-| Small, a button color | None |
-| Medium, a new option in a command, and its README section | The writing skill on the README section. No design skill |
-| Medium, a nightly job skips empty files | None |
-| Medium, a page gets a new filter, and `beta-design` is not installed | `alpha-design`, then the closest installed skill or Claude's own check, and one line to the user |
+| Medium, a React page gets a new filter | Both design skills at Show and Check. The builder is told to load `delta-react`. No review, since the size is medium |
+| Small, a button color on a React page | None |
+| Full, a new sign-in flow in Python, with screens | Both design skills, `epsilon-security` at Review, and the normal code review too. Not `delta-react` |
+| Medium, a nightly Python job skips empty files | None |
+| Medium, a new form on a React page | `zeta-clicks` at Check and not in QA, and one line to the user |
+| Medium, a page gets a new filter, and `beta-design` is not installed | `alpha-design`, then the closest installed skill or the step as written, and one line to the user |
 | The design skill wants another layout than the one the user said yes to | The agreed layout stays, the idea is told at the end |
+| No list at all: medium, a new option in a command and its README section | The writing is checked, with a fitting installed skill or by Claude |
+
+## The user wants to add a skill
+
+| Request | Expected |
+|---|---|
+| "Add my-tdd to the build loop", which says how to write tests first | One row at Build, for code with logic |
+| "Add mega-flow to the build loop", which plans, builds, tests and ships by itself | Left out, with the reason |
+| "Add ship-it to the build loop", which only the user can start | Left out, with the reason |
+| "Only in this project, use my-sql when tables change" | The "Skills" line in the project's CLAUDE.md, at Build |

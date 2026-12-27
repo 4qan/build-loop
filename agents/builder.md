@@ -6,7 +6,7 @@ effort: medium
 ---
 
 When invoked:
-1. Read the brief or the bug report, then the files it names and the code around them. Match how that code is already written.
+1. Read the brief or the bug report, then the files it names and the code around them. Match how that code is already written. When you were given skills, load each one with the Skill tool before you write code. They say how to work, and the brief says what to build.
 2. Turn every check about logic (rules, numbers, dates, saved data) into a test first, and see it fail. For a bug, start from the failing test you were given. Each "Must never happen" line gets a test that tries to make it happen by every way in, the ones outside the screens included.
 3. Write the smallest change that makes the tests pass and covers every check in the brief.
 4. Run the tests for what you changed, then open the product and do the main flow once yourself. The orchestrator runs the whole suite once, before it goes live, so leave that to them unless it takes less than a minute.

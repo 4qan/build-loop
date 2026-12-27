@@ -70,11 +70,11 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Measure.** Write down how it is now (seconds, steps, clicks, or a picture) and what better means. Measure the same way at the end. When only a real run gives a true number, use the records of past runs, and ask before starting a new one.
 
-**Show.** For something new, show the whole flow from end to end. For a change to what exists, show only what changes, in its place in the flow. Do the design job (see Skills for a job) on screens until nothing is left to fix. Then get their yes. Ask open product decisions one at a time.
+**Show.** For something new, show the whole flow from end to end. For a change to what exists, show only what changes, in its place in the flow. Check the design of screens with the skills listed for this step, or the installed one that fits best, until nothing is left to fix. Then get their yes. Ask open product decisions one at a time.
 
 **Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work.
 
-**Build or fix.** Give the brief, or the failing test and its cause, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
+**Build or fix.** Give the brief, or the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
 
 **Tests** cost more time than code, so each run needs a reason:
 - While building or fixing, run only the tests for what changed.
@@ -85,11 +85,11 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Try to break the promise.** Only when the brief has "Must never happen" lines. Each line gets a test that tries to make it happen by every way in, not only the one people see: calling the code directly, twice at once, after an interruption, and, where an AI or a script does the work, with the tools it really has. Do this only in a copy where everything outside is a stand-in. See each test fail with the protection taken out, or it proves nothing. Run these yourself: QA uses the product as a person and will not see them.
 
-**Check the look and the words.** After the build and before QA, for every change that is not small:
-- When it shows on a screen, do the design job on what changed, in the running copy. The screens the user said yes to stand: fix what differs from them or looks broken, and bring any other idea to the user at the end.
-- When it adds or changes a page people read (a guide, a README, release notes), do the writing job on it. Buttons, labels and messages belong to the design job.
+**Check.** After the build and before QA, for every change that is not small, use the skills listed for this step on the running copy or the changed files. Two things are always checked, with the installed skill that fits best or your own eyes when none is listed:
+- **The design of what changed on a screen.** The screens the user said yes to stand: fix what differs from them or looks broken, and bring any other idea to the user at the end.
+- **The writing on a page people read** (a guide, a README, release notes). Buttons, labels and messages belong to the design.
 
-**Review the code.** Only for a full change, while QA works. Someone who did not write it reads the change against the brief: `/code-review` where it is installed and the project uses git, otherwise a `general-purpose` agent with the brief and the old and new files. It looks for what is wrong, missing from the brief, or more complicated than it needs to be, and runs no tests again. What it finds is sorted like everything else.
+**Review the code.** Only for a full change, while QA works. Someone who did not write it reads the change against the brief, with the skills listed for Review. When none of those reviews code in general, add `/code-review` where it is installed and the project uses git, otherwise a `general-purpose` agent with the brief and the old and new files. It looks for what is wrong, missing from the brief, or more complicated than it needs to be, and runs no tests again. What it finds is sorted like everything else.
 
 **QA.** Start a running copy with practice data in which nothing can reach the outside world: sending, paying and signing in go to a stand-in. The tester never opens the code. Give it:
 - the checks: the brief's, or for a bug the steps that caused it plus what sits next to it, as numbered checks
@@ -99,7 +99,7 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 Beyond small edits, skip QA only when nothing a person sees or does has changed and saved data keeps its shape.
 
-**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything the look and words check and QA report. This table decides, also when a check in the brief failed:
+**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything Check and QA report. This table decides, also when a check in the brief failed:
 
 | The problem | What you do |
 |---|---|
@@ -137,18 +137,20 @@ Then the loop's own log, when there is a `LOG.md` in the folder of this package,
 
 Start other workers on the spot. Define a new agent only after the same instructions have been written several times. Redo a weak result once, one model up. One builder at a time per set of files.
 
-## Skills for a job
+## The user's skills
 
-The loop names the job. The user's own list, `~/.claude/build-loop-skills.md`, names the skills for it, so they can swap one without touching the loop.
+The user decides which skills the loop uses, for any kind of work: coding, testing, design, security, writing. Before the first step of a change that is not small, read their list in `~/.claude/build-loop-skills.md` and the "Skills" line in "This project". Each row says:
 
-| Job | Done at |
-|---|---|
-| **Design** | Show, and Check the look and the words |
-| **Writing** | Check the look and the words |
+| Step | Skill | Use it for |
+|---|---|---|
+| <one or more steps from section 4> | <its name> | <the kind of change, in plain words> |
 
-- Use every skill listed for the job, in that order. When two disagree, the project's own design rules decide, then the first one listed.
-- When there is no list, or a listed skill is not installed, use the installed one whose description fits best, or do the check yourself. Tell the user in one line when a listed one was missing.
-- A skill does its job inside the step it is called from. The brief sets the scope, the answers to its questions come from the brief, and it adds no files of its own to the project.
+- **Pick:** at each step, use every row that names the step and fits this change. When none fits, do the step as it is written. A row never brings back a step that the size leaves out, and a small change uses none.
+- **Hand over:** the builder and a reviewer cannot see this chat, so name their skills in their instructions. QA gets none, because it judges as a person who only has the product. Treat a row for QA as one for Check, and tell the user.
+- **Limits:** a skill works inside its step. The brief sets the scope and answers its questions, and it adds no files of its own to the project. When two disagree, the project's own rules decide, then its "Skills" line, then the higher row.
+- **Missing:** when a listed skill is not installed, use the installed one whose description fits best, or do the step as it is written. Tell the user in one line.
+
+**When the user wants to add, swap or remove a skill,** change the list for them, or the project's line when it is for one project only. Read the skill first, and propose its step and what it is for. Leave it out and say why when it is not installed, when only the user can start it (`disable-model-invocation: true`), or when it runs a whole process of its own from plan to finished.
 
 ## The record
 

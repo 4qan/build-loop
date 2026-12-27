@@ -48,23 +48,33 @@ A short reminder runs next to each message to bring the loop in when you asked f
 
 ## Bring your own skills
 
-The loop knows two jobs that go better with a skill you trust, and you choose the skill:
+You can attach any skill you have installed to a step of the loop, for coding, testing, security, design, writing or anything else. Say it in plain words, such as "add my-react-skill to the build loop", and Claude puts it at the right step.
 
-| Job | When it happens |
+| Step | A skill here |
 |---|---|
-| Design | On the screens you are shown before the build, and again on the built ones |
-| Writing | On guides, READMEs and release notes, before QA |
+| Reproduce | helps find the cause of a bug |
+| Measure | measures how it is now, such as speed |
+| Show | shapes or checks what you are shown before the build |
+| Brief | helps write down what must be true |
+| Build | tells the builder how to write the code or its tests |
+| Check | looks at the result before QA |
+| Review | reads the code of a full change |
+| Go live, Finish | helps with the release and what is written about it |
 
-Write your choice in `~/.claude/build-loop-skills.md`. It counts in every project, and changing a skill means changing one line:
+Your list is kept in `~/.claude/build-loop-skills.md` and counts in every project. A project can add skills of its own. This is an example with made-up names:
 
 ```
-| Job | Skills |
-|---|---|
-| Design | `my-design-skill` |
-| Writing | `my-writing-skill` |
+| Step | Skill | Use it for |
+|---|---|---|
+| Build | `my-react-skill` | React code |
+| Review | `my-security-skill` | Sign-in, payments, private data |
+| Show, Check | `my-design-skill` | Anything on a screen |
 ```
 
-Without that file, Claude picks the installed skill that fits best, or does the check itself. Small changes skip both jobs.
+- A skill is used only when the change fits what it is for. Small changes use none.
+- Without a list, the loop works as it is, and picks an installed skill for design and writing when one fits.
+- QA gets no skills, because it tests as a person who only has the product.
+- A skill that runs a whole process of its own, from plan to finished, does not fit inside a step.
 
 ## How it differs from other harnesses
 
@@ -85,7 +95,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
-- The medium size, version 1.5's rules and the design and writing checks have been tried on made-up cases, and not yet on a real change.
+- The medium size, version 1.5's rules and the use of your own skills have been tried on made-up cases, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.
 - Whether it should ever block Claude, for example from calling something done while tests fail. For now it only reminds.
 

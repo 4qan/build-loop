@@ -1,7 +1,7 @@
 {
   "name": "build-loop",
   "description": "One contact who takes a request from idea to finished software: sorts it, agrees on the screens, has it built and tested by separate agents, and keeps a record every new chat starts from.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "author": {
     "name": "Furqan Tariq"
   },

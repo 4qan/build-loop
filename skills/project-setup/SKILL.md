@@ -63,5 +63,6 @@ The first part is the same in every project. The second holds only what is true 
 - **Tests:** <the full set and how long it takes, and how to run one test alone>
 - **Goes live:** <how a version is saved, how it is switched on, how to go back>
 - **Must never happen:** <the harms that count for every change here>
+- **Skills:** <step: skill, and what it is for. Only when this project needs one that is not on the user's own list>
 - **Record:** <the folder with PRODUCT.md, FEATURES.md, HISTORY.md and design/>
 ```
