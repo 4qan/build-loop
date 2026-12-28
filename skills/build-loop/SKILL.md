@@ -105,9 +105,10 @@ Beyond small edits, skip QA only when nothing a person sees or does has changed 
 |---|---|
 | Could lose data, send something, or stop someone from doing their work, whoever caused it | Fix it before going live |
 | This change caused it, and it shows in normal use | Fix it before going live |
-| Anything else: it was there before, it is cosmetic, or it takes an unusual path to see | One line in `WORK.md`, one line to the user at the end, and go on |
+| Anything else, whoever caused it, when the fix is a small change by section 1, the right behavior is clear, and it changes nothing the user said yes to | Go on, and fix it in the Small round after going live |
+| Everything that is left | One line in `WORK.md`, one line to the user at the end, and go on |
 
-Look at the old version when you cannot tell who caused it. When a fix would be more complicated than the fault is annoying, it belongs in the last row too.
+Look at the old version when you cannot tell who caused it. When the fix for a small fault would be more complicated than the fault is annoying, it belongs in the last row.
 
 **Repeat.** Send what must be fixed to the same builder, or fix a few lines yourself. For a medium change, repeat the failed steps and the main flow yourself, once. When something still fails, go on as a full change. For a full one, QA repeats them. Stop after 3 rounds, or sooner when the failures stop dropping, and bring the user the one decision that is left.
 
@@ -118,6 +119,12 @@ Look at the old version when you cannot tell who caused it. When a fix would be 
 4. Name in `WORK.md` whatever only real use can show and you could not try, and check it the first time it happens.
 
 Ask first, with one question that covers the whole change, when other people use it, when it cannot be undone, or when saved data changes shape. In that last case, try the change on a copy of the data and keep the original.
+
+**Small round.** Only when the sorting put faults here. Take at most 5, the most noticeable first, and write them all in `WORK.md`, so that none is lost when the chat ends. Once the main change is live, say so in one line, then fix these yourself, as one small change that goes live once, without asking. When going live needs the user's yes, name these faults in that question, so the one yes covers both.
+- Fix only these faults. Whatever else you notice goes in `WORK.md`, or the round never ends. The one exception is a fault from the first row of the table: tell the user at once.
+- Check each fix in the copy, in one look or one run, before you start the next.
+- **Stop at the first fix that does not work the first time, breaks something else, or turns out not to be small by section 1.** Take it out, put the fixes that work live, and ask one question: what is live, what is fixed, what is left and why, and whether to go on or leave it on the list. Going on is a new change with its own size, and it gets no Small round after it.
+- When nothing stopped it, say at the end what you fixed, without a question.
 
 **Finish.** Read the user's original words again and compare them with the result. Done means every check passed with evidence you looked at yourself, or is named as not tested or as a small fault left for later. Bring the record up to date, then tell them what they can do now.
 

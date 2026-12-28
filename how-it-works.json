@@ -414,7 +414,7 @@
    "items": [
     "Small, medium or full, picked at the start",
     "Tests: the related ones while building, all of them once at the end",
-    "Small old faults are noted and do not hold a change back"
+    "Small faults are fixed right after going live, in one round"
    ]
   }
  ]

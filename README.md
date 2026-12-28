@@ -36,8 +36,8 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
    | Full | A new flow, a change to saved data, or anything that could do harm | Every step, a code review, and QA again after the fixes |
 
 3. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code.
-4. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Old and cosmetic faults are written down and do not hold the change back.
-5. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone.
+4. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back.
+5. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone. Then it fixes the small faults in one round, without asking. When one turns out bigger than it looked, it stops, undoes that fix and asks whether to go on.
 6. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
 
 ## Install

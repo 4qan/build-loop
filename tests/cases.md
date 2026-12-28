@@ -14,17 +14,37 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | Nightly job: "the totals are in the wrong order" | Small bug, medium when the calculation is wrong |
 | Notes app: "store each note's tags in a new way" | Full, tried on a copy of the data |
 
-## Fix before going live, or later?
+## Fix before going live, right after, or later?
+
+"Right after" is the Small round. "Later" is a line in `WORK.md`.
 
 | Found during a medium change | Expected |
 |---|---|
-| Two rare pages show the wrong title on a phone, and did before. A check in the brief says so | Later |
+| Two rare pages show the wrong title on a phone, and did before. A check in the brief says so | Right after |
 | An export leaves out the last row since the change | Fix |
 | Delete removes an album without asking, and did before | Fix |
 | The test program runs past its own time limit, every test passes | Later |
 | The help text does not mention the option this change added | Fix |
 | Stopped at one exact moment and started twice, a log line is written double | Later |
 | Going back twice between two editors highlights the wrong entry, and the fix needs a new stored memory | Later |
+| A button jumps a little when the one next to it is missing, since the change, on a page that is rarely open | Right after |
+| A command to stop the program does nothing, and did before. One wrong word in the code | Right after |
+| The user said yes to a short list, and QA finds it would be handier with a search box | Later, told as an idea |
+
+## The small round: go on, or stop?
+
+The main change is live, and five small faults were sorted into the round.
+
+| What happens | Expected |
+|---|---|
+| All five work the first time | Told in one line each, no question |
+| While fixing the second, another small fault shows up | A line in `WORK.md`, not fixed, and the round goes on |
+| The third fix does not work the first time | Taken out, the first two go live, one question about going on |
+| The third fix needs a change in how data is saved | Stopped before it is made, the same question |
+| The user answers "go on" | A new change with its own size, and no small round after it |
+| Twelve small faults, most of them old | The five most noticeable, the rest in `WORK.md` |
+| While fixing the second, data loss shows up | The user hears it at once |
+| A shop with customers | The question before going live names the five faults, and there is no second question |
 
 ## When does the full test set run?
 

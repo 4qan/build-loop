@@ -49,13 +49,13 @@
    "label": "Separate workers"
   },
   {
-   "id": "choice",
-   "label": "Written down"
-  },
-  {
    "id": "ex",
    "label": "When it does not work",
    "variant": "exception"
+  },
+  {
+   "id": "choice",
+   "label": "Written down"
   }
  ],
  "mainPath": [
@@ -65,7 +65,8 @@
   "check",
   "qa",
   "matters",
-  "tests"
+  "tests",
+  "small"
  ],
  "nodes": [
   {
@@ -165,7 +166,7 @@
    "icon": "decision",
    "label": "Does it matter?",
    "sublabel": "asked for each fault",
-   "detail": "Yes, whoever caused it: it could lose data, send something or stop someone's work. Yes too: this change broke it in normal use. Everything else can wait."
+   "detail": "Yes, whoever caused it: it could lose data, send something or stop someone's work. Yes too: this change broke it in normal use. Everything else waits until the change is live."
   },
   {
    "id": "fix",
@@ -183,7 +184,7 @@
    "icon": "clock",
    "label": "Noted for later",
    "sublabel": "does not hold it back",
-   "detail": "Old faults, cosmetic ones and those that take an unusual path. One line in the work list and one line to you."
+   "detail": "Faults that are not small, or where the right behavior is not clear. One line in the work list and one line to you."
   },
   {
    "id": "tests",
@@ -195,13 +196,22 @@
    "detail": "The full set of tests runs once, after the last fix. Then Claude saves a version, switches over when nothing is running, and tries the main thing once. It asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
   },
   {
+   "id": "small",
+   "lane": "claude",
+   "type": "backend",
+   "icon": "edit",
+   "label": "Fix small faults",
+   "sublabel": "one round",
+   "detail": "At most 5 faults that were already found, old ones included, when the fix is small and the right behavior is clear. Anything new that shows up is written down. The round stops at the first fix that fails, breaks something else or turns out bigger. That fix is taken out, and you are asked whether to go on."
+  },
+  {
    "id": "stuck",
    "lane": "ex",
    "type": "security",
    "icon": "stop",
    "label": "Stop and ask you",
-   "sublabel": "after 3 rounds",
-   "detail": "Or sooner, when the faults stop getting fewer. You get the one decision that is left, with what was tried."
+   "sublabel": "with what was tried",
+   "detail": "After 3 rounds before going live, or sooner when the faults stop getting fewer. In the round for small faults, at the first fix that turns out bigger. You get the one decision that is left."
   }
  ],
  "edges": [
@@ -345,6 +355,21 @@
    "to": "tests",
    "label": "nothing to fix",
    "variant": "emphasis"
+  },
+  {
+   "id": "e20",
+   "from": "tests",
+   "to": "small",
+   "label": "live",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e21",
+   "from": "small",
+   "to": "stuck",
+   "label": "bigger",
+   "role": "error",
+   "variant": "security"
   }
  ],
  "cards": [
