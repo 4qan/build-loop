@@ -21,7 +21,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 - **Drawings are for what is not built yet.** Once built, pictures replace them.
 - **The canvas for the user is generated** from the same list, pictures and history: one map per flow plus the versions with before and after. Never draw it by hand. Bring it up to date when a version is finished, and send only the maps that changed.
 - **One number per version:** the entry in `HISTORY.md` and the version saved at Go live carry the same one.
-- **Versions:** x.0 for a redesign or a new area, 1.x for a new feature or a changed screen. A fix that changes no screen gets a line in the current entry.
+- **Versions:** x.0 for a redesign or a new area, 1.x for a new feature or a changed screen. A fix that changes no screen gets a line in the current entry, with its size.
 
 ```
 ## <feature, as the user would say it>
@@ -38,6 +38,7 @@ End `FEATURES.md` with the rules that hold everywhere, and one line per code fil
 ## <version>, <date>: <what the user can do now>
 Asked for: "<their words>"
 Changed: <what, and why this way>
+Size: <small, medium or full, and whether it moved up on the way>
 Turned down: <options rejected, and why>
 Screens: <ids>
 Learned: <what QA or the user caught that the checks missed, and the test that now catches it>

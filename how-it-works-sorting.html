@@ -7567,9 +7567,9 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 ask · You ask — A message with several requests is split, and each one gets its own path.
 answer · An answer — Claude answers, recommends and waits. You decide whether anything should change.
 kind · What kind? — A question, a bug (it does not do what it should), an improvement (it works, and should be faster, clearer or simpler) or a feature (it cannot do this yet). A bug that turns out to be a missing feature is switched to that path.
-size · How big? — Claude takes the smallest size that fits. Before it starts, it tells you the size, what happens and what is left out, and you can ask for another size. When the work turns out bigger, it stops, says so and moves up.
-small · Small — A label, a color, a message or a default: something checked in one look. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA.
-medium · Medium — It moves, reshapes or adds to something that is already there, and people will notice. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself.
+size · How big? — Claude looks at what the change touches, then asks: what would a mistake cost, could it stop people, and what else behaves differently? It tells you the size, the reason and what is left out before it starts, and you can ask for another size. It looks again once the change is built, and moves up when needed.
+small · Small — A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA.
+medium · Medium — Everything in between, and whatever Claude is still unsure about after looking. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself.
 full · Full — A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, a code review by someone who did not write it, and QA repeats what failed.
 first · First step? — The kind of request decides the first step. The size decides how much follows.
 cause · Reproduce it — In a copy with practice data. The cause is found first, and a test that fails because of it is written.
@@ -7669,15 +7669,15 @@ build · Build it — The builder, the checks and QA, as much as the size asks f
         <path data-edge-from="flow" data-edge-to="show" data-edge-label="settled" data-edge-key="9" data-edge-id="e18" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="653.2,470;653.2,415;832.8,415;832.8,384" d="M 653.2 470 L 653.2 427 Q 653.2 415 665.2 415 L 821.8 415 Q 832.8 415 832.8 404 L 832.8 384" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="kind" data-edge-to="answer" data-edge-label="question" data-edge-key="10" data-edge-id="e2" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="150.8,332;150.8,277;273.6,277;273.6,246" d="M 150.8 332 L 150.8 289 Q 150.8 277 162.8 277 L 262.6 277 Q 273.6 277 273.6 266 L 273.6 246" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <path data-edge-from="kind" data-edge-to="size" data-edge-label="change" data-edge-key="11" data-edge-id="e3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="166.8,358;221.60000000000002,358" d="M 166.8 358 L 221.60000000000002 358" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="size" data-edge-to="small" data-edge-label="one look" data-edge-key="12" data-edge-id="e4" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="273.6,332;273.6,308;333.6,308;333.6,140;273.6,140;273.6,116" d="M 273.6 332 L 273.6 319.52 Q 273.6 308 285.12 308 L 321.6 308 Q 333.6 308 333.6 296 L 333.6 152 Q 333.6 140 321.6 140 L 279.6 140 Q 273.6 140 273.6 134 L 273.6 116" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="size" data-edge-to="medium" data-edge-label="noticed" data-edge-key="13" data-edge-id="e5" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="325.6,358;385.2,358" d="M 325.6 358 L 385.2 358" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="size" data-edge-to="small" data-edge-label="harmless" data-edge-key="12" data-edge-id="e4" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="273.6,332;273.6,308;333.6,308;333.6,140;273.6,140;273.6,116" d="M 273.6 332 L 273.6 319.52 Q 273.6 308 285.12 308 L 321.6 308 Q 333.6 308 333.6 296 L 333.6 152 Q 333.6 140 321.6 140 L 279.6 140 Q 273.6 140 273.6 134 L 273.6 116" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="size" data-edge-to="medium" data-edge-label="between" data-edge-key="13" data-edge-id="e5" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="325.6,358;385.2,358" d="M 325.6 358 L 385.2 358" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="size" data-edge-to="full" data-edge-label="new or risky" data-edge-key="14" data-edge-id="e6" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="273.6,384;273.6,470" d="M 273.6 384 L 273.6 470" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <path data-edge-from="medium" data-edge-to="first" data-edge-label="begin" data-edge-key="15" data-edge-id="e7" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="489.2,351;539.2,351" d="M 489.2 351 L 539.2 351" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="full" data-edge-to="first" data-edge-label="begin" data-edge-key="16" data-edge-id="e8" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="325.6,496;341.6,496;341.6,531;25,531;25,55;711.2,55;711.2,358;695.2,358" d="M 325.6 496 L 333.92 496 Q 341.6 496 341.6 503.68 L 341.6 523 Q 341.6 531 333.6 531 L 33 531 Q 25 531 25 523 L 25 63 Q 25 55 33 55 L 703.2 55 Q 711.2 55 711.2 63 L 711.2 354 Q 711.2 358 707.2 358 L 695.2 358" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <path data-edge-from="first" data-edge-to="flow" data-edge-label="feature" data-edge-key="17" data-edge-id="e9" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="617.2,384;617.2,470" d="M 617.2 384 L 617.2 470" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-small" data-node-id="small" data-node-detail="A label, a color, a message or a default: something checked in one look. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA." data-node-label="Small" tabindex="0" role="button" aria-label="Focus Small, make it, test it, Done right away" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="make it, test it" data-node-context="Done right away" data-node-card="">
+        <g id="node-small" data-node-id="small" data-node-detail="A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA." data-node-label="Small" tabindex="0" role="button" aria-label="Focus Small, make it, test it, Done right away" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="make it, test it" data-node-context="Done right away" data-node-card="">
           <title>Small · make it, test it · Done right away</title>
           <rect x="221.60000000000002" y="64" width="104" height="52" rx="8" class="c-mask"/>
           <rect x="221.60000000000002" y="64" width="104" height="52" rx="8" class="c-messagebus" data-animate="node" style="--step:10" stroke-width="1.5"/>
@@ -7733,7 +7733,7 @@ build · Build it — The builder, the checks and QA, as much as the size asks f
           <text data-detail="context" x="87.80000000000001" y="370" class="t-muted" font-size="8.5" text-anchor="start" data-card-width="74">one of four</text>
         </g>
 
-        <g id="node-size" data-node-id="size" data-node-detail="Claude takes the smallest size that fits. Before it starts, it tells you the size, what happens and what is left out, and you can ask for another size. When the work turns out bigger, it stops, says so and moves up." data-node-label="How big?" tabindex="0" role="button" aria-label="Focus How big?, you hear it first, Claude" aria-pressed="false" data-node-kind="backend" data-node-sublabel="you hear it first" data-node-context="Claude" data-node-card="">
+        <g id="node-size" data-node-id="size" data-node-detail="Claude looks at what the change touches, then asks: what would a mistake cost, could it stop people, and what else behaves differently? It tells you the size, the reason and what is left out before it starts, and you can ask for another size. It looks again once the change is built, and moves up when needed." data-node-label="How big?" tabindex="0" role="button" aria-label="Focus How big?, you hear it first, Claude" aria-pressed="false" data-node-kind="backend" data-node-sublabel="you hear it first" data-node-context="Claude" data-node-card="">
           <title>How big? · you hear it first · Claude</title>
           <rect x="221.60000000000002" y="332" width="104" height="52" rx="8" class="c-mask"/>
           <rect x="221.60000000000002" y="332" width="104" height="52" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
@@ -7744,7 +7744,7 @@ build · Build it — The builder, the checks and QA, as much as the size asks f
           <text data-detail="context" x="226.60000000000002" y="370" class="t-muted" font-size="8.5" text-anchor="start" data-card-width="94">you hear it first</text>
         </g>
 
-        <g id="node-medium" data-node-id="medium" data-node-detail="It moves, reshapes or adds to something that is already there, and people will notice. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself." data-node-label="Medium" tabindex="0" role="button" aria-label="Focus Medium, one QA pass, Claude" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="one QA pass" data-node-context="Claude" data-node-card="">
+        <g id="node-medium" data-node-id="medium" data-node-detail="Everything in between, and whatever Claude is still unsure about after looking. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself." data-node-label="Medium" tabindex="0" role="button" aria-label="Focus Medium, one QA pass, Claude" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="one QA pass" data-node-context="Claude" data-node-card="">
           <title>Medium · one QA pass · Claude</title>
           <rect x="385.2" y="332" width="104" height="52" rx="8" class="c-mask"/>
           <rect x="385.2" y="332" width="104" height="52" rx="8" class="c-messagebus" data-animate="node" style="--step:3" stroke-width="1.5"/>
@@ -7898,13 +7898,13 @@ build · Build it — The builder, the checks and QA, as much as the size asks f
           <rect x="174.8" y="338" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
           <text x="194.20000000000002" y="348" class="t-edge-emphasis" font-size="8" text-anchor="middle">change</text>
         </g>
-        <g data-detail="context" data-edge-from="size" data-edge-to="small" data-edge-label="one look" data-edge-key="12" data-edge-id="e4">
+        <g data-detail="context" data-edge-from="size" data-edge-to="small" data-edge-label="harmless" data-edge-key="12" data-edge-id="e4">
           <rect x="341.6" y="270" width="48.4" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="365.8" y="280" class="t-muted" font-size="8" text-anchor="middle">one look</text>
+          <text x="365.8" y="280" class="t-muted" font-size="8" text-anchor="middle">harmless</text>
         </g>
-        <g data-detail="context" data-edge-from="size" data-edge-to="medium" data-edge-label="noticed" data-edge-key="13" data-edge-id="e5">
+        <g data-detail="context" data-edge-from="size" data-edge-to="medium" data-edge-label="between" data-edge-key="13" data-edge-id="e5">
           <rect x="333.59999999999997" y="338" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
-          <text x="355.4" y="348" class="t-edge-emphasis" font-size="8" text-anchor="middle">noticed</text>
+          <text x="355.4" y="348" class="t-edge-emphasis" font-size="8" text-anchor="middle">between</text>
         </g>
         <g data-detail="context" data-edge-from="size" data-edge-to="full" data-edge-label="new or risky" data-edge-key="14" data-edge-id="e6">
           <rect x="281.6" y="408" width="67.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
@@ -8159,7 +8159,7 @@ build · Build it — The builder, the checks and QA, as much as the size asks f
           <h3>Size is about care</h3>
         </div>
         <ul>
-          <li>The smallest size that fits is taken</li>
+          <li>When Claude is unsure, it takes medium</li>
           <li>A change that could do harm is always full</li>
           <li>You can always ask for another size</li>
         </ul>

@@ -24,7 +24,12 @@ Background for changing the loop. Nothing reads this at run time. Researched 202
 | Looking back only for a bet, with no numbers by default | The author, 2026-12-27: useful, but it depends on the project and is not for each simple request | Judgment |
 | A log of surprises, and nothing that acts on it | An idea from 2026-12-27. See "What is known about loops that learn": first find out whether anything repeats. 10 builds and 3 repeats are judgment | Trial |
 | Three sizes: small, medium, full | Job Desk, 2026-12-27: a menu change got the full treatment and took 78 minutes. The numbers (5 checks, one QA pass) are judgment | First-hand, once |
+| A look at the product before the size, and three questions: what a mistake costs, whether it stops people, what else behaves differently | The words of a request do not show what it touches. Compound also reads a little before it sizes, and dropped a limit on changed lines because [it stood in for the question of consequence](https://github.com/EveryInc/compound-engineering-plugin/blob/main/docs/solutions/skill-design/review-cost-is-in-entering-the-spine-not-the-findings.md) | Shared pattern, and tried: see "How the size was tested" |
+| Medium when unsure, and never full on doubt alone | The author, 2026-12-28: rather safe than risky, but not at the cost of a long wait for a small fix | First-hand |
+| The chat that does the work also picks the size | Practice runs on 2026-12-28: calling a risky request a quick and tiny thing did not make the size smaller in 15 of 15 runs. Not tried at the end of a long chat | Tried, few runs |
 | A fault is sorted by who caused it and whether it matters | Same build: 31 minutes on four small faults, one of them from the change. The fix for an old one added the most complicated code | First-hand, once |
+| A serious fault that stays in is named to the user before going live | The chat that sorts the faults also wants to be done. In practice runs on 2026-12-28, with one user and no yes needed, it told the user beforehand in 0 of 6 runs without the rule and in 6 of 6 with it, and stayed silent about a cosmetic fault | Tried, few runs |
+| The size stands in the history and in the log, small changes included | What the author notices is mostly slowness, so the rules lean toward speed. The log left small changes out, so one that was sized too small could never show up | Found by reading |
 | Small faults are fixed without asking, in one round after going live | Two builds pulled in opposite directions. 2026-12-27: 31 minutes on small faults before going live. 2026-12-28: five were brought to the user as a question, who asked why they were not simply fixed. Live first, because nobody can always tell beforehand that a fix is small, and then a wrong guess holds nothing back | First-hand, twice. Not yet tried on a real change |
 | That round stops on things that can be seen: a fix fails, breaks something, or is not small after all. At most 5 faults, and no second round after a "go on" | The user's worry: each fix turns up the next one. "Am I off track?" is a judgment, and these are easier to see. The limit of 5 is GSD's | Shared pattern, see below |
 | Related tests while building, the full set once | Same build: 51 of 78 minutes were spent waiting on tests. 15 full runs of one test found no fault in the product that a single run would have missed | First-hand, once |
@@ -51,18 +56,31 @@ Read in their own files on 2026-12-27.
 | Fresh eyes | Separate reviewers | Separate agents for each step | Not checked | Separate reviewers | Separate QA |
 | Can block Claude | No, strong wording | A guard that only warns, off by default | Not checked | Not checked | No |
 
+### How the size was tested
+
+On 2026-12-28, with 23 requests for two made-up products with real code. For each product, four fresh chats that never saw the rule said how much checking each change deserved. Then both versions of the rule sized every request twice, each time in a new chat.
+
+| | 1.11 | 1.12 |
+|---|---|---|
+| The size most judges gave | 27 of 46 | 34 of 46 |
+| Small, where the judges wanted a tester | 6 | 2 |
+| Heavier than the judges wanted | 12 | 7 |
+
+The judges are the same kind of model as the one that is judged, and no person checked their answers. Two lines had been added because they fitted the answers the author of the rule expected. The judges disagreed with those answers, and the lines were taken out. So write the expected sizes before the rule, and have them written by someone who has not seen it. The second look after building was tried on two changes, three times each, one wording before the last. It caught the one that reached too far every time, and so did 1.11, so its gain is not shown. It stays because a rule without a moment was skipped before (saying the size, 2026-12-27).
+
 ### Rule by rule
 
 Read in their own files on 2026-12-27: Superpowers, Compound Engineering, Anthropic's `feature-dev` plugin and its article on [harness design](https://www.anthropic.com/engineering/harness-design-long-running-apps), and the installed GSD.
 
 | Rule | What they do | Ours |
 |---|---|---|
-| Size the work | Superpowers: a change shown whole, a small change, a project. GSD: fast, quick, full. Compound: a trivial route | Same, three sizes. Compound takes the fuller route when unsure and we take the smaller: one user, easy to undo |
+| Size the work | Superpowers: a change shown whole, a small change, a project. GSD: fast, quick, full. Compound: a trivial route | Same, three sizes. When unsure, Compound takes the fuller route. We take medium, and look first (since 1.12) |
 | Say the size first | Superpowers says it in plain words and the user can override | Same, since 1.5 |
 | Related tests while building, the full set once at the end | Superpowers: the focused test while iterating, the full suite once before the commit | Same |
 | Full set for a small change | Superpowers: always before finishing. GSD fast: existing tests, or a quick check | Between them: live first, full set right after, only when one person has it and it can be undone at once |
 | Which faults hold a change back | Superpowers: critical and important ones, minor ones are noted. Problems in code the fix did not touch do not block. Anthropic's reviewer leaves out what was there before | Same, plus: anything that loses data or stops someone, whoever caused it |
 | Small faults that hold nothing back (read 2026-12-28) | [Superpowers](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/references/final-review.md): noted while building, then one batch before the merge and no second one. What is seen outside the fix never extends it. It decides by itself and lists the rest. [GSD](https://github.com/open-gsd/gsd-core/blob/next/gsd-core/workflows/audit-fix.md): its review never blocks, and fixing is a command. `audit-fix` takes at most 5, undoes a fix that fails the tests and stops there. [Compound](https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/lfg/references/review-followup.md): clear fixes before the pull request, the rest listed in it. [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/step-04-review.md): trivial ones before the commit. GSD and BMAD leave faults that were there before. Anthropic's `feature-dev` asks each time | One batch and no second one, as in Superpowers. Undo and stop at the first failure, as in GSD. Ours alone: the main change is live first, because this loop goes live itself where theirs end at a merge or pull request. Old faults are included when the fix is small, because the user expected that. If the round breaks or surprises twice, leave old ones out, as GSD and BMAD do |
+| Overruling a reviewer (read 2026-12-28) | Superpowers: the main chat may, with every ruling written down, and "silent discards are forbidden". [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/step-04-review.md): it gives its own verdict on each finding, because the reviewer lacks the context, with evidence | It may, and tells the user before going live when the fault was called serious |
 | Someone else reads the code | Superpowers after every task and at the end. Anthropic's plugin has separate reviewers | For a full change only, since 1.5 |
 | Separate judge | Anthropic: worth its cost only when the task is beyond what the model does reliably alone | None for small, one pass for medium, repeated for full |
 | Written plan between design and code | Superpowers, GSD, Spec Kit | None. Anthropic dropped the splitting into pieces with a newer model and kept the scoping, which is our brief |

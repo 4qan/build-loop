@@ -1,5 +1,13 @@
 # Changes
 
+## 1.12, 2026-12-28: it looks before it picks a size
+- Before it names a size, the loop looks at what the change would touch in your product. A request that sounds tiny can reach further than its words: a new order in a list can also change which order gets shipped next.
+- The size follows from what a mistake would cost, whether it could stop people, and what else behaves differently. How many files change does not count.
+- When it is unsure, it takes medium: a short list of checks and one test pass. Doubt alone never makes a change full.
+- It tells you the reason with the size, so you can correct it in a few words. It looks at the size once more when the change is built.
+- When a check failed or the tester found something serious, and it wants to go live anyway, it tells you first what was found and why that can wait. Before, you heard it at the end.
+- The history of your product now names the size of each change, so you can see later whether changes were sized too small.
+
 ## 1.11, 2026-12-28: the flow first, and questions anyone can answer
 - Before any screen, you see how something new will work: the steps, the decisions with their branches, and what can go wrong. Questions come up there, while changing the answer is still cheap. The screens follow once the flow is settled.
 - A change gets a flow only when its steps or decisions change. Small changes get none.

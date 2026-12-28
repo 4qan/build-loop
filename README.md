@@ -28,16 +28,16 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
 
 1. **It sorts the request.** A question gets an answer. A bug is reproduced before anything is changed. An improvement is measured first. For a feature you first see how it works, with its branches and what can go wrong, then the screens, and only then is code written.
 2. **It asks in plain words.** You need no technical knowledge. A question is one decision at a time, with what each choice means for you and which one it recommends. Technical choices that change nothing for you are made for you.
-3. **It picks a size and tells you.** The first line you read says what will happen and what is left out, and you can ask for another size.
+3. **It looks, picks a size and tells you why.** It first finds what the change would touch in your product. The first line you read says the size, the reason, what will happen and what is left out, and you can ask for another size. When it is unsure, it takes medium.
 
    | Size | For | What happens |
    |---|---|---|
-   | Small | A label, a color, a default | Make it, test it, switch it on |
-   | Medium | A change to something you already use | A brief of at most 5 checks, a builder, one QA pass |
+   | Small | A mistake would cost nothing and stop nobody, such as a label or a color | Make it, test it, switch it on |
+   | Medium | Everything in between | A brief of at most 5 checks, a builder, one QA pass |
    | Full | A new flow, a change to saved data, or anything that could do harm | Every step, a code review, and QA again after the fixes |
 
 4. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code.
-5. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back.
+5. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back. When it goes live with something the tester called serious, it tells you first.
 6. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone. Then it fixes the small faults in one round, without asking. When one turns out bigger than it looked, it stops, undoes that fix and asks whether to go on.
 7. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
 
@@ -131,6 +131,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
+- The new way of picking a size (1.12) was compared on 23 requests for two made-up products, and not yet on a real change.
 - The medium size, version 1.5's rules, your own skills, connected tools and the round for small faults have been tried on made-up cases, and not yet on a real change.
 - The flow before the screens and the new way of asking (1.11) have been tried on made-up requests, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.

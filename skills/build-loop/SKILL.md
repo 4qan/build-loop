@@ -59,15 +59,24 @@ Questions for later, how you will build it and how you will test it come when it
 - Split a message with several requests, and give each its own path. Build the ones that touch the same files together, once the last yes they need is in.
 - When a bug turns out to be a missing feature, say so and switch.
 
-**Then pick the size.** Take the smallest one that fits. When the work turns out to be bigger, stop, say so, and move up. A change that could do harm (section 2) is always full.
+**Then look, and pick the size.** The words of a request do not show what it touches. Before you name a size, find where this lives in the product and what else uses it: a few searches, with no agents and no plan. Stop as soon as you can answer these three. When there is no product yet, answer from the request.
+
+1. **What would a mistake cost?** Money, private or lost data, a wrong number someone relies on, or something wrong reaching people outside.
+2. **Could a mistake stop people from doing what they came for?** Judge what can break and not where it is: the color of the Pay button stops nobody.
+3. **How far does it reach?** Count what behaves differently and not the files. A word that changes in ten places is one thing, and one number that three parts use is three.
 
 | Size | When | What it gets |
 |---|---|---|
-| **Small** | You can check it in one look or one run: a label, a color, a message, a default | Do it, run the related tests, save a version, switch it on, check it there. No brief, no agents, no QA. When the full test set runs: see Tests |
-| **Medium** | It moves, reshapes or adds to something that is already there, and whoever uses it will notice | The path above with a brief of at most 5 checks and one QA pass. You check the fixes yourself |
-| **Full** | A new flow from start to end, saved data changes shape, or it could do harm | Every step, a review of the code, and QA repeats what failed |
+| **Small** | A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults | Do it, run the related tests, look at the size again, save a version, switch it on, check it there. No brief, no agents, no QA. When the full test set runs: see Tests |
+| **Medium** | Everything in between, and whatever you are still unsure about after looking | The path above with a brief of at most 5 checks and one QA pass. You check the fixes yourself |
+| **Full** | A new flow from start to end, saved data changes shape, or it could do harm (section 2) | Every step, a review of the code, and QA repeats what failed |
 
-**Say it before you start,** in the first line the user reads: the size, what happens, and what is left out. For example: "Small change: I make it, test it and switch it on. Nobody else tests it." They can ask for another size. Say it again in one line when you are done, or a small change looks as if the loop was skipped.
+- When you found something that a careless version would break, it is at least medium, also when you know how to avoid it.
+- Doubt makes a change medium and never full. The exception is harm: look until you know whether it could do any.
+
+**Say it before you start,** in the first line the user reads: the size, the reason in a few words, what happens, and what is left out. For example: "Small change, only the text of one button: I make it, test it and switch it on. Nobody else tests it." Or: "Medium change, because the invoices use the same number: ..." They can ask for another size. Say it again in one line when you are done, or a small change looks as if the loop was skipped.
+
+**Look at the size again once it is built,** before QA or going live, from what really changed. When it needs a bigger one, say so and do what that adds. It never goes down on the way.
 
 The goal is that the change works and nothing important broke. A product with no faults left anywhere is not the goal, and never a reason to hold a change back.
 
@@ -83,7 +92,7 @@ Answer these while sorting, whatever the kind of request. Each yes adds one thin
 
 | Question | A yes adds |
 |---|---|
-| **Could it do harm?** It sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. | "Must never happen" lines in the brief, or in the bug report. Start from the project's own list |
+| **Could it do harm?** It changes whether, to whom or how much something sends, spends or deletes, shows private data, changes who may do what, or lets something act by itself. New words or another hour for something people already get is no harm by itself. | "Must never happen" lines in the brief, or in the bug report. Start from the project's own list |
 | **Is it in use?** Anyone, the user included, already uses it, or it will work on real data. | The Go live step |
 | **Is it a bet?** It is built for a result that passing checks cannot show, and that result would decide whether it stays. | A "Worth it if" line in the brief, and Look back |
 
@@ -152,6 +161,8 @@ Beyond small edits, skip QA only when nothing a person sees or does has changed 
 
 Look at the old version when you cannot tell who caused it. When the fix for a small fault would be more complicated than the fault is annoying, it belongs in the last row.
 
+**Never lower a fault quietly.** You want to be done, and the tester does not know the whole product. So when a check failed, or the tester or the reviewer calls a problem blocking or misleading, and you want to go live without fixing it, look at it yourself first. Then tell the user before it goes live, in one line: what was found, and why it can wait. This is no question, unless going live needs their yes anyway.
+
 **Repeat.** Send what must be fixed to the same builder, or fix a few lines yourself. For a medium change, repeat the failed steps and the main flow yourself, once. When something still fails, go on as a full change. For a full one, QA repeats them. Stop after 3 rounds, or sooner when the failures stop dropping, and bring the user the one decision that is left.
 
 **Go live.** The project says how, under "Goes live". The order is the same everywhere:
@@ -170,7 +181,7 @@ Ask first, with one question that covers the whole change, when other people use
 
 **Finish.** Read the user's original words again and compare them with the result. Done means every check passed with evidence you looked at yourself, or is named as not tested or as a small fault left for later. Bring the record up to date, then tell them what they can do now.
 
-Then the loop's own log, when there is a `LOG.md` in the folder of this package, for everything but a question or a small edit: add 1 to "Builds so far". Add a row only for a surprise: you left the path, a check missed something, or the user corrected you. Write one plain sentence with the cause, and no client names or private details. Change no rule because of it. When the count reaches 10, tell the user the log is ready to be read.
+Then the loop's own log, when there is a `LOG.md` in the folder of this package, for every change: add 1 to the count of its size. Add a row only for a surprise: you left the path, a check missed something, the user corrected you, or you fixed a fault that an earlier change had put live. Name the size of the change that caused it, and write one plain sentence with the cause, and no client names or private details. Change no rule because of it. When medium and full together reach 10, tell the user the log is ready to be read.
 
 **Look back.** Only for a bet. At Finish, put it in `WORK.md` under Next, with the moment to look (after some uses, or a date). When that moment has passed and the user opens the project, say in one or two sentences what happened and whether you would keep, change or remove it. The answer goes in that version's entry in `HISTORY.md`.
 

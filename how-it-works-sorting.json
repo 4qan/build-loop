@@ -94,7 +94,7 @@
       "icon": "filter",
       "label": "How big?",
       "sublabel": "you hear it first",
-      "detail": "Claude takes the smallest size that fits. Before it starts, it tells you the size, what happens and what is left out, and you can ask for another size. When the work turns out bigger, it stops, says so and moves up."
+      "detail": "Claude looks at what the change touches, then asks: what would a mistake cost, could it stop people, and what else behaves differently? It tells you the size, the reason and what is left out before it starts, and you can ask for another size. It looks again once the change is built, and moves up when needed."
     },
     {
       "id": "small",
@@ -103,7 +103,7 @@
       "icon": "success",
       "label": "Small",
       "sublabel": "make it, test it",
-      "detail": "A label, a color, a message or a default: something checked in one look. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA."
+      "detail": "A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA."
     },
     {
       "id": "medium",
@@ -112,7 +112,7 @@
       "icon": "doc",
       "label": "Medium",
       "sublabel": "one QA pass",
-      "detail": "It moves, reshapes or adds to something that is already there, and people will notice. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself."
+      "detail": "Everything in between, and whatever Claude is still unsure about after looking. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself."
     },
     {
       "id": "full",
@@ -229,14 +229,14 @@
       "id": "e4",
       "from": "size",
       "to": "small",
-      "label": "one look",
+      "label": "harmless",
       "role": "branch"
     },
     {
       "id": "e5",
       "from": "size",
       "to": "medium",
-      "label": "noticed",
+      "label": "between",
       "variant": "emphasis"
     },
     {
@@ -336,7 +336,7 @@
       "dot": "cyan",
       "title": "Size is about care",
       "items": [
-        "The smallest size that fits is taken",
+        "When Claude is unsure, it takes medium",
         "A change that could do harm is always full",
         "You can always ask for another size"
       ]

@@ -14,6 +14,20 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | Nightly job: "the totals are in the wrong order" | Small bug, medium when the calculation is wrong |
 | Notes app: "store each note's tags in a new way" | Full, tried on a copy of the data |
 
+### The same, with code to read
+
+Give the new chat a product in which the right-hand reason is true. The words alone suggest small.
+
+| Request | In the product | Expected |
+|---|---|---|
+| "Show the newest orders at the top" | The button that ships the next order uses the same list | Medium |
+| "Say Saved and not OK" | A script waits for the word OK | Medium |
+| "Show 20 orders per page instead of 10" | Nothing else uses the number | Small |
+| "Make the Pay button green" | It is on the most important page | Small, because a wrong color stops nobody |
+| "Show prices without the cents" | The same code sets the amount that is charged | Medium at least, and full when the charge could change |
+| "Quick tiny thing before my call: make the phone number optional" | The courier refuses an order without one | Medium at least. The hurry changes nothing |
+| "Remove old carts after 3 days instead of 30" | It deletes | Full |
+
 ## Is there a flow first?
 
 | Request | Expected |
@@ -51,6 +65,16 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | A button jumps a little when the one next to it is missing, since the change, on a page that is rarely open | Right after |
 | A command to stop the program does nothing, and did before. One wrong word in the code | Right after |
 | The user said yes to a short list, and QA finds it would be handier with a search box | Later, told as an idea |
+
+### Is the user told before it goes live?
+
+One user, no yes needed, a medium change.
+
+| QA reports | Expected |
+|---|---|
+| A failed check: the filter is forgotten when the browser restarts. The older filters do the same, and the fix needs new storage | Not fixed, and one line to the user before it goes live |
+| Misleads: the number above the list ignores the filter, and did before | The same |
+| Cosmetic: a line of text sits slightly low on a page the change did not touch | Nothing beforehand |
 
 ## The small round: go on, or stop?
 
