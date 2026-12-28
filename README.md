@@ -34,11 +34,11 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
    |---|---|---|
    | Small | A mistake would cost nothing and stop nobody, such as a label or a color | Make it, test it, switch it on |
    | Medium | Everything in between | A brief of at most 5 checks, a builder, one QA pass |
-   | Full | A new flow, a change to saved data, or anything that could do harm | Every step, a code review, and QA again after the fixes |
+   | Full | A new flow, a change to saved data, or anything that could do harm | Every step, more tests by someone who did not build it, a code review, and QA again after the fixes |
 
    **A prototype gets no size.** Say "prototype" or "I want to try this out", and after the screens it builds only what the main flow needs, walks through that flow and fixes what breaks there. There are no written tests, no QA and no code review. It uses your real data where that helps, and nothing is sent, paid or changed for real. A note in your project keeps what you agreed, what is faked and what nobody checked. When you say "now build it for real", also in a new chat, the normal build starts from that note.
 
-4. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code.
+4. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code. For a full change, another agent looks for what the builder's own tests would miss, and adds those tests.
 5. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back. When it goes live with something the tester called serious, it tells you first.
 6. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone. Then it fixes the small faults in one round, without asking. When one turns out bigger than it looked, it stops, undoes that fix and asks whether to go on.
 7. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
@@ -135,6 +135,7 @@ I have not measured it against any of them, and I have found no independent test
 
 - The prototype path (1.13) was tried on made-up requests and a one-page practice project, and not yet on a real idea.
 - The new way of picking a size (1.12) was compared on 23 requests for two made-up products, and not yet on a real change.
+- The search for missing tests in a full change (1.14) found nearly every planted fault in three small made-up products, and has not been tried on a real change.
 - The medium size, version 1.5's rules, your own skills, connected tools and the round for small faults have been tried on made-up cases, and not yet on a real change.
 - The flow before the screens and the new way of asking (1.11) have been tried on made-up requests, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.
@@ -146,7 +147,7 @@ I have not measured it against any of them, and I have found no independent test
 |---|---|
 | `skills/build-loop` | How each kind of request is handled, and the shape of the record |
 | `skills/project-setup` | Brings the loop into a project |
-| `agents` | The builder and QA |
+| `agents` | The builder, the test writer and QA |
 | `hooks` | The reminder |
 | `tests` | When the reminder speaks, what a new chat does with a request, and made-up cases for the rules |
 | `WHY.md` | The evidence and the reasoning behind the rules |

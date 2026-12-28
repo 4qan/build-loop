@@ -183,7 +183,7 @@
       "icon": "success",
       "label": "Compare",
       "sublabel": "and try to break it",
-      "detail": "Claude compares the result with your own words. If the change could do harm, Claude also tries to cause that harm in a copy, by every way in. For a full change, someone who did not write the code reviews it."
+      "detail": "Claude compares the result with your own words. If the change could do harm, Claude also tries to cause that harm in a copy, by every way in. For a full change, one worker adds the tests that the builder's own would miss, and another reviews the code."
     },
     {
       "id": "golive",

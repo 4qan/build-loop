@@ -84,7 +84,7 @@ Questions for later, how you will build it and how you will test it come when it
 |---|---|---|
 | **Small** | A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults | Do it, run the related tests, look at the size again, save a version, switch it on, check it there. No brief, no agents, no QA. When the full test set runs: see Tests |
 | **Medium** | Everything in between, and whatever you are still unsure about after looking | The path above with a brief of at most 5 checks and one QA pass. You check the fixes yourself |
-| **Full** | A new flow from start to end, saved data changes shape, or it could do harm (section 2) | Every step, a review of the code, and QA repeats what failed |
+| **Full** | A new flow from start to end, saved data changes shape, or it could do harm (section 2) | Every step, more tests by someone who did not build it, a review of the code, and QA repeats what failed |
 
 - When you found something that a careless version would break, it is at least medium, also when you know how to avoid it.
 - Doubt makes a change medium and never full. The exception is harm: look until you know whether it could do any.
@@ -141,6 +141,11 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 **Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work.
 
 **Build or fix.** Give the brief, or the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
+
+**Tests by someone else.** Only for a full change, as soon as it is built. The builder's tests share the builder's reading of the brief, and its blind spots. So give the brief, the changed product and the version from before the change to one `build-loop:test-writer` agent. Pass on nothing from the builder's report. It adds the tests that are missing and changes nothing else.
+- **What fails** is sorted like everything else. When it has to be fixed, the builder gets the test, and either fixes the code or says in one sentence why the test is wrong. It never changes the test.
+- **They disagree:** the brief decides. When the test asks for something that neither the brief nor the version before says, correct it or drop it. When the brief can be read in two ways, ask the user if they would notice the difference, and decide it yourself if not.
+- The tests that are right stay in the project. Drop one that fails for something you leave as it is, and note the fault as usual.
 
 **Tests** cost more time than code, so each run needs a reason:
 - While building or fixing, run only the tests for what changed.
@@ -206,6 +211,7 @@ Then the loop's own log, when there is a `LOG.md` in the folder of this package,
 |---|---|---|
 | Sorting, design, brief, finding causes, judging | You | this chat |
 | Writing code and its tests | `builder` | set in the agent |
+| Finding what the builder's tests miss, for a full change | `test-writer` | set in the agent |
 | Using a page like a person, in a browser | `qa` | set in the agent |
 | Using any other product, or research that means reading a lot | `general-purpose`, started on the spot | Sonnet, high |
 | Finding files or listing things | `Explore`, started on the spot | Haiku, low |

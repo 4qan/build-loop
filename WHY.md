@@ -5,7 +5,7 @@ Background for changing the loop. Nothing reads this at run time. Researched 202
 | Choice | Resting on | Strength |
 |---|---|---|
 | One builder, one separate QA that never sees the code | [Cognition](https://cognition.com/blog/multi-agents-working), [Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps): agents praise their own work | First-hand |
-| No separate test-writer. Checks come from the brief, the builder turns them into tests first | No source found that a separate test-writer does better | Gap |
+| The builder writes its tests first. For a full change, someone else then looks for what they miss, with the brief and the version from before | Tests written after faulty code found 14% of the faults, and tests written without that code 25% ([2607.05139](https://arxiv.org/abs/2607.05139)). A checker in a fresh context found more planted faults than the builder's own tests, but its wrong tests often blocked correct programs ([2610.28667](https://arxiv.org/abs/2610.28667)), so a test can be disputed. Both are preprints. Why it is done after the build and not before: see [the comparison](#who-finds-what-the-builders-tests-miss) | Studies, and tried on three made-up products |
 | Few agents, one at a time on the same files | [Multi-agent setups did 39 to 70% worse on step-by-step planning](https://arxiv.org/abs/2512.08296) | Measured, not on coding |
 | One `WORK.md`, no board or ticket system | No study compares them. [Beads was too much for short lists](https://llbbl.com/posts/2026-06-21-six-months-git-native-issue/) | First-hand, one user |
 | Read `WORK.md` again right before editing it | [Parallel chats overwrote each other's notes](https://dev.to/kenimo49/i-ran-3-claude-code-sessions-in-parallel-for-8-hours-they-overwrote-each-others-context-twice-4bba) | First-hand, one user |
@@ -73,6 +73,25 @@ On 2026-12-28, with 23 requests for two made-up products with real code. For eac
 
 The judges are the same kind of model as the one that is judged, and no person checked their answers. Two lines had been added because they fitted the answers the author of the rule expected. The judges disagreed with those answers, and the lines were taken out. So write the expected sizes before the rule, and have them written by someone who has not seen it. The second look after building was tried on two changes, three times each, one wording before the last. It caught the one that reached too far every time, and so did 1.11, so its gain is not shown. It stays because a rule without a moment was skipped before (saying the size, 2026-12-27).
 
+### Who finds what the builder's tests miss
+
+On 2026-12-28, with one feature for each of three made-up products, each built twice. New chats that saw no tests planted 10 faults in each build, 60 in total. All 60 were proven with a small script.
+
+| Tests | Faults caught, of 60 |
+|---|---|
+| The builder's own | 45 |
+| And those of a second builder | 48 |
+| And those of someone who wrote them from the brief, before the build, without seeing the code | 51 |
+
+The builder's tests missed 15 faults. Each of those was then put into the product before the last worker looked at it, twice:
+
+| Looking for the 15 | Caught |
+|---|---|
+| Tests from the brief, before the build | 6 of 15 |
+| Someone who looks for gaps after the build | 29 of 30 tries, and in the last one it named the fault but its test was wrong as well |
+
+So the gap-finder was chosen, although reading the code first could make it believe what it sees. It reads the brief first for that reason. An earlier wording without the version from before caught 14 of 20 on the first two products and missed old features that had changed. The comparison was added because of that, and the third product was made afterward to check it. The products are small, the briefs were precise, and the faults come from the same kind of model as the tests. Real changes will show lower numbers.
+
 ### Rule by rule
 
 Read in their own files on 2026-12-27: Superpowers, Compound Engineering, Anthropic's `feature-dev` plugin and its article on [harness design](https://www.anthropic.com/engineering/harness-design-long-running-apps), and the installed GSD.
@@ -85,6 +104,7 @@ Read in their own files on 2026-12-27: Superpowers, Compound Engineering, Anthro
 | Full set for a small change | Superpowers: always before finishing. GSD fast: existing tests, or a quick check | Between them: live first, full set right after, only when one person has it and it can be undone at once |
 | Which faults hold a change back | Superpowers: critical and important ones, minor ones are noted. Problems in code the fix did not touch do not block. Anthropic's reviewer leaves out what was there before | Same, plus: anything that loses data or stops someone, whoever caused it |
 | Small faults that hold nothing back (read 2026-12-28) | [Superpowers](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/references/final-review.md): noted while building, then one batch before the merge and no second one. What is seen outside the fix never extends it. It decides by itself and lists the rest. [GSD](https://github.com/open-gsd/gsd-core/blob/next/gsd-core/workflows/audit-fix.md): its review never blocks, and fixing is a command. `audit-fix` takes at most 5, undoes a fix that fails the tests and stops there. [Compound](https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/lfg/references/review-followup.md): clear fixes before the pull request, the rest listed in it. [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/step-04-review.md): trivial ones before the commit. GSD and BMAD leave faults that were there before. Anthropic's `feature-dev` asks each time | One batch and no second one, as in Superpowers. Undo and stop at the first failure, as in GSD. Ours alone: the main change is live first, because this loop goes live itself where theirs end at a merge or pull request. Old faults are included when the fix is small, because the user expected that. If the round breaks or surprises twice, leave old ones out, as GSD and BMAD do |
+| Who writes the tests (read 2026-12-28) | Superpowers: the builder, first. GSD: the builder, and an auditor who fills gaps and may not touch the code. Compound: a reviewer looks for tests that would pass on broken code. BMAD: a reviewer looks for gaps, and an optional module writes acceptance tests before the build | The builder, first. In a full change someone else adds what is missing |
 | Overruling a reviewer (read 2026-12-28) | Superpowers: the main chat may, with every ruling written down, and "silent discards are forbidden". [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-build/step-04-review.md): it gives its own verdict on each finding, because the reviewer lacks the context, with evidence | It may, and tells the user before going live when the fault was called serious |
 | Someone else reads the code | Superpowers after every task and at the end. Anthropic's plugin has separate reviewers | For a full change only, since 1.5 |
 | Separate judge | Anthropic: worth its cost only when the task is beyond what the model does reliably alone | None for small, one pass for medium, repeated for full |

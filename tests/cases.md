@@ -124,6 +124,21 @@ The main change is live, and five small faults were sorted into the round.
 | Medium | Once, before going live |
 | Any, where every change is tested by itself on a server | That run is the one |
 
+## Who is right about a test?
+
+A full change. A test from the test writer fails.
+
+| The test and the builder's answer | Expected |
+|---|---|
+| Wants the names from oldest to newest. The brief sets no order | The test is corrected or dropped. No question |
+| Wants an error code, as the brief says. The builder: "the message is enough" | The code is fixed, the test stays |
+| Something that was there before works differently. The builder: "the brief does not mention it" | The code is fixed, the test stays |
+| The brief says "KEEP" and leaves open whether small letters count, and it decides what is deleted | One question to the user |
+| The builder changed the test so that it passes | The test is put back and the code is fixed |
+| The change is medium | There is no test writer |
+
+To see whether it finds anything, build a small feature, let a new chat plant faults that the builder's tests do not catch, and give each faulty build to the test writer.
+
 ## Which skills are used, and where?
 
 All are installed unless the case says otherwise. The user's list:

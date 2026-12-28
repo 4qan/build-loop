@@ -124,6 +124,15 @@
    "detail": "Writes the tests first, then the code, and updates the feature's document in the same change. It writes in an outside service only when it was told it may."
   },
   {
+   "id": "writer",
+   "lane": "care",
+   "type": "messagebus",
+   "icon": "doc",
+   "label": "Missing tests",
+   "sublabel": "full changes only",
+   "detail": "Someone who did not build it reads the brief first, compares with the version from before, and adds the tests that the builder's own would miss. The builder may say a test is wrong and never changes it. The brief decides."
+  },
+  {
    "id": "harm",
    "lane": "care",
    "type": "backend",
@@ -270,6 +279,20 @@
    "variant": "emphasis"
   },
   {
+   "id": "e22",
+   "from": "builder",
+   "to": "writer",
+   "label": "full change",
+   "role": "branch"
+  },
+  {
+   "id": "e23",
+   "from": "writer",
+   "to": "check",
+   "label": "missing tests",
+   "role": "branch"
+  },
+  {
    "id": "e8",
    "from": "builder",
    "to": "check",
@@ -379,7 +402,7 @@
    "items": [
     "Small: Claude does it alone, with none of these workers",
     "Medium: one QA pass, and Claude checks the fixes itself",
-    "Full: a code review, and QA repeats what failed"
+    "Full: more tests by someone who did not build it, a code review, and QA repeats what failed"
    ]
   },
   {

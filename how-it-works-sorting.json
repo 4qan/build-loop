@@ -130,7 +130,7 @@
       "icon": "eye",
       "label": "Full",
       "sublabel": "and a code review",
-      "detail": "A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, a code review by someone who did not write it, and QA repeats what failed."
+      "detail": "A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, more tests and a code review by workers who did not build it, and QA repeats what failed."
     },
     {
       "id": "first",

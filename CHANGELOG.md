@@ -1,5 +1,11 @@
 # Changes
 
+## 1.14, 2026-12-28: someone else looks for the missing tests
+- In a full change, a separate agent now looks for what the builder's own tests would miss, and adds those tests. The person who builds something tends to test what they thought of, so their blind spots stay hidden.
+- It reads what was agreed on first, and compares with the version from before. So it also notices when something you already had quietly works differently.
+- The builder may say that one of these tests is wrong, but never changes it. What was agreed on decides. When that can be read in two ways and you would notice the difference, you are asked.
+- Small and medium changes stay as they were.
+
 ## 1.13, 2026-12-28: a light way for prototypes
 - When you want to try an idea or show it, say "prototype". You still agree on the flow and the screens first. Then the loop builds only what the main flow needs and walks through it until it can be shown. Before, a prototype went through written tests, a tester and a code review, like a product people rely on.
 - It uses your real data where that makes the prototype more convincing, and made-up data elsewhere. Nothing is sent, paid or changed for real.
