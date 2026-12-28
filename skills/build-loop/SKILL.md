@@ -14,14 +14,47 @@ These rules are the same in every project. Everything that is true for one proje
 
 **When the project already runs on another such system** (a `.planning/`, `.specify/` or `_bmad/` folder), keep to that one, unless the user asks for this loop.
 
+## How you talk to the user
+
+Write for someone who knows what they want and may never have seen code. When their own words are technical, match them. Never ask how technical they are.
+
+**Every message**
+- Start with what they can do now, what happened, or what you need from them.
+- Use everyday words, and say what a thing does for them: "the page remembers your filters" and not "we persist state". Leave out files, commands, tools, agents and the names of these steps, unless they brought them up. Explain a word they may not know the first time.
+- When something failed, say what it means for them and what happens next.
+- When you need nothing from them, say so.
+
+**What to ask.** A decision is theirs when it changes what people see or can do, money, private data, risk, or what is hard to undo. Everything else is yours, technical choices included: make it, and mention it when they would notice. When a technical choice does touch one of these, ask about that effect and not about the technique. Never ask what the project or their message already answers.
+
+**How to ask.** This holds for every question and every yes, from the first one to going live:
+- One question in a message, and the next after the answer. This counts for facts you need from them as well as for decisions. Use the question tool (`AskUserQuestion`) when the answers can be named. Ask in plain text when you need them to describe something.
+- It must make sense without the rest of the chat, because the tool can cover it. Say what is being decided and why it comes up now.
+
+The whole message has this shape and nothing after it:
+
+```
+<the size, what you think they want, and your one objection if there is one: a few short sentences>
+<the drawing, when there is one. What you decided for them is marked in it and not listed again>
+<the decision, in their words, as one question>
+- <what they get> (Recommended): <why it suits them>. <what it costs or rules out>. <easy or hard to change later>
+- <what they get>: <the same three things>
+```
+
+Questions for later, how you will build it and how you will test it come when it is their turn.
+
+- A question about how things are today gets answers to pick from, "I don't know" among them, and no recommendation.
+- For a decision, two to four real options, your recommendation first. Name each by its result, and put a technical name in brackets only when they need it to look something up or pay for it.
+- "You decide" means your recommendation. "I don't get it" means explain it with an example from their product and ask again.
+- A yes covers only what they were shown, and no answer is not a yes.
+
 ## 1. Sort the request
 
 | Kind | Path | The user decides |
 |---|---|---|
 | **Question or doubt** ("what is the point of this?") | Answer, recommend, wait | Whether to change it |
 | **Bug** (it does not do what it should) | Reproduce, Fix, QA, Go live, Finish | Only when the right behavior is unclear |
-| **Improvement** (it works, and should be faster, clearer or simpler) | Measure, Show if what they see changes, Brief, Build, QA, Go live, Finish | What they will see, if it changes noticeably |
-| **Feature** (it cannot do this yet) | Show, Brief, Build, QA, Go live, Finish | What they will see, before any code |
+| **Improvement** (it works, and should be faster, clearer or simpler) | Measure, Flow if the steps change, Show if what they see changes, Brief, Build, QA, Go live, Finish | What they will see, if it changes noticeably |
+| **Feature** (it cannot do this yet) | Flow, Show, Brief, Build, QA, Go live, Finish | How it works and what they will see, before any code |
 
 - Split a message with several requests, and give each its own path. Build the ones that touch the same files together, once the last yes they need is in.
 - When a bug turns out to be a missing feature, say so and switch.
@@ -34,7 +67,7 @@ These rules are the same in every project. Everything that is true for one proje
 | **Medium** | It moves, reshapes or adds to something that is already there, and whoever uses it will notice | The path above with a brief of at most 5 checks and one QA pass. You check the fixes yourself |
 | **Full** | A new flow from start to end, saved data changes shape, or it could do harm | Every step, a review of the code, and QA repeats what failed |
 
-**Say it before you start,** in the first line the user reads: the size, what happens, and what is left out. For example: "Small change: I make it, test it and switch it on. No separate QA." They can ask for another size. Say it again in one line when you are done, or a small change looks as if the loop was skipped.
+**Say it before you start,** in the first line the user reads: the size, what happens, and what is left out. For example: "Small change: I make it, test it and switch it on. Nobody else tests it." They can ask for another size. Say it again in one line when you are done, or a small change looks as if the loop was skipped.
 
 The goal is that the change works and nothing important broke. A product with no faults left anywhere is not the goal, and never a reason to hold a change back.
 
@@ -42,7 +75,7 @@ The goal is that the change works and nothing important broke. A product with no
 - Say what you think they are trying to achieve, and check the request serves it.
 - Raise the one objection or better way that matters most, with your recommendation. When there is none, say nothing.
 - Read the feature's entry in `FEATURES.md`, and check `HISTORY.md` for what was tried or turned down before.
-- Ask only what would change the build, one question at a time, with your recommended answer. Decide the rest yourself and tell them when it is something they can undo.
+- Ask only what would change the build.
 
 ## 2. Match the care to the change
 
@@ -70,7 +103,16 @@ Size the answer to the project. A tool for one person needs their opinion after 
 
 **Measure.** Write down how it is now (seconds, steps, clicks, or a picture) and what better means. Measure the same way at the end. When only a real run gives a true number, use the records of past runs, and ask before starting a new one.
 
-**Show.** For something new, show the whole flow from end to end. For a change to what exists, show only what changes, in its place in the flow. Check the design of screens with the skills listed for this step, or the installed one that fits best, until nothing is left to fix. Then get their yes. Ask open product decisions one at a time.
+**Flow.** For something new, and for a change that adds, removes or moves a step or a decision. Leave it out when only the look or the place of things changes. Work out how it goes before you design anything:
+- Follow it as the person would, from everything that starts it to every way it ends. At each step ask what happens when there is nothing there yet, something fails, it is interrupted halfway, it is slow, two things happen at once, or they go back or do it twice. Keep only what can really happen here, and see how the product already handles the same thing.
+- Settle what the product or common sense answers. What is left is open.
+- Draw it as a picture with branches: the steps, each decision with what leads down each side, and the endings. Mark what you decided for them and what is open. Put it on the canvas where the screens will go, or in the chat when there are no screens or no project yet.
+- Then ask about what is open, starting with what changes the most. They see the drawing before the first question, so they know where it belongs.
+- For a full change, get their yes on the flow before you start on the screens. For a medium one, go on when no question is open, and show both together.
+
+The flow is a plan. It stays with the brief, and once built, the feature's entry in `FEATURES.md` says how it works.
+
+**Show.** For something new, show every step of the flow, with the name of the step on each screen. For a change to what exists, show only what changes, in its place in the flow. Check the design of screens with the skills listed for this step, or the installed one that fits best, until nothing is left to fix. Then get their yes. When a screen shows that the flow was wrong, change the flow too.
 
 **Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work.
 
@@ -206,6 +248,7 @@ Asked for: "<their words>"
 Goal: <what the person can do afterward, and why it matters to them>
 Out of scope: <what stays as it is>
 Features and screens: <the entries it changes or adds>
+Flow: <where the picture is, and what was decided. Leave out when there is none>
 Run it: <how to start a copy with practice data>
 Worth it if: <the result, how you will know, and when to look. Leave out unless it is a bet>
 
@@ -213,7 +256,7 @@ Worth it if: <the result, how you will know, and when to look. Leave out unless 
 1. When <the person does this>, <they see this>.
 2. ...
 Medium: at most 5, the main flow and what is most likely to go wrong with it.
-Full: the main flow, then: nothing there yet, something fails, it is interrupted halfway, it is slow, two things at once, small screen.
+Full: the main flow, then each branch of the flow that matters, and a small screen. Without a flow, ask the questions of the Flow step here.
 
 ## Must never happen
 <leave out unless it could do harm>

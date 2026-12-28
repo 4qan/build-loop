@@ -1,5 +1,12 @@
 # Changes
 
+## 1.11, 2026-12-28: the flow first, and questions anyone can answer
+- Before any screen, you see how something new will work: the steps, the decisions with their branches, and what can go wrong. Questions come up there, while changing the answer is still cheap. The screens follow once the flow is settled.
+- A change gets a flow only when its steps or decisions change. Small changes get none.
+- The loop now writes for people who are not technical. Each question is one decision, with what every choice means for you, how hard it is to change later, and a recommendation.
+- Technical choices that change nothing for you are made for you. One that touches cost, risk or private data is asked in those terms.
+- No answer is never taken as a yes.
+
 ## 1.10, 2026-12-28: small faults get fixed too
 - Small faults found during a build are fixed right after the change goes live, without a question. Before, they went on a list and stayed there.
 - It is one round of at most 5. Old faults count too, when the fix is small and it is clear what should happen. Anything new that shows up goes on the list, so the fixing does not go on forever. You hear about a serious one at once.

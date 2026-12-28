@@ -1,421 +1,439 @@
 {
- "schema_version": 2,
- "diagram_type": "workflow",
- "meta": {
-  "title": "How Claude builds software for you",
-  "locale": "en",
-  "quality_profile": "showcase",
-  "output": "how-it-works.html",
-  "feedback_links": false,
-  "legend": {
-   "entries": {
-    "external": {
-     "label": "You"
-    },
-    "backend": {
-     "label": "Claude, your contact"
-    },
-    "messagebus": {
-     "label": "Worker"
-    },
-    "database": {
-     "label": "Kept in the project"
-    },
-    "security": {
-     "label": "Stuck or broken"
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How Claude builds software for you",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "how-it-works.html",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "You"
+        },
+        "backend": {
+          "label": "Claude, your contact"
+        },
+        "messagebus": {
+          "label": "Worker"
+        },
+        "database": {
+          "label": "Kept in the project"
+        },
+        "security": {
+          "label": "Stuck or broken"
+        }
+      }
     }
-   }
-  }
- },
- "layout": {
-  "mode": "auto"
- },
- "lanes": [
-  {
-   "id": "you",
-   "label": "You"
   },
-  {
-   "id": "claude",
-   "label": "Claude, your one contact"
+  "layout": {
+    "mode": "auto"
   },
-  {
-   "id": "bug",
-   "label": "Claude, looking closely"
-  },
-  {
-   "id": "workers",
-   "label": "Workers, the same in every project"
-  },
-  {
-   "id": "record",
-   "label": "The project's own files, read before a change"
-  },
-  {
-   "id": "ex",
-   "label": "When it does not work",
-   "variant": "exception"
-  }
- ],
- "mainPath": [
-  "ask",
-  "sort",
-  "draw",
-  "decide",
-  "brief",
-  "builder",
-  "looks",
-  "qa",
-  "judge",
-  "golive",
-  "result"
- ],
- "nodes": [
-  {
-   "id": "ask",
-   "lane": "you",
-   "type": "external",
-   "icon": "person",
-   "label": "You ask",
-   "sublabel": "by name, or switched on",
-   "detail": "The loop never starts because it is installed. Call it by name for one request in any project, or switch it on once for a project, and every change to software there goes through it."
-  },
-  {
-   "id": "sort",
-   "lane": "claude",
-   "type": "backend",
-   "icon": "decision",
-   "label": "Sort the request",
-   "sublabel": "what kind, how big",
-   "detail": "What kind of request it is, and its size. Claude tells you the size, and what is left out, before it starts. Small: checked in one look. Medium: at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm.",
-   "drilldowns": [
+  "lanes": [
     {
-     "href": "how-it-works-sorting.html",
-     "label": "Sorting and sizing a request",
-     "diagram_type": "workflow"
-    }
-   ]
-  },
-  {
-   "id": "draw",
-   "lane": "claude",
-   "type": "backend",
-   "icon": "edit",
-   "label": "Show it first",
-   "sublabel": "and raise objections",
-   "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out. Screens are checked for design before you see them."
-  },
-  {
-   "id": "cause",
-   "lane": "bug",
-   "type": "backend",
-   "icon": "search",
-   "label": "Find the cause",
-   "sublabel": "make the bug happen",
-   "detail": "The bug is made to happen in a copy with practice data, and a test that fails because of it is written before anything is changed."
-  },
-  {
-   "id": "decide",
-   "lane": "you",
-   "type": "external",
-   "icon": "person",
-   "label": "You decide",
-   "sublabel": "one question at a time"
-  },
-  {
-   "id": "brief",
-   "lane": "claude",
-   "type": "backend",
-   "icon": "doc",
-   "label": "Write the brief",
-   "sublabel": "what must be true",
-   "detail": "Your words, the goal, what stays out, and a numbered list of checks. If the change could do harm, it also lists what must never happen. If it is a bet, it says how we will know it paid off."
-  },
-  {
-   "id": "builder",
-   "lane": "workers",
-   "type": "messagebus",
-   "icon": "tool",
-   "label": "Build it",
-   "sublabel": "code, tests, documents",
-   "detail": "The builder writes the code, its tests, and the feature's document in the same change. A change without its document is not finished. Uses the coding skills you attached to this step. In a service outside the project it only reads, unless it was told it may write there.",
-   "drilldowns": [
+      "id": "you",
+      "label": "You"
+    },
     {
-     "href": "how-it-works-building.html",
-     "label": "Building and checking a change",
-     "diagram_type": "workflow"
+      "id": "claude",
+      "label": "Claude, your one contact"
+    },
+    {
+      "id": "bug",
+      "label": "Claude, looking closely"
+    },
+    {
+      "id": "workers",
+      "label": "Workers, the same in every project"
+    },
+    {
+      "id": "record",
+      "label": "The project's own files, read before a change"
+    },
+    {
+      "id": "ex",
+      "label": "When it does not work",
+      "variant": "exception"
     }
-   ]
-  },
-  {
-   "id": "looks",
-   "lane": "bug",
-   "type": "backend",
-   "icon": "search",
-   "label": "Check it",
-   "sublabel": "with your own skills",
-   "detail": "For a medium or full change. The design of the built screens and the writing in guides, READMEs and release notes are always checked, plus whatever the skills you attached to this step look at. The screens you agreed on stay as they are."
-  },
-  {
-   "id": "qa",
-   "lane": "workers",
-   "type": "messagebus",
-   "icon": "eye",
-   "label": "QA",
-   "sublabel": "never sees the code",
-   "detail": "Uses a running copy like a person would, with made-up data, and compares it with the brief and with the feature's document. Nothing it does can reach the outside world. It works with Playwright or the Claude app's browser. When a project names another browser tool, a stand-in tests with that one."
-  },
-  {
-   "id": "judge",
-   "lane": "claude",
-   "type": "backend",
-   "icon": "success",
-   "label": "Compare",
-   "sublabel": "and try to break it",
-   "detail": "Claude compares the result with your own words. If the change could do harm, Claude also tries to cause that harm in a copy, by every way in. For a full change, someone who did not write the code reviews it."
-  },
-  {
-   "id": "golive",
-   "lane": "claude",
-   "type": "backend",
-   "icon": "flag",
-   "label": "Go live",
-   "sublabel": "with a way back",
-   "detail": "Save a version, switch over when nothing is running, and try the main thing once. Claude asks you first when other people use it, when it cannot be undone, or when saved data changes shape. Before anything changes in a service outside the project, you see what would change there and say yes, unless you already said exactly what to change."
-  },
-  {
-   "id": "result",
-   "lane": "you",
-   "type": "external",
-   "icon": "person",
-   "label": "You get it",
-   "sublabel": "and what it can do now"
-  },
-  {
-   "id": "look",
-   "lane": "you",
-   "type": "external",
-   "icon": "decision",
-   "label": "Look back",
-   "sublabel": "keep, change or remove",
-   "detail": "Only when the change was a bet. For a tool only you use, your opinion is enough. A product with customers may need a number. Claude says whether it would keep, change or remove it."
-  },
-  {
-   "id": "work",
-   "lane": "record",
-   "type": "database",
-   "icon": "bookmark",
-   "label": "Facts and plan",
-   "sublabel": "what is true here, what is next",
-   "detail": "Facts: who uses it, how to start a practice copy, how to test it, how it goes live, what must never happen in it, and which connected tool it uses for what. Plan: what waits on you, what is being built, what comes next. Every new chat reads both first."
-  },
-  {
-   "id": "features",
-   "lane": "record",
-   "type": "database",
-   "icon": "doc",
-   "label": "Feature documents",
-   "sublabel": "how each one works now",
-   "detail": "One entry per feature: what you can do, how it works, its limits, its code and its tests. A test fails when an entry no longer matches the product."
-  },
-  {
-   "id": "history",
-   "lane": "record",
-   "type": "database",
-   "icon": "clock",
-   "label": "History",
-   "sublabel": "what changed, and why",
-   "detail": "One entry per version: what changed, why, and what was turned down. A product with screens also keeps a picture of each one."
-  },
-  {
-   "id": "stuck",
-   "lane": "ex",
-   "type": "security",
-   "icon": "stop",
-   "label": "Stop and ask you",
-   "sublabel": "after 3 rounds",
-   "detail": "Claude brings you the one decision that is left, with what was tried."
-  },
-  {
-   "id": "undo",
-   "lane": "ex",
-   "type": "security",
-   "icon": "stop",
-   "label": "Go back first",
-   "sublabel": "then treat it as a bug",
-   "detail": "The earlier version is switched on again before anyone looks for the reason."
-  }
- ],
- "edges": [
-  {
-   "id": "e1",
-   "from": "ask",
-   "to": "sort",
-   "label": "request",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e2",
-   "from": "sort",
-   "to": "draw",
-   "label": "feature",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e3",
-   "from": "draw",
-   "to": "decide",
-   "label": "screens or examples",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e4",
-   "from": "decide",
-   "to": "brief",
-   "label": "yes",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e5",
-   "from": "brief",
-   "to": "builder",
-   "label": "checks",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e6",
-   "from": "builder",
-   "to": "looks",
-   "label": "running copy",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e22",
-   "from": "looks",
-   "to": "qa",
-   "label": "in order",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e7",
-   "from": "qa",
-   "to": "judge",
-   "label": "all pass",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e8",
-   "from": "judge",
-   "to": "golive",
-   "label": "matches",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e9",
-   "from": "sort",
-   "to": "cause",
-   "label": "bug",
-   "role": "branch"
-  },
-  {
-   "id": "e10",
-   "from": "cause",
-   "to": "builder",
-   "label": "failing test",
-   "role": "branch"
-  },
-  {
-   "id": "e11",
-   "from": "qa",
-   "to": "builder",
-   "label": "fix what matters",
-   "role": "error",
-   "variant": "security"
-  },
-  {
-   "id": "e12",
-   "from": "qa",
-   "to": "stuck",
-   "label": "still failing",
-   "role": "error",
-   "variant": "security"
-  },
-  {
-   "id": "e14",
-   "from": "brief",
-   "to": "work",
-   "label": "agreed scope",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
-   "id": "e15",
-   "from": "golive",
-   "to": "history",
-   "label": "what and why",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
-   "id": "e17",
-   "from": "builder",
-   "to": "features",
-   "label": "how it works now",
-   "variant": "dashed",
-   "role": "async"
-  },
-  {
-   "id": "e18",
-   "from": "golive",
-   "to": "result",
-   "label": "works",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e19",
-   "from": "golive",
-   "to": "undo",
-   "label": "broken",
-   "role": "error",
-   "variant": "security"
-  },
-  {
-   "id": "e21",
-   "from": "result",
-   "to": "look",
-   "label": "only for a bet",
-   "role": "branch"
-  }
- ],
- "cards": [
-  {
-   "dot": "violet",
-   "title": "The loop, the same everywhere",
-   "items": [
-    "How a request is sorted, sized, built and put live",
-    "Who does what: one contact, a builder, a separate QA",
-    "Installed once, and quiet until you call it",
-    "Your own list of skills, each attached to a step",
-    "Works with the tools you have connected"
-   ]
-  },
-  {
-   "dot": "emerald",
-   "title": "The project, only its own facts",
-   "items": [
-    "How to start, test and switch on this product",
-    "What must never happen in it",
-    "Its plan, features and history"
-   ]
-  },
-  {
-   "dot": "cyan",
-   "title": "Care that fits the change",
-   "items": [
-    "Small, medium or full, picked at the start",
-    "Tests: the related ones while building, all of them once at the end",
-    "Small faults are fixed right after going live, in one round"
-   ]
-  }
- ]
+  ],
+  "mainPath": [
+    "ask",
+    "sort",
+    "flow",
+    "draw",
+    "decide",
+    "brief",
+    "builder",
+    "looks",
+    "qa",
+    "judge",
+    "golive",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You ask",
+      "sublabel": "by name, or switched on",
+      "detail": "The loop never starts because it is installed. Call it by name for one request in any project, or switch it on once for a project, and every change to software there goes through it."
+    },
+    {
+      "id": "sort",
+      "lane": "claude",
+      "type": "backend",
+      "icon": "decision",
+      "label": "Sort the request",
+      "sublabel": "what kind, how big",
+      "detail": "What kind of request it is, and its size. Claude tells you the size, and what is left out, before it starts. Small: checked in one look. Medium: at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm.",
+      "drilldowns": [
+        {
+          "href": "how-it-works-sorting.html",
+          "label": "Sorting and sizing a request",
+          "diagram_type": "workflow"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "Agree on the flow",
+      "sublabel": "steps and branches",
+      "detail": "Claude draws how it goes from start to end: the steps, each decision with its branches, and what happens when something fails. You answer what is open, before any screen is made. Only when steps or decisions change."
+    },
+    {
+      "id": "draw",
+      "lane": "claude",
+      "type": "backend",
+      "icon": "edit",
+      "label": "Show it first",
+      "sublabel": "and raise objections",
+      "detail": "Claude says what it thinks you are after, raises the one objection that matters most, and shows the result before it exists. For a page or app that is finished screens. For a script or background job it is an example of what goes in and what comes out. Screens are checked for design before you see them."
+    },
+    {
+      "id": "cause",
+      "lane": "bug",
+      "type": "backend",
+      "icon": "search",
+      "label": "Find the cause",
+      "sublabel": "make the bug happen",
+      "detail": "The bug is made to happen in a copy with practice data, and a test that fails because of it is written before anything is changed."
+    },
+    {
+      "id": "decide",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You decide",
+      "sublabel": "one question at a time",
+      "detail": "One question at a time, in plain words. Each choice says what it means for you, what it costs and how hard it is to change later, and one is recommended."
+    },
+    {
+      "id": "brief",
+      "lane": "claude",
+      "type": "backend",
+      "icon": "doc",
+      "label": "Write the brief",
+      "sublabel": "what must be true",
+      "detail": "Your words, the goal, what stays out, and a numbered list of checks. If the change could do harm, it also lists what must never happen. If it is a bet, it says how we will know it paid off."
+    },
+    {
+      "id": "builder",
+      "lane": "workers",
+      "type": "messagebus",
+      "icon": "tool",
+      "label": "Build it",
+      "sublabel": "code, tests, documents",
+      "detail": "The builder writes the code, its tests, and the feature's document in the same change. A change without its document is not finished. Uses the coding skills you attached to this step. In a service outside the project it only reads, unless it was told it may write there.",
+      "drilldowns": [
+        {
+          "href": "how-it-works-building.html",
+          "label": "Building and checking a change",
+          "diagram_type": "workflow"
+        }
+      ]
+    },
+    {
+      "id": "looks",
+      "lane": "bug",
+      "type": "backend",
+      "icon": "search",
+      "label": "Check it",
+      "sublabel": "with your own skills",
+      "detail": "For a medium or full change. The design of the built screens and the writing in guides, READMEs and release notes are always checked, plus whatever the skills you attached to this step look at. The screens you agreed on stay as they are."
+    },
+    {
+      "id": "qa",
+      "lane": "workers",
+      "type": "messagebus",
+      "icon": "eye",
+      "label": "QA",
+      "sublabel": "never sees the code",
+      "detail": "Uses a running copy like a person would, with made-up data, and compares it with the brief and with the feature's document. Nothing it does can reach the outside world. It works with Playwright or the Claude app's browser. When a project names another browser tool, a stand-in tests with that one."
+    },
+    {
+      "id": "judge",
+      "lane": "claude",
+      "type": "backend",
+      "icon": "success",
+      "label": "Compare",
+      "sublabel": "and try to break it",
+      "detail": "Claude compares the result with your own words. If the change could do harm, Claude also tries to cause that harm in a copy, by every way in. For a full change, someone who did not write the code reviews it."
+    },
+    {
+      "id": "golive",
+      "lane": "claude",
+      "type": "backend",
+      "icon": "flag",
+      "label": "Go live",
+      "sublabel": "with a way back",
+      "detail": "Save a version, switch over when nothing is running, and try the main thing once. Claude asks you first when other people use it, when it cannot be undone, or when saved data changes shape. Before anything changes in a service outside the project, you see what would change there and say yes, unless you already said exactly what to change."
+    },
+    {
+      "id": "result",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You get it",
+      "sublabel": "and what it can do now"
+    },
+    {
+      "id": "look",
+      "lane": "you",
+      "type": "external",
+      "icon": "decision",
+      "label": "Look back",
+      "sublabel": "keep, change or remove",
+      "detail": "Only when the change was a bet. For a tool only you use, your opinion is enough. A product with customers may need a number. Claude says whether it would keep, change or remove it."
+    },
+    {
+      "id": "work",
+      "lane": "record",
+      "type": "database",
+      "icon": "bookmark",
+      "label": "Facts and plan",
+      "sublabel": "what is true here, what is next",
+      "detail": "Facts: who uses it, how to start a practice copy, how to test it, how it goes live, what must never happen in it, and which connected tool it uses for what. Plan: what waits on you, what is being built, what comes next. Every new chat reads both first."
+    },
+    {
+      "id": "features",
+      "lane": "record",
+      "type": "database",
+      "icon": "doc",
+      "label": "Feature documents",
+      "sublabel": "how each one works now",
+      "detail": "One entry per feature: what you can do, how it works, its limits, its code and its tests. A test fails when an entry no longer matches the product."
+    },
+    {
+      "id": "history",
+      "lane": "record",
+      "type": "database",
+      "icon": "clock",
+      "label": "History",
+      "sublabel": "what changed, and why",
+      "detail": "One entry per version: what changed, why, and what was turned down. A product with screens also keeps a picture of each one."
+    },
+    {
+      "id": "stuck",
+      "lane": "ex",
+      "type": "security",
+      "icon": "stop",
+      "label": "Stop and ask you",
+      "sublabel": "after 3 rounds",
+      "detail": "Claude brings you the one decision that is left, with what was tried."
+    },
+    {
+      "id": "undo",
+      "lane": "ex",
+      "type": "security",
+      "icon": "stop",
+      "label": "Go back first",
+      "sublabel": "then treat it as a bug",
+      "detail": "The earlier version is switched on again before anyone looks for the reason."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ask",
+      "to": "sort",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "sort",
+      "to": "flow",
+      "label": "feature",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e23",
+      "from": "flow",
+      "to": "draw",
+      "label": "agreed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "draw",
+      "to": "decide",
+      "label": "screens or examples",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "decide",
+      "to": "brief",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "brief",
+      "to": "builder",
+      "label": "checks",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "builder",
+      "to": "looks",
+      "label": "running copy",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e22",
+      "from": "looks",
+      "to": "qa",
+      "label": "in order",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "qa",
+      "to": "judge",
+      "label": "all pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "judge",
+      "to": "golive",
+      "label": "matches",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "sort",
+      "to": "cause",
+      "label": "bug",
+      "role": "branch"
+    },
+    {
+      "id": "e10",
+      "from": "cause",
+      "to": "builder",
+      "label": "failing test",
+      "role": "branch"
+    },
+    {
+      "id": "e11",
+      "from": "qa",
+      "to": "builder",
+      "label": "fix what matters",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "e12",
+      "from": "qa",
+      "to": "stuck",
+      "label": "still failing",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "e14",
+      "from": "brief",
+      "to": "work",
+      "label": "agreed scope",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "id": "e15",
+      "from": "golive",
+      "to": "history",
+      "label": "what and why",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "id": "e17",
+      "from": "builder",
+      "to": "features",
+      "label": "how it works now",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "id": "e18",
+      "from": "golive",
+      "to": "result",
+      "label": "works",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e19",
+      "from": "golive",
+      "to": "undo",
+      "label": "broken",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "e21",
+      "from": "result",
+      "to": "look",
+      "label": "only for a bet",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "The loop, the same everywhere",
+      "items": [
+        "How a request is sorted, sized, built and put live",
+        "Who does what: one contact, a builder, a separate QA",
+        "Installed once, and quiet until you call it",
+        "Your own list of skills, each attached to a step",
+        "Works with the tools you have connected"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "The project, only its own facts",
+      "items": [
+        "How to start, test and switch on this product",
+        "What must never happen in it",
+        "Its plan, features and history"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Care that fits the change",
+      "items": [
+        "Small, medium or full, picked at the start",
+        "Tests: the related ones while building, all of them once at the end",
+        "Small faults are fixed right after going live, in one round"
+      ]
+    }
+  ]
 }

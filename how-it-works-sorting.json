@@ -1,336 +1,353 @@
 {
- "schema_version": 2,
- "diagram_type": "workflow",
- "meta": {
-  "title": "Sorting and sizing a request",
-  "locale": "en",
-  "quality_profile": "showcase",
-  "output": "how-it-works-sorting.html",
-  "feedback_links": false,
-  "parentHref": "how-it-works.html",
-  "legend": {
-   "entries": {
-    "external": {
-     "label": "You"
-    },
-    "backend": {
-     "label": "Claude, your contact"
-    },
-    "messagebus": {
-     "label": "The size of the change"
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Sorting and sizing a request",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "how-it-works-sorting.html",
+    "feedback_links": false,
+    "parentHref": "how-it-works.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "You"
+        },
+        "backend": {
+          "label": "Claude, your contact"
+        },
+        "messagebus": {
+          "label": "The size of the change"
+        }
+      }
     }
-   }
-  }
- },
- "layout": {
-  "mode": "auto"
- },
- "lanes": [
-  {
-   "id": "quick",
-   "label": "Done right away"
   },
-  {
-   "id": "you",
-   "label": "You"
+  "layout": {
+    "mode": "auto"
   },
-  {
-   "id": "main",
-   "label": "Claude"
-  },
-  {
-   "id": "extra",
-   "label": "Extra steps, when they are needed"
-  },
-  {
-   "id": "bug",
-   "label": "Only for a bug"
-  }
- ],
- "mainPath": [
-  "ask",
-  "kind",
-  "size",
-  "medium",
-  "first",
-  "show",
-  "yes",
-  "brief",
-  "build"
- ],
- "nodes": [
-  {
-   "id": "ask",
-   "lane": "you",
-   "type": "external",
-   "icon": "person",
-   "label": "You ask",
-   "sublabel": "in your own words",
-   "detail": "A message with several requests is split, and each one gets its own path."
-  },
-  {
-   "id": "answer",
-   "lane": "you",
-   "type": "external",
-   "icon": "doc",
-   "label": "An answer",
-   "sublabel": "nothing is built",
-   "detail": "Claude answers, recommends and waits. You decide whether anything should change."
-  },
-  {
-   "id": "kind",
-   "lane": "main",
-   "type": "backend",
-   "icon": "decision",
-   "label": "What kind?",
-   "sublabel": "one of four",
-   "detail": "A question, a bug (it does not do what it should), an improvement (it works, and should be faster, clearer or simpler) or a feature (it cannot do this yet). A bug that turns out to be a missing feature is switched to that path."
-  },
-  {
-   "id": "size",
-   "lane": "main",
-   "type": "backend",
-   "icon": "filter",
-   "label": "How big?",
-   "sublabel": "you hear it first",
-   "detail": "Claude takes the smallest size that fits. Before it starts, it tells you the size, what happens and what is left out, and you can ask for another size. When the work turns out bigger, it stops, says so and moves up."
-  },
-  {
-   "id": "small",
-   "lane": "quick",
-   "type": "messagebus",
-   "icon": "success",
-   "label": "Small",
-   "sublabel": "make it, test it",
-   "detail": "A label, a color, a message or a default: something checked in one look. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA."
-  },
-  {
-   "id": "medium",
-   "lane": "main",
-   "type": "messagebus",
-   "icon": "doc",
-   "label": "Medium",
-   "sublabel": "one QA pass",
-   "detail": "It moves, reshapes or adds to something that is already there, and people will notice. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself."
-  },
-  {
-   "id": "full",
-   "lane": "extra",
-   "type": "messagebus",
-   "icon": "eye",
-   "label": "Full",
-   "sublabel": "and a code review",
-   "detail": "A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, a code review by someone who did not write it, and QA repeats what failed."
-  },
-  {
-   "id": "first",
-   "lane": "main",
-   "type": "backend",
-   "icon": "decision",
-   "label": "First step?",
-   "sublabel": "by kind",
-   "detail": "The kind of request decides the first step. The size decides how much follows."
-  },
-  {
-   "id": "cause",
-   "lane": "bug",
-   "type": "backend",
-   "icon": "search",
-   "label": "Reproduce it",
-   "sublabel": "before any change",
-   "detail": "In a copy with practice data. The cause is found first, and a test that fails because of it is written."
-  },
-  {
-   "id": "measure",
-   "lane": "extra",
-   "type": "backend",
-   "icon": "chart",
-   "label": "Measure it now",
-   "sublabel": "and again at the end",
-   "detail": "How it is today, in seconds, steps, clicks or a picture, and what better means."
-  },
-  {
-   "id": "show",
-   "lane": "main",
-   "type": "backend",
-   "icon": "edit",
-   "label": "Show it first",
-   "sublabel": "before any code",
-   "detail": "The finished screens, or examples of what goes in and what comes out. For a change to something that exists, only what changes is shown."
-  },
-  {
-   "id": "yes",
-   "lane": "you",
-   "type": "external",
-   "icon": "person",
-   "label": "You say yes",
-   "sublabel": "to what you see",
-   "detail": "You decide what you will see. Claude raises the one objection or better way that matters most."
-  },
-  {
-   "id": "brief",
-   "lane": "main",
-   "type": "backend",
-   "icon": "doc",
-   "label": "The brief",
-   "sublabel": "what must be true",
-   "detail": "Your words, the goal, what stays out and the numbered checks. When the change could do harm, it also lists what must never happen. The work is judged against this and nothing else."
-  },
-  {
-   "id": "build",
-   "lane": "main",
-   "type": "backend",
-   "icon": "tool",
-   "label": "Build it",
-   "sublabel": "check, go live",
-   "detail": "The builder, the checks and QA, as much as the size asks for.",
-   "drilldowns": [
+  "lanes": [
     {
-     "href": "how-it-works-building.html",
-     "label": "Building and checking a change",
-     "diagram_type": "workflow"
+      "id": "quick",
+      "label": "Done right away"
+    },
+    {
+      "id": "you",
+      "label": "You"
+    },
+    {
+      "id": "main",
+      "label": "Claude"
+    },
+    {
+      "id": "extra",
+      "label": "Extra steps, when they are needed"
+    },
+    {
+      "id": "bug",
+      "label": "Only for a bug"
     }
-   ]
-  }
- ],
- "edges": [
-  {
-   "id": "e1",
-   "from": "ask",
-   "to": "kind",
-   "label": "request",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e2",
-   "from": "kind",
-   "to": "answer",
-   "label": "question",
-   "role": "branch"
-  },
-  {
-   "id": "e3",
-   "from": "kind",
-   "to": "size",
-   "label": "change",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e4",
-   "from": "size",
-   "to": "small",
-   "label": "one look",
-   "role": "branch"
-  },
-  {
-   "id": "e5",
-   "from": "size",
-   "to": "medium",
-   "label": "noticed",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e6",
-   "from": "size",
-   "to": "full",
-   "label": "new or risky",
-   "role": "branch"
-  },
-  {
-   "id": "e7",
-   "from": "medium",
-   "to": "first",
-   "label": "begin",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e8",
-   "from": "full",
-   "to": "first",
-   "label": "begin",
-   "role": "branch"
-  },
-  {
-   "id": "e9",
-   "from": "first",
-   "to": "show",
-   "label": "feature",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e10",
-   "from": "first",
-   "to": "measure",
-   "label": "improvement",
-   "role": "branch"
-  },
-  {
-   "id": "e11",
-   "from": "first",
-   "to": "cause",
-   "label": "bug",
-   "role": "branch"
-  },
-  {
-   "id": "e12",
-   "from": "measure",
-   "to": "show",
-   "label": "visible",
-   "role": "branch"
-  },
-  {
-   "id": "e13",
-   "from": "measure",
-   "to": "brief",
-   "label": "not visible",
-   "role": "branch"
-  },
-  {
-   "id": "e14",
-   "from": "show",
-   "to": "yes",
-   "label": "preview",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e15",
-   "from": "yes",
-   "to": "brief",
-   "label": "agreed",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e16",
-   "from": "brief",
-   "to": "build",
-   "label": "checks",
-   "variant": "emphasis"
-  },
-  {
-   "id": "e17",
-   "from": "cause",
-   "to": "build",
-   "label": "failing test",
-   "role": "branch"
-  }
- ],
- "cards": [
-  {
-   "dot": "cyan",
-   "title": "Size is about care",
-   "items": [
-    "The smallest size that fits is taken",
-    "A change that could do harm is always full",
-    "You can always ask for another size"
-   ]
-  },
-  {
-   "dot": "violet",
-   "title": "Two more questions while sorting",
-   "items": [
-    "Is it in use? Then it goes live in a fixed order",
-    "Is it a bet? Then you look back at it later"
-   ]
-  }
- ]
+  ],
+  "mainPath": [
+    "ask",
+    "kind",
+    "size",
+    "medium",
+    "first",
+    "flow",
+    "show",
+    "yes",
+    "brief",
+    "build"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You ask",
+      "sublabel": "in your own words",
+      "detail": "A message with several requests is split, and each one gets its own path."
+    },
+    {
+      "id": "answer",
+      "lane": "you",
+      "type": "external",
+      "icon": "doc",
+      "label": "An answer",
+      "sublabel": "nothing is built",
+      "detail": "Claude answers, recommends and waits. You decide whether anything should change."
+    },
+    {
+      "id": "kind",
+      "lane": "main",
+      "type": "backend",
+      "icon": "decision",
+      "label": "What kind?",
+      "sublabel": "one of four",
+      "detail": "A question, a bug (it does not do what it should), an improvement (it works, and should be faster, clearer or simpler) or a feature (it cannot do this yet). A bug that turns out to be a missing feature is switched to that path."
+    },
+    {
+      "id": "size",
+      "lane": "main",
+      "type": "backend",
+      "icon": "filter",
+      "label": "How big?",
+      "sublabel": "you hear it first",
+      "detail": "Claude takes the smallest size that fits. Before it starts, it tells you the size, what happens and what is left out, and you can ask for another size. When the work turns out bigger, it stops, says so and moves up."
+    },
+    {
+      "id": "small",
+      "lane": "quick",
+      "type": "messagebus",
+      "icon": "success",
+      "label": "Small",
+      "sublabel": "make it, test it",
+      "detail": "A label, a color, a message or a default: something checked in one look. Claude makes it, runs the related tests, saves a version, switches it on and checks it there. No brief, no separate agents and no QA."
+    },
+    {
+      "id": "medium",
+      "lane": "main",
+      "type": "messagebus",
+      "icon": "doc",
+      "label": "Medium",
+      "sublabel": "one QA pass",
+      "detail": "It moves, reshapes or adds to something that is already there, and people will notice. A brief of at most 5 checks and one QA pass. Claude checks the fixes itself."
+    },
+    {
+      "id": "full",
+      "lane": "extra",
+      "type": "messagebus",
+      "icon": "eye",
+      "label": "Full",
+      "sublabel": "and a code review",
+      "detail": "A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, a code review by someone who did not write it, and QA repeats what failed."
+    },
+    {
+      "id": "first",
+      "lane": "main",
+      "type": "backend",
+      "icon": "decision",
+      "label": "First step?",
+      "sublabel": "by kind",
+      "detail": "The kind of request decides the first step. The size decides how much follows."
+    },
+    {
+      "id": "cause",
+      "lane": "bug",
+      "type": "backend",
+      "icon": "search",
+      "label": "Reproduce it",
+      "sublabel": "before any change",
+      "detail": "In a copy with practice data. The cause is found first, and a test that fails because of it is written."
+    },
+    {
+      "id": "flow",
+      "lane": "extra",
+      "type": "backend",
+      "icon": "decision",
+      "label": "Work out the flow",
+      "sublabel": "steps and branches",
+      "detail": "How it goes from start to end: the steps, each decision with its branches, and what happens when something fails. You see it as a drawing and answer what is open, before any screen is made. Only when steps or decisions change."
+    },
+    {
+      "id": "measure",
+      "lane": "extra",
+      "type": "backend",
+      "icon": "chart",
+      "label": "Measure it now",
+      "sublabel": "and again at the end",
+      "detail": "How it is today, in seconds, steps, clicks or a picture, and what better means. When only the look changes, the flow is left out."
+    },
+    {
+      "id": "show",
+      "lane": "main",
+      "type": "backend",
+      "icon": "edit",
+      "label": "Show it first",
+      "sublabel": "before any code",
+      "detail": "The finished screens, or examples of what goes in and what comes out. For a change to something that exists, only what changes is shown."
+    },
+    {
+      "id": "yes",
+      "lane": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You say yes",
+      "sublabel": "to what you see",
+      "detail": "You decide what you will see. Claude raises the one objection or better way that matters most. Each question is one decision, with what every choice means for you."
+    },
+    {
+      "id": "brief",
+      "lane": "main",
+      "type": "backend",
+      "icon": "doc",
+      "label": "The brief",
+      "sublabel": "what must be true",
+      "detail": "Your words, the goal, what stays out and the numbered checks. When the change could do harm, it also lists what must never happen. The work is judged against this and nothing else."
+    },
+    {
+      "id": "build",
+      "lane": "main",
+      "type": "backend",
+      "icon": "tool",
+      "label": "Build it",
+      "sublabel": "check, go live",
+      "detail": "The builder, the checks and QA, as much as the size asks for.",
+      "drilldowns": [
+        {
+          "href": "how-it-works-building.html",
+          "label": "Building and checking a change",
+          "diagram_type": "workflow"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ask",
+      "to": "kind",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "kind",
+      "to": "answer",
+      "label": "question",
+      "role": "branch"
+    },
+    {
+      "id": "e3",
+      "from": "kind",
+      "to": "size",
+      "label": "change",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "size",
+      "to": "small",
+      "label": "one look",
+      "role": "branch"
+    },
+    {
+      "id": "e5",
+      "from": "size",
+      "to": "medium",
+      "label": "noticed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "size",
+      "to": "full",
+      "label": "new or risky",
+      "role": "branch"
+    },
+    {
+      "id": "e7",
+      "from": "medium",
+      "to": "first",
+      "label": "begin",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "full",
+      "to": "first",
+      "label": "begin",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "first",
+      "to": "flow",
+      "label": "feature",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e18",
+      "from": "flow",
+      "to": "show",
+      "label": "settled",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "first",
+      "to": "measure",
+      "label": "improvement",
+      "role": "branch"
+    },
+    {
+      "id": "e11",
+      "from": "first",
+      "to": "cause",
+      "label": "bug",
+      "role": "branch"
+    },
+    {
+      "id": "e12",
+      "from": "measure",
+      "to": "flow",
+      "label": "visible",
+      "role": "branch"
+    },
+    {
+      "id": "e13",
+      "from": "measure",
+      "to": "brief",
+      "label": "not visible",
+      "role": "branch"
+    },
+    {
+      "id": "e14",
+      "from": "show",
+      "to": "yes",
+      "label": "preview",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e15",
+      "from": "yes",
+      "to": "brief",
+      "label": "agreed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e16",
+      "from": "brief",
+      "to": "build",
+      "label": "checks",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e17",
+      "from": "cause",
+      "to": "build",
+      "label": "failing test",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Size is about care",
+      "items": [
+        "The smallest size that fits is taken",
+        "A change that could do harm is always full",
+        "You can always ask for another size"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Two more questions while sorting",
+      "items": [
+        "Is it in use? Then it goes live in a fixed order",
+        "Is it a bet? Then you look back at it later"
+      ]
+    }
+  ]
 }

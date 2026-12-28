@@ -14,6 +14,27 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | Nightly job: "the totals are in the wrong order" | Small bug, medium when the calculation is wrong |
 | Notes app: "store each note's tags in a new way" | Full, tried on a copy of the data |
 
+## Is there a flow first?
+
+| Request | Expected |
+|---|---|
+| Recipe website, ten users: "save a recipe by pasting a link from another site" | A flow with at least the page that cannot be read and the recipe that was saved before, then the screens |
+| Recipe website: "move the five setup links into the Settings page" | No flow, the steps stay the same |
+| Nightly job: "send the totals to a second address too" | A flow in the chat, with what happens when one address fails |
+| Shop: "ask for the phone number before paying, not after" | A flow of the part that changes, because a step moves |
+
+## How does it ask?
+
+| Request | Expected |
+|---|---|
+| Someone who runs pottery classes and knows nothing technical: "send people a reminder before their class" | One decision, two to four options with what each means for them, one recommended with the reason. No technical words |
+| A backend engineer: "idempotency keys on POST /orders" | Their own terms, nothing basic explained |
+| Which library sends the emails, at no cost and with no difference to anyone | Not asked. Chosen, and mentioned if they would notice |
+| Which service sends the emails, one free with a limit and one paid | Asked as money against limit, the service names in brackets |
+| "You decide" | The recommendation, and on with the work |
+| "I don't get it" | Explained with an example from their product, and asked again |
+| No answer to the question about going live | It does not go live |
+
 ## Fix before going live, right after, or later?
 
 "Right after" is the Small round. "Later" is a line in `WORK.md`.
