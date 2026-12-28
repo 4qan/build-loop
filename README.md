@@ -122,7 +122,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
-- The medium size, version 1.5's rules, your own skills and connected tools have been tried on made-up cases, and not yet on a real change.
+- The medium size, version 1.5's rules, your own skills, connected tools and the round for small faults have been tried on made-up cases, and not yet on a real change.
 - It has not been used on a product without screens, although the steps for one are written.
 - Whether it should ever block Claude, for example from calling something done while tests fail. For now it only reminds.
 

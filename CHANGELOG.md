@@ -1,5 +1,11 @@
 # Changes
 
+## 1.10, 2026-12-28: small faults get fixed too
+- Small faults found during a build are fixed right after the change goes live, without a question. Before, they went on a list and stayed there.
+- It is one round of at most 5. Old faults count too, when the fix is small and it is clear what should happen. Anything new that shows up goes on the list, so the fixing does not go on forever. You hear about a serious one at once.
+- The round stops at the first fix that fails, breaks something else or turns out bigger. That fix is taken out, and you are asked whether to go on.
+- When other people use the product, the question before going live names these faults, so one yes covers both.
+
 ## 1.9, 2026-12-28: it works with the tools you have connected
 - The loop picks the connected tool (MCP) that fits the job, such as a database or an error tracker. When several fit and it matters which, it asks once and remembers the answer for that project.
 - Say "in this project, use X for Y" and it keeps to that.
