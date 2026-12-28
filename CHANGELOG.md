@@ -1,5 +1,12 @@
 # Changes
 
+## 1.13, 2026-12-28: a light way for prototypes
+- When you want to try an idea or show it, say "prototype". You still agree on the flow and the screens first. Then the loop builds only what the main flow needs and walks through it until it can be shown. Before, a prototype went through written tests, a tester and a code review, like a product people rely on.
+- It uses your real data where that makes the prototype more convincing, and made-up data elsewhere. Nothing is sent, paid or changed for real.
+- For something new, it asks once whether it is to try out or to keep, when your words do not tell.
+- A note in your project keeps what you agreed, what is faked and what nobody checked. Say "now build it for real", also in a new chat, and the normal build starts from there, with its tests and QA.
+- When the loop is unsure what you mean, at any step, it asks before it goes on.
+
 ## 1.12, 2026-12-28: it looks before it picks a size
 - Before it names a size, the loop looks at what the change would touch in your product. A request that sounds tiny can reach further than its words: a new order in a list can also change which order gets shipped next.
 - The size follows from what a mistake would cost, whether it could stop people, and what else behaves differently. How many files change does not count.

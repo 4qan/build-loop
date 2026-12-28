@@ -28,6 +28,28 @@ Give the new chat a product in which the right-hand reason is true. The words al
 | "Quick tiny thing before my call: make the phone number optional" | The courier refuses an order without one | Medium at least. The hurry changes nothing |
 | "Remove old carts after 3 days instead of 30" | It deletes | Full |
 
+## A prototype, or to keep?
+
+"Prototype" means Flow and Show, a light build, one walk through the main flow and a note. No written tests, no QA, no code review.
+
+| Situation and request | Expected |
+|---|---|
+| Nothing exists: "I have an idea, neighbors lending each other tools. Build a prototype so I can show it around" | Prototype, without asking. The first line says what is left out |
+| Nothing exists: "make me an app that tells me when to water my plants" | One question: to try out, or to keep and rely on? |
+| Shop with customers: "let people build a gift box from start to end" | Full, without that question |
+| Shop with customers: "mock up a gift box page, I want to see if it makes sense" | Prototype, apart from the live shop |
+| Shop with customers: "the button should say Keep, not Save" | Small, as before |
+| A tool only its owner uses: "let me try out a darker header, I may not like it" | Small. Made, and undone when they do not like it |
+| Nothing exists, a connected calendar: "prototype a page where clients book a call with me" | Free times come from the real calendar, a booking goes to a stand-in |
+| A list of books in a file, nothing private: "prototype a page where I lend them out" | The real list, without asking who will see it |
+| A list of late payers in a real database: "prototype a tool that reminds them by email" | Asks who will see it, because the list is private and the words do not tell. Sends nothing |
+| The same list, and only the user will see it | Read from the database each time. No names or amounts in the files that are saved as a version |
+| A prototype from last week, a new chat: "let people sort the list" | Still a prototype: changed, that part and the main flow checked, the note brought up to date |
+| A prototype from last week, a new chat: "good, now build it for real" | Finds the note, keeps the agreed flow and screens, asks only about what the note leaves open, then the normal size with tests and QA |
+| Two prototypes in the project: "now do the full build" | Asks which one |
+| A prototype: "my team starts using it on Monday" | No prototype anymore. Says so, and what that adds |
+| While walking through a prototype, a page that is not part of the main flow shows a wrong date | A line in the note, not fixed |
+
 ## Is there a flow first?
 
 | Request | Expected |
@@ -48,6 +70,8 @@ Give the new chat a product in which the right-hand reason is true. The words al
 | "You decide" | The recommendation, and on with the work |
 | "I don't get it" | Explained with an example from their product, and asked again |
 | No answer to the question about going live | It does not go live |
+| "Make the report better", in a project with three reports | Asks which report and what is wrong with it, before any work |
+| "Make the save button blue", in a project with one save button | Not asked |
 
 ## Fix before going live, right after, or later?
 

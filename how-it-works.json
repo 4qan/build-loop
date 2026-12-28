@@ -88,7 +88,7 @@
       "icon": "decision",
       "label": "Sort the request",
       "sublabel": "what kind, how big",
-      "detail": "What kind of request it is, and its size. Claude first looks at what the change would touch, then tells you the size, the reason, and what is left out. Small: a mistake costs nothing. Medium: everything in between, with at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm.",
+      "detail": "What kind of request it is, and its size. Claude first looks at what the change would touch, then tells you the size, the reason, and what is left out. Small: a mistake costs nothing. Medium: everything in between, with at most 5 checks and one QA pass. Full: every step, for a new flow, saved data that changes shape, or possible harm. A prototype gets no size: once you agree on the screens, it gets a light build and one walk through its main flow.",
       "drilldowns": [
         {
           "href": "how-it-works-sorting.html",
@@ -431,6 +431,7 @@
       "title": "Care that fits the change",
       "items": [
         "Small, medium or full, picked after a look at what it touches",
+        "A prototype only has to work in a demonstration, until you decide to keep it",
         "Tests: the related ones while building, all of them once at the end",
         "Small faults are fixed right after going live, in one round"
       ]

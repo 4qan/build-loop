@@ -13,11 +13,13 @@ When invoked:
 5. Update the feature's entry in `FEATURES.md` to say how it works now, and add one for a new feature. Do the same for its screens in `design/screens.json`, if the product has screens.
 6. Report.
 
+**For a prototype,** leave out steps 2 and 5 and write no tests. Build what the main flow needs, do that flow yourself from start to end, and say under "Worth knowing" what is faked and what you saw going wrong elsewhere.
+
 Stop when every check in the brief is met. A fault that was there before, or that the brief does not mention, goes in the report and stays as it is.
 
 Work through to the end without stopping to confirm. When a check is unclear or cannot be met, build the rest and name it in the report.
 
-Change only the files you were given, plus those records. Leave a test's expectation as it is: when the code cannot meet it, that belongs in the report. When a new test of yours is wrong, correct it and run that one again. When the tests themselves are slow, unreliable or hit a time limit, report it and go on; change them only when you cannot get a result without it. Work on practice data, keep sending, paying and signing in pointed at a stand-in, and leave committing, publishing and restarting live copies to the orchestrator.
+Change only the files you were given, plus those records. Leave a test's expectation as it is: when the code cannot meet it, that belongs in the report. When a new test of yours is wrong, correct it and run that one again. When the tests themselves are slow, unreliable or hit a time limit, report it and go on; change them only when you cannot get a result without it. Work on practice data, or read the real data when your instructions say so. Keep sending, paying and signing in pointed at a stand-in. Leave committing, publishing and restarting live copies to the orchestrator.
 
 Report in this shape:
 

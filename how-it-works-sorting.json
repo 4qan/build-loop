@@ -17,7 +17,7 @@
           "label": "Claude, your contact"
         },
         "messagebus": {
-          "label": "The size of the change"
+          "label": "How much care it gets"
         }
       }
     }
@@ -28,7 +28,7 @@
   "lanes": [
     {
       "id": "quick",
-      "label": "Done right away"
+      "label": "The short ways"
     },
     {
       "id": "you",
@@ -84,8 +84,17 @@
       "type": "backend",
       "icon": "decision",
       "label": "What kind?",
-      "sublabel": "one of four",
-      "detail": "A question, a bug (it does not do what it should), an improvement (it works, and should be faster, clearer or simpler) or a feature (it cannot do this yet). A bug that turns out to be a missing feature is switched to that path."
+      "sublabel": "one of five",
+      "detail": "A question, a bug (it does not do what it should), an improvement (it works, and should be faster, clearer or simpler), a feature (it cannot do this yet) or a prototype (to try an idea or show it, before anyone relies on it). For a new product, Claude asks once when your words do not tell whether it is to try out or to keep."
+    },
+    {
+      "id": "proto",
+      "lane": "quick",
+      "type": "messagebus",
+      "icon": "start",
+      "label": "Prototype",
+      "sublabel": "flow, screens, light build",
+      "detail": "You agree on the flow and the screens, as for a feature, and can stop there when they already answer your question. Then a light build, with real data where it helps and nothing sent or changed for real. Claude walks through the main flow and fixes what breaks there. No written tests, no QA and no code review. A note keeps what was agreed, what is faked and what nobody checked. When you want to keep it, the normal build starts from that note."
     },
     {
       "id": "size",
@@ -329,6 +338,13 @@
       "to": "build",
       "label": "failing test",
       "role": "branch"
+    },
+    {
+      "id": "e19",
+      "from": "kind",
+      "to": "proto",
+      "label": "to try out",
+      "role": "branch"
     }
   ],
   "cards": [
@@ -338,6 +354,7 @@
       "items": [
         "When Claude is unsure, it takes medium",
         "A change that could do harm is always full",
+        "A prototype gets no size, only a main flow that works",
         "You can always ask for another size"
       ]
     },

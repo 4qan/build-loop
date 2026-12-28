@@ -26,8 +26,8 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
 
 ## How it works
 
-1. **It sorts the request.** A question gets an answer. A bug is reproduced before anything is changed. An improvement is measured first. For a feature you first see how it works, with its branches and what can go wrong, then the screens, and only then is code written.
-2. **It asks in plain words.** You need no technical knowledge. A question is one decision at a time, with what each choice means for you and which one it recommends. Technical choices that change nothing for you are made for you.
+1. **It sorts the request.** A question gets an answer. A bug is reproduced before anything is changed. An improvement is measured first. For a feature you first see how it works, with its branches and what can go wrong, then the screens, and only then is code written. A prototype gets the same start and a light build.
+2. **It asks in plain words.** You need no technical knowledge. When it is unsure what you mean, it asks before it goes on. A question is one decision at a time, with what each choice means for you and which one it recommends. Technical choices that change nothing for you are made for you.
 3. **It looks, picks a size and tells you why.** It first finds what the change would touch in your product. The first line you read says the size, the reason, what will happen and what is left out, and you can ask for another size. When it is unsure, it takes medium.
 
    | Size | For | What happens |
@@ -35,6 +35,8 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
    | Small | A mistake would cost nothing and stop nobody, such as a label or a color | Make it, test it, switch it on |
    | Medium | Everything in between | A brief of at most 5 checks, a builder, one QA pass |
    | Full | A new flow, a change to saved data, or anything that could do harm | Every step, a code review, and QA again after the fixes |
+
+   **A prototype gets no size.** Say "prototype" or "I want to try this out", and after the screens it builds only what the main flow needs, walks through that flow and fixes what breaks there. There are no written tests, no QA and no code review. It uses your real data where that helps, and nothing is sent, paid or changed for real. A note in your project keeps what you agreed, what is faked and what nobody checked. When you say "now build it for real", also in a new chat, the normal build starts from that note.
 
 4. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code.
 5. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back. When it goes live with something the tester called serious, it tells you first.
@@ -65,7 +67,7 @@ Nothing happens just because it is installed. There are two ways to start it:
 
 | Way in | What happens |
 |---|---|
-| **For one request:** type `/build-loop:build-loop` and your request, or write "use the build loop" in your message | That request goes through the loop, in any project. It leaves none of its own files behind |
+| **For one request:** type `/build-loop:build-loop` and your request, or write "use the build loop" in your message | That request goes through the loop, in any project. It leaves none of its own files behind, except the note of a prototype |
 | **For a whole project:** say "set up the build loop here" | From then on, every change to software in that project goes through it. Set `on` to `false` in `.claude/build-loop.json` to stop |
 
 A short reminder runs next to each message to bring the loop in when you asked for it. It never blocks anything.
@@ -131,6 +133,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
+- The prototype path (1.13) was tried on made-up requests and a one-page practice project, and not yet on a real idea.
 - The new way of picking a size (1.12) was compared on 23 requests for two made-up products, and not yet on a real change.
 - The medium size, version 1.5's rules, your own skills, connected tools and the round for small faults have been tried on made-up cases, and not yet on a real change.
 - The flow before the screens and the new way of asking (1.11) have been tried on made-up requests, and not yet on a real change.

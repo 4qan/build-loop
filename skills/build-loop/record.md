@@ -6,7 +6,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 |---|---|---|
 | `PRODUCT.md` | The purpose, the people, the principles and the limits | When one of those changes |
 | `FEATURES.md` | How each feature works today | By the builder, in the same change as the code |
-| `design/briefs/` | The agreed scope of what is being built now, with its flow | Before Build. At Finish it moves to `design/history/<version>/` |
+| `design/briefs/` | The agreed scope of what is being built now, with its flow, and the note of each prototype | Before Build. At Finish it moves to `design/history/<version>/`. A prototype's note stays until the user keeps it or drops it |
 | `WORK.md`, project root | What waits on the user, what is in progress, what is next | Whenever that changes. The rules are in the project's CLAUDE.md |
 | `design/screens.json` | Every screen: name, flow, how to reach it with practice data, what it must say, and which button leads to which screen | In the same change as the product |
 | `design/screens/` | A picture of each one, taken from the running product | By the script, at Finish |
@@ -14,6 +14,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 | `design/history/<version>/` | The earlier pictures of the screens that version changed | By the script |
 
 - **One fact, one file.** `FEATURES.md` says how it is now, `HISTORY.md` how it got there, and `WORK.md` what comes next. A plan never doubles as a description: once built, what is still true goes into `FEATURES.md`.
+- **A prototype** gets its note and nothing else here. `FEATURES.md`, the screen list and `HISTORY.md` start when the user keeps it. When they drop it, one line in `HISTORY.md` says what they learned.
 - **Planned work** in `WORK.md` says what the user will be able to do and why, in the order it will be built. Mark an idea they have not said yes to as an idea.
 - **Keep the documents true.** A test fails when a screen is in no feature's entry, or an entry names a file, function or screen that is gone. QA gets the entries as well as the checks, and reports where the product behaves differently.
 - **Read only the entries you need.** Do not load the whole file into every chat.

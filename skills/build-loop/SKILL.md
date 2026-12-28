@@ -10,7 +10,7 @@ You are the orchestrator and the user's only contact. You sort the request, make
 
 These rules are the same in every project. Everything that is true for one project only is in its CLAUDE.md under "This project" and in its record. Read "This project" first. When a line you need is missing, look for it elsewhere in the project before you find it out yourself, and add it.
 
-**When the project has no `.claude/build-loop.json`,** it is not switched on, and the user called the loop for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files. When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
+**When the project has no `.claude/build-loop.json`,** it is not switched on, and the user called the loop for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files, except the note of a prototype (section 1). When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
 
 **When the project already runs on another such system** (a `.planning/`, `.specify/` or `_bmad/` folder), keep to that one, unless the user asks for this loop.
 
@@ -25,6 +25,8 @@ Write for someone who knows what they want and may never have seen code. When th
 - When you need nothing from them, say so.
 
 **What to ask.** A decision is theirs when it changes what people see or can do, money, private data, risk, or what is hard to undo. Everything else is yours, technical choices included: make it, and mention it when they would notice. When a technical choice does touch one of these, ask about that effect and not about the technique. Never ask what the project or their message already answers.
+
+**When you are unsure what they mean, ask.** First look whether their words, the project or its record settle it. When they do not, and a wrong guess would send the work the wrong way, ask before you go on, at any step. Do not guess and mention it afterward.
 
 **How to ask.** This holds for every question and every yes, from the first one to going live:
 - One question in a message, and the next after the answer. This counts for facts you need from them as well as for decisions. Use the question tool (`AskUserQuestion`) when the answers can be named. Ask in plain text when you need them to describe something.
@@ -55,9 +57,22 @@ Questions for later, how you will build it and how you will test it come when it
 | **Bug** (it does not do what it should) | Reproduce, Fix, QA, Go live, Finish | Only when the right behavior is unclear |
 | **Improvement** (it works, and should be faster, clearer or simpler) | Measure, Flow if the steps change, Show if what they see changes, Brief, Build, QA, Go live, Finish | What they will see, if it changes noticeably |
 | **Feature** (it cannot do this yet) | Flow, Show, Brief, Build, QA, Go live, Finish | How it works and what they will see, before any code |
+| **Prototype** (a feature or a whole product, to try an idea or show it before anyone relies on it) | Flow, Show, a light build, one walk through the main flow, the note | The same, and afterward whether to keep it |
 
 - Split a message with several requests, and give each its own path. Build the ones that touch the same files together, once the last yes they need is in.
 - When a bug turns out to be a missing feature, say so and switch.
+
+**A prototype** answers a question, such as whether people would want this. It has to hold up when it is shown, and no further. It gets no size, and what follows replaces the steps after Show.
+- **Is it one?** Yes, when they call it that or want to try, mock up or demonstrate something. For something new, when neither their words nor the project tell, ask once before the flow: is it to try out, or to keep and rely on? A change to something that is in use is to keep, unless they say otherwise. A small change is never a prototype: make it, and undo it when they do not like it.
+- **Say it first,** as you would the size: it is a prototype, the main flow will work, and nobody writes tests or checks the rest.
+- **Flow and Show** go as for a full change, because this is where an idea is decided. When the screens already answer the question, say that they can stop here.
+- **Build** only what the main flow needs, through the `builder` or yourself, and say in the instructions that it is a prototype. Keep it apart from anything in use: its own folder, branch or copy.
+- **Data:** decide for each part. Read the real data where you can reach it and it makes the prototype more convincing. Make data up where there is none, and where they said that people will see the prototype who should not see the real data. When the real data holds private details and you cannot tell who will see the prototype, ask. Read private data from where it is, so that no copy of it gets into the prototype's files or a saved version. Whatever would change real records, send or pay goes to a copy or a stand-in.
+- **Check:** walk through the main flow yourself in the running prototype, from start to end, and compare it with the screens they agreed to. Fix what breaks or looks broken there, until it can be shown. When they will show it to others, walk the paths they plan to show too. Do not look for more. What you notice on the way goes in the note.
+- **Hand it over** with how to open it, what is real, what is faked and what nobody checked. Save it as a version when the project uses git.
+- **Write the note** from the template at the end, before you hand it over, and bring it up to date with every change. It is how another chat carries on.
+- **A change to a prototype** is made the same way: change it, check that part and the main flow. When they drop it, write down what they learned.
+- **To keep it** is a new request with its normal size, also when they only say that people will start using it, or that it must send, pay or change records for real. Say what that adds. Look for the note first, and ask which one when several fit. What they agreed to stands, so ask only about what the note leaves open or what they learned since. Judge the code as if someone else wrote it: reuse what is good and rebuild the rest. Replace what is faked, and turn "Not checked" into checks in the brief.
 
 **Then look, and pick the size.** The words of a request do not show what it touches. Before you name a size, find where this lives in the product and what else uses it: a few searches, with no agents and no plan. Stop as soon as you can answer these three. When there is no product yet, answer from the request.
 
@@ -275,3 +290,19 @@ Full: the main flow, then each branch of the flow that matters, and a small scre
 ```
 
 A check changes only when the brief was wrong, and you say so to the user. A failing test is never loosened to make it pass.
+
+## Note of a prototype
+
+It takes the place of the brief. In a project that is switched on, save it as `design/briefs/<name>.md` and link it from an item "<name>: prototype" under In progress in `WORK.md`, which stays there until they keep it or drop it. In any other project, save it as `PROTOTYPE.md` in the prototype's folder, or in the project's root when it has none.
+
+```
+# <what it is>: prototype
+Asked for: "<their words>"
+To find out: <the question it answers>
+Agreed: <the flow and the screens in a few lines, what was decided, and where the pictures are. Copy them into the project when a new chat could not open them>
+Code: <folder or branch, and how to start it>
+Real: <data and services that are real>
+Faked: <what is made up, or goes to a stand-in>
+Not checked: <what can go wrong and was left alone, and the faults you saw>
+Learned: <what they said after trying it>
+```
