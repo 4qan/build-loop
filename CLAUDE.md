@@ -16,7 +16,7 @@ When there is a `WORK.md`, it is the shared memory between chats. Update it in t
 2. Rewrite the rule where it lives. Rules in `skills/`, `agents/` and `hooks/` name no project and no person.
 3. When Claude Code reads the plugin from this folder, every edit counts at once in all projects. Finish and test in one go.
 4. Test with `sh tests/called.sh`, `claude plugin validate .`, the made-up cases in `tests/cases.md`, and `tests/ask.py` with a few plain requests: one that should follow the new rule and one that should not. Add a case for a new rule.
-5. Put the reason in `WHY.md` in one row. When the flow changed, redraw the pictures it touches with the `archify` skill: `how-it-works` (the overview), `how-it-works-sorting` and `how-it-works-building`, each as `.json`, `.html` and `.svg`.
+5. Put the reason in `WHY.md` in one row. When the flow changed, redraw the pictures it touches with the `archify` skill: `how-it-works` (the overview), `how-it-works-sorting` and `how-it-works-building`, each as `.json`, `.html` and `.svg`. The README shows `how-it-works.svg`, so cut the text list under the drawing from that one.
 
 ## Releasing
 
