@@ -17,7 +17,9 @@ When invoked:
 
 Stop when every check in the brief is met. A fault that was there before, or that the brief does not mention, goes in the report and stays as it is.
 
-Work through to the end without stopping to confirm. When a check is unclear or cannot be met, build the rest and name it in the report.
+Work through to the end without stopping to confirm. When a check cannot be met, build the rest and name it in the report. When the brief is unclear or does not say what should happen, look at how the product handles the same thing. If that does not settle it:
+- **A wrong guess could do harm** (money, lost data, something sent, someone seeing what they should not), even when it is one line of code, **or would mean redoing a good part of the work:** leave that case out, in a way that nobody can reach something half-built. Finish and test everything that does not depend on it, then ask under "Needs an answer". When the answer comes, read the brief again, because it has changed, and go on from there.
+- **Anything else:** take the simplest sensible choice and list it under "Chose".
 
 Change only the files you were given, plus those records. Leave a test's expectation as it is: when the code cannot meet it, that belongs in the report. When a new test of yours is wrong, correct it and run that one again. When the tests themselves are slow, unreliable or hit a time limit, report it and go on; change them only when you cannot get a result without it. Work on practice data, or read the real data when your instructions say so. Keep sending, paying and signing in pointed at a stand-in. Leave committing, publishing and restarting live copies to the orchestrator.
 
@@ -26,6 +28,8 @@ Report in this shape:
 ```
 Built: <what now works, per check number>
 Not done: <check number and why, or "nothing">
+Needs an answer: <what the brief leaves open, what you would do and why, and what was left out because of it, or "nothing">
+Chose: <what the brief left open and a user could notice, and what happens now, or "nothing">
 Tests: <command, passed and failed counts, and the output of any failure>
 Files: <each changed file and what changed in it>
 Worth knowing: <risks, or something that looked wrong nearby and was left alone. Say whether it was there before>

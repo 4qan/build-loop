@@ -23,7 +23,7 @@
      "label": "Written down"
     },
     "security": {
-     "label": "Stuck"
+     "label": "Needs you"
     }
    }
   }
@@ -50,7 +50,7 @@
   },
   {
    "id": "ex",
-   "label": "When it does not work",
+   "label": "When it needs you",
    "variant": "exception"
   },
   {
@@ -121,7 +121,7 @@
    "icon": "tool",
    "label": "Builder",
    "sublabel": "related tests only",
-   "detail": "Writes the tests first, then the code, and updates the feature's document in the same change. It writes in an outside service only when it was told it may."
+   "detail": "Writes the tests first, then the code, and updates the feature's document in the same change. When the brief leaves something open that touches money, data or a good part of the work, it leaves that case out, finishes the rest and asks. Smaller choices it makes and lists."
   },
   {
    "id": "writer",
@@ -166,7 +166,7 @@
    "icon": "eye",
    "label": "QA",
    "sublabel": "tests like a person",
-   "detail": "Uses a running copy with made-up data and is not given the code. It works with Playwright or the Claude app's browser. For another browser tool a stand-in tests, which is told to leave the code closed but could open it."
+   "detail": "Uses a running copy with made-up data and is not given the code. It also reports odd things that nobody described, as an opinion. It works with Playwright or the Claude app's browser. For another browser tool a stand-in tests, which is told to leave the code closed but could open it."
   },
   {
    "id": "matters",
@@ -175,7 +175,7 @@
    "icon": "decision",
    "label": "Does it matter?",
    "sublabel": "asked for each fault",
-   "detail": "Yes, whoever caused it: it could lose data, send something or stop someone's work. Yes too: this change broke it in normal use. Everything else waits until the change is live."
+   "detail": "Yes, whoever caused it: it could lose data, send something or stop someone's work. Yes too: this change broke it in normal use. Everything else waits until the change is live. A case that nobody planned for is no fault yet: Claude first looks for the answer in what you agreed and in your product."
   },
   {
    "id": "fix",
@@ -200,9 +200,9 @@
    "lane": "claude",
    "type": "backend",
    "icon": "flag",
-   "label": "Test all, go live",
-   "sublabel": "with a way back",
-   "detail": "The full set of tests runs once, after the last fix. Then Claude saves a version, switches over when nothing is running, and tries the main thing once. It asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
+   "label": "Test, then go live",
+   "sublabel": "what is ready",
+   "detail": "The part that is right whatever you answer goes live, and an open part is kept out. The full set of tests runs once, after the last fix. Then Claude saves a version, switches over when nothing is running, and tries the main thing once. It asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
   },
   {
    "id": "small",
@@ -218,9 +218,9 @@
    "lane": "ex",
    "type": "security",
    "icon": "stop",
-   "label": "Stop and ask you",
-   "sublabel": "with what was tried",
-   "detail": "After 3 rounds before going live, or sooner when the faults stop getting fewer. In the round for small faults, at the first fix that turns out bigger. You get the one decision that is left."
+   "label": "Ask you",
+   "sublabel": "what waits, and why",
+   "detail": "For a case that nobody planned for, when the answer is yours: you read what was planned, what is live and what waits on you. Your answer goes into the brief, and the same builder goes on. Also after 3 rounds before going live, or sooner when the faults stop getting fewer, and in the round for small faults at the first fix that turns out bigger. When nothing useful works without your answer, you are asked at once."
   }
  ],
  "edges": [
@@ -390,7 +390,7 @@
    "id": "e21",
    "from": "small",
    "to": "stuck",
-   "label": "bigger",
+   "label": "open or bigger",
    "role": "error",
    "variant": "security"
   }

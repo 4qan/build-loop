@@ -1,5 +1,12 @@
 # Changes
 
+## 1.15, 2026-12-29: questions that come up while building
+- You learn more once the building starts. When a case comes up that you never talked about, the loop first looks at what you agreed and at how your product does the same thing. If that does not answer it and you would notice the difference, it asks you.
+- It ships what is ready. The part that is right whatever you answer goes live, and only the open part waits. At the end you read what was planned, what is live and what waits on you.
+- The builder no longer builds a guess about money, lost data or private details. It leaves that case out, finishes the rest and asks. Smaller choices it makes itself and lists.
+- The tester reports odd things that nobody described, with what it would expect. That counts as an opinion and not as a fault.
+- Your answer goes into the brief first, so the build and the tests follow it. If you add a new wish, it goes on the list as its own item.
+
 ## 1.14, 2026-12-28: someone else looks for the missing tests
 - In a full change, a separate agent now looks for what the builder's own tests would miss, and adds those tests. The person who builds something tends to test what they thought of, so their blind spots stay hidden.
 - It reads what was agreed on first, and compares with the version from before. So it also notices when something you already had quietly works differently.

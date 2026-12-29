@@ -144,7 +144,7 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 
 **Tests by someone else.** Only for a full change, as soon as it is built. The builder's tests share the builder's reading of the brief, and its blind spots. So give the brief, the changed product and the version from before the change to one `build-loop:test-writer` agent. Pass on nothing from the builder's report. It adds the tests that are missing and changes nothing else.
 - **What fails** is sorted like everything else. When it has to be fixed, the builder gets the test, and either fixes the code or says in one sentence why the test is wrong. It never changes the test.
-- **They disagree:** the brief decides. When the test asks for something that neither the brief nor the version before says, correct it or drop it. When the brief can be read in two ways, ask the user if they would notice the difference, and decide it yourself if not.
+- **They disagree:** the brief decides. When the test asks for something that neither the brief nor the version before says, correct it or drop it. When the brief can be read in two ways, it is something nobody planned for (below).
 - The tests that are right stay in the project. Drop one that fails for something you leave as it is, and note the fault as usual.
 
 **Tests** cost more time than code, so each run needs a reason:
@@ -170,7 +170,13 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 
 Beyond small edits, skip QA only when nothing a person sees or does has changed and saved data keeps its shape.
 
-**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything Check and QA report. This table decides, also when a check in the brief failed:
+**When nobody planned for it.** Building and testing bring up cases that the brief leaves open. The builder lists them under "Needs an answer" and "Chose", QA under "Not described", the test writer under "Unclear". What they expect is an opinion, because they do not know the whole product. Settle these before you sort the faults:
+- **Is there an answer already?** Look at the brief, the agreed flow, the record, and how the product handles the same thing. When one of them settles it, what differs is a fault and goes to the table below. When only one answer makes sense, or nobody would notice the difference, decide it yourself. Everything else is the user's (see What to ask).
+- **Ship what is ready.** When the rest is useful by itself and right whatever the answer is, leave the open part out so that nobody can reach it, and take the rest through its normal steps until it is live. Ask at Finish. An open case that is rare and does no harm may go live as it is, and you say what happens there for now.
+- **Otherwise ask now,** before more is built on a guess, and say that nothing is live yet.
+- **Once they answer,** change the brief first, and the flow and screens when they are touched. Then look at the size again, and send it to the same builder, who still knows the work. In a new chat, start a new one with the brief. Test that part and the main flow. What they add beyond the question is a new request.
+
+**Sort what was found.** Do this with the builder's "Worth knowing" before QA starts, and again with everything Check and QA report. This table decides about faults, also when a check in the brief failed:
 
 | The problem | What you do |
 |---|---|
@@ -200,6 +206,8 @@ Ask first, with one question that covers the whole change, when other people use
 - When nothing stopped it, say at the end what you fixed, without a question.
 
 **Finish.** Read the user's original words again and compare them with the result. Done means every check passed with evidence you looked at yourself, or is named as not tested or as a small fault left for later. Bring the record up to date, then tell them what they can do now.
+
+When part of it waits for an answer, say three things: what this round was meant to bring, what is live, and what waits on them. End with the question that matters most, and keep the others for after the answer. Each one gets an item in `WORK.md` under what waits on the user, with the question, your recommendation, what happens for now, and the brief of what is left.
 
 Then the loop's own log, when there is a `LOG.md` in the folder of this package, for every change: add 1 to the count of its size. Add a row only for a surprise: you left the path, a check missed something, the user corrected you, or you fixed a fault that an earlier change had put live. Name the size of the change that caused it, and write one plain sentence with the cause, and no client names or private details. Change no rule because of it. When medium and full together reach 10, tell the user the log is ready to be read.
 
@@ -295,7 +303,7 @@ Full: the main flow, then each branch of the flow that matters, and a small scre
 - <the harm, in one sentence>, however it is started.
 ```
 
-A check changes only when the brief was wrong, and you say so to the user. A failing test is never loosened to make it pass.
+A check changes only when the brief was wrong or left something open, and you say so to the user. A failing test is never loosened to make it pass.
 
 ## Note of a prototype
 

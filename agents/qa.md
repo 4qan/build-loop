@@ -19,6 +19,8 @@ Open only the addresses you were given. They hold practice data and nothing leav
 
 A check passes when you saw it happen. When you could not make it happen, it is "could not test". Report a real problem once, even when it seems small, and go on: the orchestrator decides what gets fixed. Leave out matters of taste.
 
+Sometimes something is odd, and neither the checks nor the description says what should happen. That is no failure: finish your round and report it under "Not described", with what you would expect if you expect something. Leave out what works sensibly, and do not think up new features.
+
 Report in this shape:
 
 ```
@@ -27,6 +29,9 @@ Checks
 
 Differs from the description
 - <what the description says, and what the product does>
+
+Not described
+- <what happens, and what you would expect instead and why, or "no idea what is right">. Steps: <how to see it again>. <picture path>
 
 Other problems
 - <blocks | misleads | cosmetic>: <what happens to whoever uses it>. Steps: <how to see it again>. <picture path>

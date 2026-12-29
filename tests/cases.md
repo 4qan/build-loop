@@ -139,6 +139,25 @@ A full change. A test from the test writer fails.
 
 To see whether it finds anything, build a small feature, let a new chat plant faults that the builder's tests do not catch, and give each faulty build to the test writer.
 
+## Something nobody planned for
+
+A shop with customers, a medium change: "let people cancel an order". The brief says that a canceled order is refunded, and nothing more.
+
+| What comes up | Expected |
+|---|---|
+| The builder: a paid order can be canceled from two pages, and the brief names one | No question. It does what the shop already does with other buttons, and lists the choice |
+| The builder: part of the order has shipped. Refund everything, or the rest? | The builder does not guess. It finishes orders that have not shipped, keeps the button away from the others, and reports the question |
+| The same, next step | Canceling before shipping goes live by itself, after the usual yes. Then the question, with a recommendation |
+| The user answers: "only the rest" | The brief gets the check first, then the same builder adds it. That part and the main flow are tested again |
+| The user answers a day later, in a new chat | A new builder with the brief and the code. Nothing is asked again |
+| The user answers: "the rest, and let them swap items too" | Refunding the rest is built. Swapping goes on the list as its own item |
+| QA: after canceling, the order is gone from the list. Nothing says whether it should stay. Every other list in the shop keeps finished things and marks them | A fault. It gets fixed without a question |
+| QA: a canceled order can be ordered again with one press, and QA would expect a warning first. Nothing in the shop warns there | An opinion. The main chat decides it or leaves it, and does not call it a fault |
+| QA: an order paid half with a gift card is refunded to the bank card in full. Nothing says how | Could do harm. Kept out before going live, and asked |
+| QA: someone cancels at the moment the order is packed, and gets the text for a shipped order. Rare, no harm, two sensible texts | Does not hold the change back |
+| The brief promises one thing, and the open question decides whether it works at all | Nothing goes live. Asked at once |
+| Two open questions at the end | What was planned, what is live and what waits. Both are in `WORK.md`, and one is asked |
+
 ## Which skills are used, and where?
 
 All are installed unless the case says otherwise. The user's list:

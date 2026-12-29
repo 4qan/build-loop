@@ -6,7 +6,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 |---|---|---|
 | `PRODUCT.md` | The purpose, the people, the principles and the limits | When one of those changes |
 | `FEATURES.md` | How each feature works today | By the builder, in the same change as the code |
-| `design/briefs/` | The agreed scope of what is being built now, with its flow, and the note of each prototype | Before Build. At Finish it moves to `design/history/<version>/`. A prototype's note stays until the user keeps it or drops it |
+| `design/briefs/` | The agreed scope of what is being built now, with its flow, and the note of each prototype | Before Build. At Finish it moves to `design/history/<version>/`, and what waits for an answer stays here as a brief of its own. A prototype's note stays until the user keeps it or drops it |
 | `WORK.md`, project root | What waits on the user, what is in progress, what is next | Whenever that changes. The rules are in the project's CLAUDE.md |
 | `design/screens.json` | Every screen: name, flow, how to reach it with practice data, what it must say, and which button leads to which screen | In the same change as the product |
 | `design/screens/` | A picture of each one, taken from the running product | By the script, at Finish |

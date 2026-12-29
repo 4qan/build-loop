@@ -40,8 +40,9 @@ To click through the steps, download [how-it-works.html](how-it-works.html), [ho
 
 4. **Separate agents build and test.** The QA agent uses the running product the way a person would and never sees the code. For a full change, another agent looks for what the builder's own tests would miss, and adds those tests.
 5. **It sorts what QA finds.** Anything that loses data or stops someone's work gets fixed, whoever caused it. So does anything the change broke in normal use. Small faults do not hold the change back. When it goes live with something the tester called serious, it tells you first.
-6. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone. Then it fixes the small faults in one round, without asking. When one turns out bigger than it looked, it stops, undoes that fix and asks whether to go on.
-7. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
+6. **It brings you what nobody planned for.** Building and testing turn up cases that you never talked about, such as canceling an order that is already half shipped. When your product already has the answer, it follows that. When the answer is yours, it ships the part that is right either way, keeps the rest out, and tells you what was planned, what is live and what waits on you. Your answer goes into the brief before anyone builds on it.
+7. **It goes live with a way back,** and asks you first when other people are affected or it cannot be undone. Then it fixes the small faults in one round, without asking. When one turns out bigger than it looked, it stops, undoes that fix and asks whether to go on.
+8. **It leaves a record.** What each feature does today, what changed and why, and what comes next are kept in your project, so a new chat can carry on.
 
 ## Install
 
@@ -133,6 +134,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
+- What happens with a question in the middle of a build (1.15) was tried on one small made-up shop, and not yet on a real change.
 - The prototype path (1.13) was tried on made-up requests and a one-page practice project, and not yet on a real idea.
 - The new way of picking a size (1.12) was compared on 23 requests for two made-up products, and not yet on a real change.
 - The search for missing tests in a full change (1.14) found nearly every planted fault in three small made-up products, and has not been tried on a real change.

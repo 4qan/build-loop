@@ -245,7 +245,7 @@
       "icon": "stop",
       "label": "Stop and ask you",
       "sublabel": "after 3 rounds",
-      "detail": "Claude brings you the one decision that is left, with what was tried."
+      "detail": "Claude brings you the one decision that is left, with what was tried. A case that nobody planned for comes to you as well, when the answer is yours. What is right either way goes live without waiting."
     },
     {
       "id": "undo",

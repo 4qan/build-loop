@@ -21,6 +21,6 @@ Report in this shape:
 ```
 Fails: <each new test that fails, the check or old behavior it belongs to, and what happens instead, or "nothing">
 Added: <what the new tests cover, in a few lines, the files, and the command that runs them>
-Unclear: <where the brief can be read in two ways, or "nothing">
+Unclear: <where the brief can be read in two ways or does not say what should happen, and what you would expect, or "nothing">
 Not covered: <what cannot be tested this way, and why>
 ```
