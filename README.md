@@ -134,6 +134,7 @@ I have not measured it against any of them, and I have found no independent test
 
 ## What is still open
 
+- The rules of 1.16 and 1.17 were tried on made-up requests that were only planned, and not yet on a real change. When no browser is connected for the test, the loop asked about it in 2 of 3 tries.
 - What happens with a question in the middle of a build (1.15) was tried on one small made-up shop, and not yet on a real change.
 - The prototype path (1.13) was tried on made-up requests and a one-page practice project, and not yet on a real idea.
 - The new way of picking a size (1.12) was compared on 23 requests for two made-up products, and not yet on a real change.
@@ -147,7 +148,7 @@ I have not measured it against any of them, and I have found no independent test
 
 | Path | What it is |
 |---|---|
-| `skills/build-loop` | How each kind of request is handled, and the shape of the record |
+| `skills/build-loop` | How each kind of request is handled, a prototype, and the shape of the record |
 | `skills/project-setup` | Brings the loop into a project |
 | `agents` | The builder, the test writer and QA |
 | `hooks` | The reminder |

@@ -76,7 +76,7 @@
    "icon": "filter",
    "label": "Pick skills and tools",
    "sublabel": "once the brief is ready",
-   "detail": "For a bug, once there is a failing test and the cause. Skills: every listed one whose step and purpose fit. Connected tools, such as a database or an error tracker: one you named comes first, otherwise the one that fits the job. The builder and the reviewer are told which to use. QA gets no skills."
+   "detail": "Skills: every listed one whose step and purpose fit. Connected tools, such as a database or an error tracker: one you named comes first, otherwise the one that fits the job. The builder and the reviewer are told which to use. QA gets no skills."
   },
   {
    "id": "choices",
@@ -139,7 +139,7 @@
    "icon": "lock",
    "label": "Try to cause harm",
    "sublabel": "in a copy",
-   "detail": "Only when the brief lists what must never happen. Each line gets a test that tries to make it happen by every way in."
+   "detail": "Only when the brief lists what must never happen. Claude runs the tests for it and sees each one fail with the protection taken out."
   },
   {
    "id": "check",
@@ -202,7 +202,7 @@
    "icon": "flag",
    "label": "Test, then go live",
    "sublabel": "what is ready",
-   "detail": "The part that is right whatever you answer goes live, and an open part is kept out. The full set of tests runs once, after the last fix. Then Claude saves a version, switches over when nothing is running, and tries the main thing once. It asks you first when other people use it, when it cannot be undone, or when saved data changes shape."
+   "detail": "The part that is right whatever you answer goes live, and an open part is kept out. The full set of tests runs once, after the last fix. Then Claude saves a version with its history, switches over when nothing is running, and tries the main thing once. When something could go wrong for you or for others, it asks you first."
   },
   {
    "id": "small",

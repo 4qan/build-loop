@@ -130,7 +130,7 @@
       "icon": "eye",
       "label": "Full",
       "sublabel": "and a code review",
-      "detail": "A new flow from start to end, saved data that changes shape, or possible harm. Harm means it sends, spends, deletes, shows private data, changes who may do what, or lets something act by itself. It gets every step, more tests and a code review by workers who did not build it, and QA repeats what failed."
+      "detail": "A new flow, saved data that changes shape, or possible harm. It gets every step, more tests and a code review by workers who did not build it, and QA repeats what failed."
     },
     {
       "id": "first",
@@ -148,7 +148,7 @@
       "icon": "search",
       "label": "Reproduce it",
       "sublabel": "before any change",
-      "detail": "In a copy with practice data. The cause is found first, and a test that fails because of it is written."
+      "detail": "In a copy with practice data. The cause is found first, and a test that fails because of it is written. Then comes the brief, as for any change of this size, and the build."
     },
     {
       "id": "flow",
@@ -166,7 +166,7 @@
       "icon": "chart",
       "label": "Measure it now",
       "sublabel": "and again at the end",
-      "detail": "How it is today, in seconds, steps, clicks or a picture, and what better means. When only the look changes, the flow is left out."
+      "detail": "How it is today, in seconds, steps, clicks or a picture, and what better means."
     },
     {
       "id": "show",
@@ -301,14 +301,14 @@
       "id": "e12",
       "from": "measure",
       "to": "flow",
-      "label": "visible",
+      "label": "steps",
       "role": "branch"
     },
     {
       "id": "e13",
       "from": "measure",
       "to": "brief",
-      "label": "not visible",
+      "label": "neither",
       "role": "branch"
     },
     {
@@ -336,7 +336,7 @@
       "id": "e17",
       "from": "cause",
       "to": "build",
-      "label": "failing test",
+      "label": "with a brief",
       "role": "branch"
     },
     {
@@ -344,6 +344,13 @@
       "from": "kind",
       "to": "proto",
       "label": "to try out",
+      "role": "branch"
+    },
+    {
+      "id": "e20",
+      "from": "measure",
+      "to": "show",
+      "label": "look",
       "role": "branch"
     }
   ],
@@ -360,9 +367,8 @@
     },
     {
       "dot": "violet",
-      "title": "Two more questions while sorting",
+      "title": "One more question while sorting",
       "items": [
-        "Is it in use? Then it goes live in a fixed order",
         "Is it a bet? Then you look back at it later"
       ]
     }

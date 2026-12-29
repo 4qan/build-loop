@@ -1,5 +1,11 @@
 # Changes
 
+## 1.17, 2026-12-29: less to read, and one place for each rule
+- The rules for prototypes have their own file, which Claude reads only for a prototype. Every other request starts with less to read.
+- A second list of the project files is gone, and so is a question that never changed the result.
+- For a change that could do harm, the tests against that harm are now written once, by the builder and the test writer. Claude proves that each one works by taking the protection out, and looks for a way in that nobody tried.
+- The pictures show the order of the steps and leave the exact conditions to the text, so they no longer disagree. They now show the tests and the code review at the right moment, and the brief for a bug.
+
 ## 1.16, 2026-12-29: it asks before anything that could do harm
 - A change that could do harm now always asks you before it goes live, also when only you use the product. Before, something like "archive my newsletters by itself at night" could go live without a question.
 - The loop no longer rewrites its own rules while it works on your product. A correction from you goes into your product or your own instructions.

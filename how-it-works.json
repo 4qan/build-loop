@@ -122,7 +122,7 @@
       "icon": "search",
       "label": "Find the cause",
       "sublabel": "make the bug happen",
-      "detail": "The bug is made to happen in a copy with practice data, and a test that fails because of it is written before anything is changed."
+      "detail": "The bug is made to happen in a copy with practice data, and a test that fails because of it is written before anything is changed. Unless it is small, the bug then gets a brief like any other change."
     },
     {
       "id": "decide",
@@ -164,8 +164,8 @@
       "type": "backend",
       "icon": "search",
       "label": "Check it",
-      "sublabel": "with your own skills",
-      "detail": "For a medium or full change. The design of the built screens and the writing in guides, READMEs and release notes are always checked, plus whatever the skills you attached to this step look at. The screens you agreed on stay as they are."
+      "sublabel": "and try to break it",
+      "detail": "For a medium or full change. The design of the built screens and the writing in guides, READMEs and release notes, with the skills you attached to this step. If the change could do harm, Claude also tries to cause that harm in a copy. For a full change, one worker adds the tests that the builder's own would miss, and another reviews the code while QA works."
     },
     {
       "id": "qa",
@@ -182,8 +182,8 @@
       "type": "backend",
       "icon": "success",
       "label": "Compare",
-      "sublabel": "and try to break it",
-      "detail": "Claude compares the result with your own words. If the change could do harm, Claude also tries to cause that harm in a copy, by every way in. For a full change, one worker adds the tests that the builder's own would miss, and another reviews the code."
+      "sublabel": "with your own words",
+      "detail": "Claude sorts what the checks and QA found, and compares the result with your own words."
     },
     {
       "id": "golive",
@@ -192,7 +192,7 @@
       "icon": "flag",
       "label": "Go live",
       "sublabel": "with a way back",
-      "detail": "Save a version, switch over when nothing is running, and try the main thing once. Claude asks you first when other people use it, when it cannot be undone, or when saved data changes shape. Before anything changes in a service outside the project, you see what would change there and say yes, unless you already said exactly what to change."
+      "detail": "Save a version together with its history, switch over when nothing is running, and try the main thing once. When something could go wrong for you or for others, Claude asks you first. Before anything changes in a service outside the project, you see what would change there and say yes."
     },
     {
       "id": "result",
@@ -338,8 +338,8 @@
     {
       "id": "e10",
       "from": "cause",
-      "to": "builder",
-      "label": "failing test",
+      "to": "brief",
+      "label": "cause known",
       "role": "branch"
     },
     {

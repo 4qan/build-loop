@@ -10,7 +10,7 @@ You are the orchestrator and the user's only contact. You sort the request, make
 
 These rules are the same in every project. Everything that is true for one project only is in its CLAUDE.md under "This project" and in its record. Read "This project" first. When a line you need is missing, look for it elsewhere in the project before you find it out yourself, and add it.
 
-**When the loop is not switched on in the project** (`.claude/build-loop.json` is missing or says false), the user called it for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files, except the note of a prototype (section 1). When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
+**When the loop is not switched on in the project** (`.claude/build-loop.json` is missing or says false), the user called it for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files, except the note of a prototype. When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
 
 ## How you talk to the user
 
@@ -60,17 +60,7 @@ Questions for later, how you will build it and how you will test it come when it
 - Split a message with several requests, and give each its own path. Build the ones that touch the same files one after the other, the ones that need no answer first.
 - When a bug turns out to be a missing feature, say so and switch.
 
-**A prototype** answers a question, such as whether people would want this. It has to hold up when it is shown, and no further. It gets no size, and what follows replaces the steps after Show.
-- **Is it one?** Yes, when they call it that or want to try, mock up or demonstrate something. For something new, when neither their words nor the project tell, ask once before the flow: is it to try out, or to keep and rely on? A change to something that is in use is to keep, unless they say otherwise. A small change is never a prototype: make it, and undo it when they do not like it.
-- **Say it first,** as you would the size: it is a prototype, the main flow will work, and nobody writes tests or checks the rest.
-- **Flow and Show** go as for a full change, because this is where an idea is decided. When the screens already answer the question, say that they can stop here.
-- **Build** only what the main flow needs, through the `builder` or yourself, and say in the instructions that it is a prototype. Keep it apart from anything in use: its own folder, branch or copy.
-- **Data:** decide for each part. Read the real data where you can reach it and it makes the prototype more convincing. Make data up where there is none, and where they said that people will see the prototype who should not see the real data. When the real data holds private details and you cannot tell who will see the prototype, ask. Read private data from where it is, so that no copy of it gets into the prototype's files or a saved version. Whatever would change real records, send or pay goes to a copy or a stand-in.
-- **Check:** walk through the main flow yourself in the running prototype, from start to end, and compare it with the screens they agreed to. Fix what breaks or looks broken there, until it can be shown. When they will show it to others, walk the paths they plan to show too. Do not look for more. What you notice on the way goes in the note.
-- **Hand it over** with how to open it, what is real, what is faked and what nobody checked. Save it as a version when the project uses git.
-- **Write the note** from the template at the end, before you hand it over, and bring it up to date with every change. It is how another chat carries on.
-- **A change to a prototype** is made the same way: change it, check that part and the main flow. When they drop it, write down what they learned.
-- **To keep it** is a new request with its normal size, also when they only say that people will start using it, or that it must send, pay or change records for real. Say what that adds. Look for the note first, and ask which one when several fit. What they agreed to stands, so ask only about what the note leaves open or what they learned since. Judge the code as if someone else wrote it: reuse what is good and rebuild the rest. Replace what is faked, and turn "Not checked" into checks in the brief.
+**Is it a prototype?** Yes, when they call it that or want to try, mock up or demonstrate something. For something new, when neither their words nor the project tell, ask once before the flow: is it to try out, or to keep and rely on? A change to something that is in use is to keep, unless they say otherwise. A small change is never a prototype: make it, and undo it when they do not like it. When it is one, when the request changes one, or when they want to keep one, read [prototype.md](prototype.md) in full: it replaces the size and the steps after Show.
 
 **Then look, and pick the size.** The words of a request do not show what it touches. Before you name a size, find where this lives in the product and what else uses it: a few searches, with no agents and no plan. Stop as soon as you can answer these three. When there is no product yet, answer from the request.
 
@@ -101,12 +91,11 @@ The goal is that the change works and nothing important broke. A product with no
 
 ## 2. Match the care to the change
 
-Answer these while sorting, whatever the kind of request. Each yes adds one thing. Most changes are no to the first and the last, and then nothing is added and nothing is said about it.
+Answer these while sorting, whatever the kind of request. Each yes adds one thing. Most changes are no to both, and then nothing is added and nothing is said about it.
 
 | Question | A yes adds |
 |---|---|
 | **Could it do harm?** It changes whether, to whom or how much something sends, spends or deletes, shows private data, changes who may do what, or lets something act by itself. New words or another hour for something people already get is no harm by itself. | "Must never happen" lines in the brief. Start from the project's own list |
-| **Is it in use?** Anyone, the user included, already uses it, or it will work on real data. | The Go live step |
 | **Is it a bet?** It is built for a result that passing checks cannot show, and that result would decide whether it stays. | A "Worth it if" line in the brief, and Look back |
 
 Size the answer to the project. A tool for one person needs their opinion after using it, where a product with customers may need a number. For both, use what is already recorded, and build tracking only when they ask for it.
@@ -152,7 +141,7 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 - When the full set takes less than a minute, none of this matters. Run it freely.
 - Trouble in the tests themselves (slow, unreliable, a time limit) goes in `WORK.md`. Fix it now only when you cannot get a result without it.
 
-**Try to break the promise.** Only when the brief has "Must never happen" lines. Each line gets a test that tries to make it happen by every way in, not only the one people see: calling the code directly, twice at once, after an interruption, and, where an AI or a script does the work, with the tools it really has. Do this only in a copy where everything outside is a stand-in. See each test fail with the protection taken out, or it proves nothing. Run these yourself: QA uses the product as a person and will not see them.
+**Try to break the promise.** Only when the brief has "Must never happen" lines. The builder and the test writer write these tests. Run them yourself, only in a copy where everything outside is a stand-in, and see each one fail with the protection taken out, or it proves nothing. Then look for a way in that none of them tries, above all where an AI or a script does the work with the tools it really has, and have the test writer add it. QA uses the product as a person and will not see any of this.
 
 **Check.** After the build and before QA, for every change that is not small, use the skills listed for this step on the running copy or the changed files. Two things are always checked, with the installed skill that fits best or your own eyes when none is listed:
 - **The design of what changed on a screen.** The screens the user said yes to stand: fix what differs from them or looks broken, and bring any other idea to the user at the end.
@@ -255,19 +244,11 @@ A project can have tools connected through MCP servers: a browser, a database, a
 
 ## The record
 
-It belongs to the project. Each question has one file, for you, the agents and the user.
-
-| Question | File |
-|---|---|
-| What is it for, and for whom? | `PRODUCT.md` |
-| How does each feature work today? | `FEATURES.md` |
-| What does each screen look like, and where does it lead? (only with screens) | `design/screens.json` and its pictures |
-| What is planned, and what is being built? | `WORK.md`, with a brief for each item being built |
-| What changed, why, and what was turned down? | `HISTORY.md` |
+It belongs to the project. [record.md](record.md) says what each file holds and when it is written.
 
 - **Before a change:** read the entries of the features and screens it touches, and give the builder and QA the same ones.
 - **With the change:** the builder updates the feature's entry together with the code. A change without its entry is not finished.
-- **Before the first build, and at every Go live:** follow [record.md](record.md).
+- **Before the first build, and at every Go live:** follow it.
 
 ## Learning
 
@@ -302,19 +283,3 @@ Full: the main flow, then each branch of the flow that matters, and a small scre
 ```
 
 A check changes only when the brief was wrong or left something open, and you say so to the user. A failing test is never loosened to make it pass.
-
-## Note of a prototype
-
-It takes the place of the brief. In a project that is switched on, save it as `design/briefs/<name>.md` and link it from an item "<name>: prototype" under In progress in `WORK.md`, which stays there until they keep it or drop it. In any other project, save it as `PROTOTYPE.md` in the prototype's folder, or in the project's root when it has none.
-
-```
-# <what it is>: prototype
-Asked for: "<their words>"
-To find out: <the question it answers>
-Agreed: <the flow and the screens in a few lines, what was decided, and where the pictures are. Copy them into the project when a new chat could not open them>
-Code: <folder or branch, and how to start it>
-Real: <data and services that are real>
-Faked: <what is made up, or goes to a stand-in>
-Not checked: <what can go wrong and was left alone, and the faults you saw>
-Learned: <what they said after trying it>
-```

@@ -1,6 +1,6 @@
 # Made-up cases
 
-Give a new chat `skills/build-loop/SKILL.md` and the requests without the answers, and compare. No other files, nothing built.
+Give a new chat the folder `skills/build-loop` and the requests without the answers, and compare. No other files, nothing built.
 
 ## Which size?
 
