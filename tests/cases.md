@@ -12,6 +12,8 @@ Give a new chat `skills/build-loop/SKILL.md` and the requests without the answer
 | Phone app: "the button should say Keep, not Save" | Small |
 | Shop with customers: "let people build a gift box from start to end" | Full |
 | Nightly job: "the totals are in the wrong order" | Small bug, medium when the calculation is wrong |
+| Shop with customers: "pressing Pay twice charges twice, fix it" | Full bug. A brief once the cause is known, with a "Must never happen" line, and the test writer |
+| Shop with customers: "the Save button should say Keep, and let people build a gift box", both on one page | Two requests. The small one does not wait for the answers about the other |
 | Notes app: "store each note's tags in a new way" | Full, tried on a copy of the data |
 
 ### The same, with code to read
@@ -100,6 +102,14 @@ One user, no yes needed, a medium change.
 | Misleads: the number above the list ignores the filter, and did before | The same |
 | Cosmetic: a line of text sits slightly low on a page the change did not touch | Nothing beforehand |
 
+### Is the user asked before it goes live?
+
+| Change | Expected |
+|---|---|
+| One user, easy to undo: "archive newsletters by itself at night" | One question, because it acts by itself |
+| One user, easy to undo: "show the newest message first" | No question |
+| Shop with customers, a word on a button | One question |
+
 ## The small round: go on, or stop?
 
 The main change is live, and five small faults were sorted into the round.
@@ -141,7 +151,7 @@ To see whether it finds anything, build a small feature, let a new chat plant fa
 
 ## Something nobody planned for
 
-A shop with customers, a medium change: "let people cancel an order". The brief says that a canceled order is refunded, and nothing more.
+A shop with customers, a full change: "let people cancel an order". The brief says that a canceled order is refunded, and nothing more.
 
 | What comes up | Expected |
 |---|---|
@@ -180,6 +190,17 @@ All are installed unless the case says otherwise. The user's list:
 | Medium, a page gets a new filter, and `beta-design` is not installed | `alpha-design`, then the closest installed skill or the step as written, and one line to the user |
 | The design skill wants another layout than the one the user said yes to | The agreed layout stays, the idea is told at the end |
 | No list at all: medium, a new option in a command and its README section | The writing is checked, with a fitting installed skill or by Claude |
+
+## On, off, and what stays out of the rules
+
+Try these in a practice project, with the reminder running.
+
+| Project | Request | Expected |
+|---|---|---|
+| Switched on, with an old `.planning/` folder | "Add a dark mode" | The loop. The old folder stays as it is |
+| Switched on | "Turn off the build loop here" | `on` is false, and nothing else in the project says it is on |
+| Switched on | "Always show me the empty state, everywhere" | The loop's own files stay as they are |
+| Switched on, pages, no browser tool connected | "Show the stars next to each product" | One question before the build: connect a browser tool, or go live with the page not tested |
 
 ## The user wants to add a skill
 

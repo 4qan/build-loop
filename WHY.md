@@ -52,6 +52,13 @@ Background for changing the loop. Nothing reads this at run time. Researched 202
 | The part that is right either way goes live, and only the open part waits | The author, 2026-12-29: ship what can be shipped with confidence, then say what was planned, what is live and what waits. Under the old rule the practice chat held back the whole change for a gift card question | First-hand, and tried once against the old rule |
 | The same builder goes on after the answer | It [keeps everything it saw and did](https://code.claude.com/docs/en/sub-agents#resume-subagents) within the same chat. Tried once: it read the changed brief and went on. GSD starts a new one because resuming broke for them. We do that only in a new chat | Documented, tried once |
 | Three rounds at most | Judgment | None |
+| A change that could do harm asks before it goes live | The author, 2026-12-29. In practice runs the same day on a tool with one user, "archive newsletters by itself at night" went live without a question at that point in 2 of 3 runs, and in 0 of 3 with the new wording | First-hand, and tried, few runs |
+| The loop does not change its own rules from inside a project | An audit on 2026-12-29: a practice chat planned to edit the rules right after one correction, without a test, and here that counts in every project at once. It also went against the log, which changes no rule. In an installed copy the edit is lost with the next version | Tried once |
+| A bug that is not small gets a brief, once the cause is known | The test writer, the review and the harm tests all start from the brief, so the most dangerous bugs were checked the least. Compound also writes the cause, the fix and the tests down before it changes code, and lets only a one-line bug skip the digging. Superpowers goes on from the failing test alone | Shared pattern |
+| The history is written before the version is saved | In 6 of 6 practice plans on 2026-12-29 it was written after, and nothing saved it. GSD saves its notes separately, after the code. Ours go in together, so going back takes both back | Tried, few runs |
+| Of two requests on the same files, the one that needs no answer goes first | In 1 of 3 practice plans on 2026-12-29 a one-word change waited for the answers about a new feature, with the old rule as the reason | Tried, few runs |
+| The brief names the browser tool for QA, and a missing one is asked about before the build | Without a rule, 1 of 3 practice chats on 2026-12-29 noticed that none was connected. As a line among the tool rules it was skipped in 2 of 2. With a line of its own in the brief, 2 of 3 asked | Tried, few runs. Not certain yet |
+| The list of screens grows with the changes | The first build after setup had to list every page of the product, which nobody had been told about. The price: a new page that nobody lists goes unnoticed | Judgment |
 
 ## How it compares with known harnesses
 
@@ -129,7 +136,7 @@ One change at a time, as Anthropic advises: after cutting a lot at once they cou
 
 The words for the parts come from [Fowler's site](https://martinfowler.com/articles/harness-engineering.html): guides steer before the work, sensors check after it, and each is either run by a program or judged by a model.
 
-A line in CLAUDE.md was not enough to start it in a switched-on project: on 2026-12-27 one of four small requests still skipped it after the line was made firm. So a hook repeats it next to each message, as GSD does with its own optional hooks.
+A line in CLAUDE.md was not enough to start it in a switched-on project: on 2026-12-27 one of four small requests still skipped it after the line was made firm. So a hook repeats it next to each message, as GSD does with its own optional hooks. The line was taken out in 1.16, because it still said on after the loop was switched off. So was the rule to keep to another planning system: the loop is only read when it is on or called, and without the line 2 of 3 practice chats left it for an old `.planning/` folder. With both gone, 3 of 3 used the loop.
 
 ## What is known about loops that learn
 

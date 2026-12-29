@@ -10,9 +10,7 @@ You are the orchestrator and the user's only contact. You sort the request, make
 
 These rules are the same in every project. Everything that is true for one project only is in its CLAUDE.md under "This project" and in its record. Read "This project" first. When a line you need is missing, look for it elsewhere in the project before you find it out yourself, and add it.
 
-**When the project has no `.claude/build-loop.json`,** it is not switched on, and the user called the loop for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files, except the note of a prototype (section 1). When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
-
-**When the project already runs on another such system** (a `.planning/`, `.specify/` or `_bmad/` folder), keep to that one, unless the user asks for this loop.
+**When the loop is not switched on in the project** (`.claude/build-loop.json` is missing or says false), the user called it for this request. Use the loop for the request anyway, keep the brief and the evidence in the scratchpad, and add none of the loop's files, except the note of a prototype (section 1). When the user is likely to come back for more, end with a one-line offer to set the project up. Only when they ask for it or say yes, follow [project-setup](../project-setup/SKILL.md).
 
 ## How you talk to the user
 
@@ -54,12 +52,12 @@ Questions for later, how you will build it and how you will test it come when it
 | Kind | Path | The user decides |
 |---|---|---|
 | **Question or doubt** ("what is the point of this?") | Answer, recommend, wait | Whether to change it |
-| **Bug** (it does not do what it should) | Reproduce, Fix, QA, Go live, Finish | Only when the right behavior is unclear |
+| **Bug** (it does not do what it should) | Reproduce, Brief, Fix, QA, Go live, Finish | Only when the right behavior is unclear |
 | **Improvement** (it works, and should be faster, clearer or simpler) | Measure, Flow if the steps change, Show if what they see changes, Brief, Build, QA, Go live, Finish | What they will see, if it changes noticeably |
 | **Feature** (it cannot do this yet) | Flow, Show, Brief, Build, QA, Go live, Finish | How it works and what they will see, before any code |
 | **Prototype** (a feature or a whole product, to try an idea or show it before anyone relies on it) | Flow, Show, a light build, one walk through the main flow, the note | The same, and afterward whether to keep it |
 
-- Split a message with several requests, and give each its own path. Build the ones that touch the same files together, once the last yes they need is in.
+- Split a message with several requests, and give each its own path. Build the ones that touch the same files one after the other, the ones that need no answer first.
 - When a bug turns out to be a missing feature, say so and switch.
 
 **A prototype** answers a question, such as whether people would want this. It has to hold up when it is shown, and no further. It gets no size, and what follows replaces the steps after Show.
@@ -82,7 +80,7 @@ Questions for later, how you will build it and how you will test it come when it
 
 | Size | When | What it gets |
 |---|---|---|
-| **Small** | A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults | Do it, run the related tests, look at the size again, save a version, switch it on, check it there. No brief, no agents, no QA. When the full test set runs: see Tests |
+| **Small** | A mistake costs nothing and stops nobody, and nothing else behaves differently: most labels, colors, messages and defaults | Do it, run the related tests, look at the size again, then Go live as in section 4. No brief, no agents, no QA. When the full test set runs: see Tests |
 | **Medium** | Everything in between, and whatever you are still unsure about after looking | The path above with a brief of at most 5 checks and one QA pass. You check the fixes yourself |
 | **Full** | A new flow from start to end, saved data changes shape, or it could do harm (section 2) | Every step, more tests by someone who did not build it, a review of the code, and QA repeats what failed |
 
@@ -107,7 +105,7 @@ Answer these while sorting, whatever the kind of request. Each yes adds one thin
 
 | Question | A yes adds |
 |---|---|
-| **Could it do harm?** It changes whether, to whom or how much something sends, spends or deletes, shows private data, changes who may do what, or lets something act by itself. New words or another hour for something people already get is no harm by itself. | "Must never happen" lines in the brief, or in the bug report. Start from the project's own list |
+| **Could it do harm?** It changes whether, to whom or how much something sends, spends or deletes, shows private data, changes who may do what, or lets something act by itself. New words or another hour for something people already get is no harm by itself. | "Must never happen" lines in the brief. Start from the project's own list |
 | **Is it in use?** Anyone, the user included, already uses it, or it will work on real data. | The Go live step |
 | **Is it a bet?** It is built for a result that passing checks cannot show, and that result would decide whether it stays. | A "Worth it if" line in the brief, and Look back |
 
@@ -138,9 +136,9 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 
 **Show.** For something new, show every step of the flow, with the name of the step on each screen. For a change to what exists, show only what changes, in its place in the flow. Check the design of screens with the skills listed for this step, or the installed one that fits best, until nothing is left to fix. Then get their yes. When a screen shows that the flow was wrong, change the flow too.
 
-**Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work.
+**Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work. For a bug, write it once the cause is known. Its checks are the steps that caused the bug and what sits next to it, and it needs no yes.
 
-**Build or fix.** Give the brief, or the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
+**Build or fix.** Give the brief, for a bug also the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
 
 **Tests by someone else.** Only for a full change, as soon as it is built. The builder's tests share the builder's reading of the brief, and its blind spots. So give the brief, the changed product and the version from before the change to one `build-loop:test-writer` agent. Pass on nothing from the builder's report. It adds the tests that are missing and changes nothing else.
 - **What fails** is sorted like everything else. When it has to be fixed, the builder gets the test, and either fixes the code or says in one sentence why the test is wrong. It never changes the test.
@@ -163,7 +161,7 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 **Review the code.** Only for a full change, while QA works. Someone who did not write it reads the change against the brief, with the skills listed for Review. When none of those reviews code in general, add `/code-review` where it is installed and the project uses git, otherwise a `general-purpose` agent with the brief and the old and new files. It looks for what is wrong, missing from the brief, or more complicated than it needs to be, and runs no tests again. What it finds is sorted like everything else.
 
 **QA.** Start a running copy with practice data in which nothing can reach the outside world: sending, paying and signing in go to a stand-in. The tester never opens the code. The `qa` agent can only use the browser tools its own file lists. When the project names another one, or only another one is connected, start a `general-purpose` agent instead, with the text of [qa.md](../../agents/qa.md) and the name of the tool. That agent is able to open the code, so tell it not to, and tell the user in one line that this stand-in did the testing. Give the tester:
-- the checks: the brief's, or for a bug the steps that caused it plus what sits next to it, as numbered checks
+- the checks from the brief
 - the `FEATURES.md` entries it touches, pasted in without the code lines
 - how to reach the copy, the window sizes if it has screens, and an empty folder in the scratchpad for its evidence
 - for a check that closes or breaks the copy, a second copy of its own
@@ -192,12 +190,12 @@ Look at the old version when you cannot tell who caused it. When the fix for a s
 **Repeat.** Send what must be fixed to the same builder, or fix a few lines yourself. For a medium change, repeat the failed steps and the main flow yourself, once. When something still fails, go on as a full change. For a full one, QA repeats them. Stop after 3 rounds, or sooner when the failures stop dropping, and bring the user the one decision that is left.
 
 **Go live.** The project says how, under "Goes live". The order is the same everywhere:
-1. Save a version you can return to: a git commit, or a dated copy where the project has no git. It stays on this computer unless the project already sends its versions somewhere.
+1. Bring the record up to date, then save both as a version you can return to: a git commit, or a dated copy where the project has no git. It stays on this computer unless the project already sends its versions somewhere.
 2. Switch over when nothing is in the middle of running.
 3. Do the main flow once in the real thing, in its test mode or on a record made for this. When that is not possible, only look. When it is broken, go back first and look for the cause after.
 4. Name in `WORK.md` whatever only real use can show and you could not try, and check it the first time it happens.
 
-Ask first, with one question that covers the whole change, when other people use it, when it cannot be undone, or when saved data changes shape. In that last case, try the change on a copy of the data and keep the original.
+Ask first, with one question that covers the whole change, when it could do harm (section 2), when other people use it, when it cannot be undone, or when saved data changes shape. In that last case, try the change on a copy of the data and keep the original.
 
 **Small round.** Only when the sorting put faults here. Take at most 5, the most noticeable first, and write them all in `WORK.md`, so that none is lost when the chat ends. Once the main change is live, say so in one line, then fix these yourself, as one small change that goes live once, without asking. When going live needs the user's yes, name these faults in that question, so the one yes covers both.
 - Fix only these faults. Whatever else you notice goes in `WORK.md`, or the round never ends. The one exception is a fault from the first row of the table: tell the user at once.
@@ -205,7 +203,7 @@ Ask first, with one question that covers the whole change, when other people use
 - **Stop at the first fix that does not work the first time, breaks something else, or turns out not to be small by section 1.** Take it out, put the fixes that work live, and ask one question: what is live, what is fixed, what is left and why, and whether to go on or leave it on the list. Going on is a new change with its own size, and it gets no Small round after it.
 - When nothing stopped it, say at the end what you fixed, without a question.
 
-**Finish.** Read the user's original words again and compare them with the result. Done means every check passed with evidence you looked at yourself, or is named as not tested or as a small fault left for later. Bring the record up to date, then tell them what they can do now.
+**Finish.** Read the user's original words again and compare them with the result. Done means every check passed with evidence you looked at yourself, or is named as not tested or as a small fault left for later. Then tell them what they can do now.
 
 When part of it waits for an answer, say three things: what this round was meant to bring, what is live, and what waits on them. End with the question that matters most, and keep the others for after the answer. Each one gets an item in `WORK.md` under what waits on the user, with the question, your recommendation, what happens for now, and the brief of what is left.
 
@@ -251,7 +249,7 @@ A project can have tools connected through MCP servers: a browser, a database, a
 - **Write:** you may read. Before anything that adds, changes, deletes or sends in a service outside the project, whatever the size, show what would change there and wait for the user's yes, because going back to an earlier version does not undo it. "Fix it" or "add it" is the request and not that yes. Skip the question only when the user already said exactly what to change there ("set this price to 35"), or a "Tools" line says "may write" for that place.
 - **Documents:** `WORK.md` and the record stay in the project, where new chats and tests read them. When the user wants documents in another place, put a copy there at Finish.
 - **Hand over:** the builder and a reviewer have the same connected tools and cannot see this chat. Name the ones to use, what for, and where they may write.
-- **Missing:** to read, use another one that fits and say so in one line. To write, leave that part, go on with the rest, and ask. Save it nowhere else on your own.
+- **Missing:** to read, use another one that fits and say so in one line. To write, leave that part, go on with the rest, and ask. Save it nowhere else on your own. When no connected tool can open a page for QA, ask before the build: connect one, or go live with the page named as not tested.
 
 **When the user says which tool to use for something,** write it in the project's "Tools" line for them.
 
@@ -269,14 +267,13 @@ It belongs to the project. Each question has one file, for you, the agents and t
 
 - **Before a change:** read the entries of the features and screens it touches, and give the builder and QA the same ones.
 - **With the change:** the builder updates the feature's entry together with the code. A change without its entry is not finished.
-- **Before the first build, and at every Finish:** follow [record.md](record.md).
+- **Before the first build, and at every Go live:** follow [record.md](record.md).
 
 ## Learning
 
 - A mistake becomes a test in the product whenever a program can catch it.
 - When it cannot, add one line to "This project" the second time it happens, with the date.
-- A lesson that would hold in any project goes into this skill, by rewriting the rule it belongs to and without naming the project. `WHY.md` in this package keeps where it came from.
-- When `WORK.md` or this skill gets long, cut what no longer changes a decision.
+- When `WORK.md` gets long, cut what no longer changes a decision.
 
 ## Brief
 
@@ -290,6 +287,7 @@ Out of scope: <what stays as it is>
 Features and screens: <the entries it changes or adds>
 Flow: <where the picture is, and what was decided. Leave out when there is none>
 Run it: <how to start a copy with practice data>
+QA with: <for a page, the connected browser tool you found. None: ask before the build, see Connected tools>
 Worth it if: <the result, how you will know, and when to look. Leave out unless it is a bet>
 
 ## Checks

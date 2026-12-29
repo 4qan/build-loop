@@ -1,5 +1,16 @@
 # Changes
 
+## 1.16, 2026-12-29: it asks before anything that could do harm
+- A change that could do harm now always asks you before it goes live, also when only you use the product. Before, something like "archive my newsletters by itself at night" could go live without a question.
+- The loop no longer rewrites its own rules while it works on your product. A correction from you goes into your product or your own instructions.
+- In a project where the loop is on, words like "start the loop animation" no longer hide that it is on. An old planning folder from another system does not switch it off either.
+- Say "turn off the build loop here" and it is off. Projects that were set up before this version have a line in their CLAUDE.md that says the loop is "switched on here". Delete that line, or new chats read that it is still on.
+- A bug that is not small now gets a short brief once the cause is known. The testers work from it, and you do not have to approve it.
+- The history is written before a version is saved, so each version holds its own history, and going back takes both back.
+- When you ask for two things at once, the one that needs no answer from you no longer waits for the other.
+- The first change to a product with many pages no longer has to list every page. The list grows with the pages you change.
+- When nothing connected can open a page to test it, you hear that before the build.
+
 ## 1.15, 2026-12-29: questions that come up while building
 - You learn more once the building starts. When a case comes up that you never talked about, the loop first looks at what you agreed and at how your product does the same thing. If that does not answer it and you would notice the difference, it asks you.
 - It ships what is ready. The part that is right whatever you answer goes live, and only the open part waits. At the end you read what was planned, what is live and what waits on you.

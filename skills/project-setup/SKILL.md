@@ -8,7 +8,7 @@ description: Bring the build loop into a project: one contact, a shared record e
 
 The loop stays the same everywhere and lives in its package. The project gets only its own facts and its own record.
 
-When invoked:
+To switch it off, or on again after that, do only step 7. Otherwise, when invoked:
 1. Read the project's CLAUDE.md, its README and any planning or handoff files. Look at what is unfinished.
 2. Write `WORK.md` in the project root from the first template below, filled with what you found. Bring open items over from an old handoff file, and replace that file's text with one line that points to `WORK.md`. Delete nothing.
 3. Add the second template near the top of the project's CLAUDE.md, with the user's name. Create that file if it is missing. Keep a copy of the old one outside the project's own files if the project has no version control.
@@ -54,7 +54,6 @@ The first part is the same in every project. The second holds only what is true 
 - **In progress:** each item says what was asked for, where the brief and files are, which checks pass, the round, and the next step. A chat that has seen nothing else can carry on from it.
 - **Waiting on <name>:** each item has the question and your recommended answer.
 - Remove what is finished. A decision goes to the file that owns the topic, and stays here only when none does. Keep the file under about 100 lines.
-- Any change to software, however small, goes through the build loop, which is switched on here. It decides which steps to skip.
 
 ## This project
 
