@@ -90,6 +90,13 @@ Then bring one proposal, before any drawing, design question or code. One line f
 - **One that comes in while you work on another:** say in one line where it goes in the order. Look into it and ask its questions while the builder works, and build it when its turn comes. It never slips into the change that is being built: when it belongs there, propose that, and look at the size again.
 - With `WORK.md`, put the agreed order there, so that none is lost when the chat ends.
 
+**Another chat may be changing the same thing.** When there is a `WORK.md` and the change is not small, read "In progress" there again as soon as you know the size, because another chat may have added to it after yours began. Compare what the changes touch: the same screen, feature, file or saved data. An item that is this same request, from an earlier chat, is yours to carry on.
+- **No overlap:** say nothing about it.
+- **Overlap:** that is your first question, before any drawing or design question. Say what the other chat is changing and where the two meet. The options are to wait until that one is live, to do this one in that chat, or to go on now and bring the two together before going live. An item can also be left over from a chat that was closed: when it looks old, say so and ask whether it is still going.
+- **Then write your own item,** before the first drawing or question about the change itself: what was asked, the date, and the screens, features and saved data it touches. Correct it when that turns out to be more.
+
+The item warns and never blocks. A small change gets no item and no question.
+
 **Look at the size again once it is built,** before QA or going live, from what really changed. When it needs a bigger one, say so and do what that adds. It never goes down on the way.
 
 The goal is that the change works and nothing important broke. A product with no faults left anywhere is not the goal, and never a reason to hold a change back.
@@ -145,7 +152,7 @@ The flow is a plan. It stays with the brief, and once built, the feature's entry
 
 **Brief.** Write it from the template below. It is the scope that everything is judged against, so promise only what this change is about. A check on something that was already there turns every old fault into work. For a bug, write it once the cause is known. Its checks are the steps that caused the bug and what sits next to it, and it needs no yes.
 
-**Build or fix.** Give the brief, for a bug also the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Do it yourself when it is a few lines or too tangled to hand over.
+**Build or fix.** Give the brief, for a bug also the failing test and its cause, and the skills listed for Build, to one `build-loop:builder` agent, with its own copy of the product when anything else is being changed. Before the first edit in any copy, note the saved version it was made from, or keep a second, untouched copy where the project has no git: Go live compares with it. Do it yourself when it is a few lines or too tangled to hand over.
 
 **Tests by someone else.** Only for a full change, as soon as it is built. The builder's tests share the builder's reading of the brief, and its blind spots. So give the brief, the changed product and the version from before the change to one `build-loop:test-writer` agent. Pass on nothing from the builder's report. It adds the tests that are missing and changes nothing else.
 - **What fails** is sorted like everything else. When it has to be fixed, the builder gets the test, and either fixes the code or says in one sentence why the test is wrong. It never changes the test.
@@ -197,10 +204,11 @@ Look at the old version when you cannot tell who caused it. When the fix for a s
 **Repeat.** Send what must be fixed to the same builder, or fix a few lines yourself. For a medium change, repeat the failed steps and the main flow yourself, once. When something still fails, go on as a full change. For a full one, QA repeats them. Stop after 3 rounds, or sooner when the failures stop dropping, and bring the user the one decision that is left.
 
 **Go live.** The project says how, under "Goes live". The order is the same everywhere:
-1. Bring the record up to date, then save both as a version you can return to: a git commit, or a dated copy where the project has no git. It stays on this computer unless the project already sends its versions somewhere.
-2. Switch over when nothing is in the middle of running.
-3. Do the main flow once in the real thing, in its test mode or on a record made for this. When that is not possible, only look. When it is broken, go back first and look for the cause after.
-4. Name in `WORK.md` whatever only real use can show and you could not try, and check it the first time it happens.
+1. When you worked in a copy, see whether the live product changed since that copy was made, by another chat or by hand. Compare the files themselves, because another chat may not have saved a version yet. When something changed, bring it into your copy, never your older files over it, and test the two together: the full set, and the main flow of both. When they contradict each other, the user decides. Do this before the full set of tests, so that one run covers both, and look once more right before you switch over.
+2. Bring the record up to date, with the next number that is free, then save both as a version you can return to: a git commit, or a dated copy where the project has no git. It stays on this computer unless the project already sends its versions somewhere.
+3. Switch over when nothing is in the middle of running.
+4. Do the main flow once in the real thing, in its test mode or on a record made for this. When that is not possible, only look. When it is broken, go back first and look for the cause after.
+5. Name in `WORK.md` whatever only real use can show and you could not try, and check it the first time it happens.
 
 Ask first, with one question that covers the whole change, when it could do harm (section 2), when other people use it, when it cannot be undone, or when saved data changes shape. In that last case, try the change on a copy of the data and keep the original.
 

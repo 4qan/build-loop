@@ -59,6 +59,7 @@ claude plugin update build-loop@furqan-loop
 
 - **For one request,** mention it in your message, e.g. "use the build loop: add a dark mode".
 - **For several changes,** put them in one message. Claude sizes each one and proposes what to combine, what comes first and what can be built at the same time. You approve that or change it, and then it starts.
+- **In more than one chat,** go ahead. In a project that uses the loop for everything, Claude tells you when another chat is already changing the same thing. Before a change goes live, it checks whether something else went live in the meantime, so that one chat does not undo the other.
 - **For a whole project,** say "set up the build loop here". Every software change in that project then goes through it, until you say "turn off the build loop here".
 - **To try out an idea,** ask for a prototype, e.g. "use the build loop: prototype a gift box page". You still agree on the flow and the screens, but the build is much lighter and nothing gets sent, paid or changed for real.
 - **To add your own skills,** say something like "add my-react-skill to the build loop", and Claude adds it to the step where it fits.

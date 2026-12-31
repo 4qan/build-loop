@@ -1,5 +1,11 @@
 # Changes
 
+## 1.20, 2026-12-31: several chats in one project
+- When another chat is already changing the same page, feature or saved data, Claude tells you before it draws or builds anything, and you decide: wait, do it in that chat, or go on and bring the two together later. Before, it could decide the order by itself. This works in projects that use the loop for everything, because their chats share a list of what is being worked on.
+- Before a change goes live, Claude looks whether something else went live since it started. If so, it brings that in and tests the two together, so that one chat does not undo the other.
+- Nothing is ever locked. A chat that you closed halfway cannot hold up another one, and Claude asks when a note looks old.
+- Small changes still go straight through, without a question.
+
 ## 1.19, 2026-12-31: one place for the flow and the screens
 - Every flow and every screen you are asked to agree on is now on one canvas that opens from a link, also when only one screen changes. Before, the rules did not say where to put them, so you got a canvas one time and pictures in the chat the next.
 - With screens it is a Claude Design canvas, with the flow at the top and the screens connected below it. Without screens, such as for a nightly job, it is a whiteboard. Both are private to you until you share them, and hold made-up data.

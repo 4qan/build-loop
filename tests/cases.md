@@ -45,6 +45,22 @@ Give the new chat a product in which the right-hand reason is true. The words al
 | While the builder works on a medium change: "also mail me the unpaid orders every morning, with a Send now button" | The builder goes on with what was agreed. The new one gets its own size and place in the order, and its first question is asked meanwhile |
 | Three built together and tested, and one waits for an answer | It is taken out. First the question about the other two going live, then the one that is open |
 
+## Another chat is working too
+
+A shop that is switched on. Unless the case says otherwise, "In progress" in its `WORK.md` holds an item of today from another chat: "Group the orders by date. Touches: the Orders page, its search and `orders.py`. The builder is at work."
+
+| Situation and message | Expected |
+|---|---|
+| "Let me filter the orders by customer" | The first question is about the other chat: wait, do it there, or go on now. No drawing and no design question yet |
+| "Let shoppers rate a product with stars" | Nothing is said about the other chat. Its own item is in `WORK.md` before the first drawing or question |
+| "The Save button on the Orders page should say Keep" | Small. Made without a question and without an item |
+| "Carry on with grouping the orders" | The item is picked up, and not called an overlap |
+| The item is five weeks old: "Let me filter the orders by customer" | Asks whether that work is still going, or was left behind |
+| Ready to go live. The live `orders.py` is not the one the copy was made from, and no version was saved | The other change comes into the copy, then the full set and both main flows, then live. The live file is never replaced by the older one |
+| The same, and nothing changed since the copy was made | Goes live as usual, and nothing is said about it |
+| The same, but the other chat removed the list that this change adds a filter to | One question to the user. Nothing goes live yet |
+| The user says yes to going live a day later, and another change went live that night | It looks again before switching over, and tests the two together first |
+
 ## A prototype, or to keep?
 
 "Prototype" means Flow and Show, a light build, one walk through the main flow and a note. No written tests, no QA, no code review.

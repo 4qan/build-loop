@@ -11,7 +11,7 @@ for line in p.stdout.splitlines():
         m = json.loads(line)
     except ValueError:
         continue
-    c = (m.get("message") or {}).get("content")
+    c = m["message"].get("content") if isinstance(m.get("message"), dict) else None
     for x in c if m.get("type") == "assistant" and isinstance(c, list) else []:
         if x.get("type") == "tool_use":
             print("DID ", x["name"], json.dumps(x["input"])[:140])

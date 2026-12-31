@@ -51,7 +51,7 @@ The first part is the same in every project. The second holds only what is true 
 
 - `WORK.md` is the shared memory between chats. When <name> opens with something unrelated, do that first. When asked where things stand, answer from it and check anything that could have changed.
 - Update it in the same turn that something starts, stops, finishes or gets decided, so a chat can be closed at any point. Read it again right before editing, since another chat may have changed it, and touch only your own lines.
-- **In progress:** each item says what was asked for, where the brief and files are, which checks pass, the round, and the next step. A chat that has seen nothing else can carry on from it.
+- **In progress:** each item says what was asked for and when, which screens, features and saved data it touches, where the brief and files are, which checks pass, the round, and the next step. A chat that has seen nothing else can carry on from it.
 - **Waiting on <name>:** each item has the question and your recommended answer.
 - Remove what is finished. A decision goes to the file that owns the topic, and stays here only when none does. Keep the file under about 100 lines.
 
