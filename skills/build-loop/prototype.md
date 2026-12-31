@@ -20,7 +20,7 @@ It takes the place of the brief. In a project that is switched on, save it as `d
 # <what it is>: prototype
 Asked for: "<their words>"
 To find out: <the question it answers>
-Agreed: <the flow and the screens in a few lines, what was decided, and where the pictures are. Copy them into the project when a new chat could not open them>
+Agreed: <the flow and the screens in a few lines, what was decided, and the link to the canvas. When it is a file, copy it into the project>
 Code: <folder or branch, and how to start it>
 Real: <data and services that are real>
 Faked: <what is made up, or goes to a stand-in>

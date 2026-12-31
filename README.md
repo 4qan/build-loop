@@ -9,7 +9,7 @@ I'm a product manager, and I wanted to ask for a change the way I would ask a sm
 ![How a request moves through the loop](how-it-works.svg)
 
 1. **Claude sizes the request.** It looks at what the change would touch, and tells you how much care it will take and why. A new word on a button is a quick fix, while a change to payments goes through every step.
-2. **You agree on it before there is any code.** For a new feature you first see the flow and what can go wrong in it, and then the screens. Questions come one at a time with a recommendation, and you don't need to be technical to answer them.
+2. **You agree on it before there is any code.** For a new feature you first see the flow and what can go wrong in it, and then the screens, all on one canvas that opens from a link. Questions come one at a time with a recommendation, and you don't need to be technical to answer them.
 3. **One agent builds it and another one tests it.** The tester uses your product like a person would and never sees the code, because agents tend to go easy on their own work. Small changes skip this step.
 4. **It goes live with a way back.** Claude asks you first when the change could do harm, when other people use the product, when it can't be undone, or when saved data changes shape.
 5. **It writes down what changed.** In a project that uses the loop for everything, the notes cover how each feature works, what changed and why, and what comes next, so a new chat can pick up from there.

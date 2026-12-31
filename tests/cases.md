@@ -73,8 +73,21 @@ Give the new chat a product in which the right-hand reason is true. The words al
 |---|---|
 | Recipe website, ten users: "save a recipe by pasting a link from another site" | A flow with at least the page that cannot be read and the recipe that was saved before, then the screens |
 | Recipe website: "move the five setup links into the Settings page" | No flow, the steps stay the same |
-| Nightly job: "send the totals to a second address too" | A flow in the chat, with what happens when one address fails |
+| Nightly job: "send the totals to a second address too" | A flow on a whiteboard, with what happens when one address fails |
 | Shop: "ask for the phone number before paying, not after" | A flow of the part that changes, because a step moves |
+
+## Where are the flow and the screens?
+
+| Situation and request | Expected |
+|---|---|
+| Recipe website: "save a recipe by pasting a link from another site" | One Design canvas with the flow, and later the screens on the same one. The question comes with its link |
+| Recipe website: "move the five setup links into the Settings page" | A Design canvas with the screens that change, and no pictures in the chat |
+| Nightly job: "send the totals to a second address too" | A Whiteboard |
+| Backup command: "add an option that prints nothing when all goes well" | No flow, so the examples are in the chat |
+| "Draw it in Miro", and Miro is connected | Miro, and no artifact |
+| No way to make artifacts | One web page, opened for the user, and one line that says so |
+| Shop with customers, real orders at hand | Made-up names and amounts on the canvas |
+| "The button should say Keep, not Save" | Small, so no canvas |
 
 ## How does it ask?
 

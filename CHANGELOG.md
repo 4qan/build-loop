@@ -1,5 +1,11 @@
 # Changes
 
+## 1.19, 2026-12-31: one place for the flow and the screens
+- Every flow and every screen you are asked to agree on is now on one canvas that opens from a link, also when only one screen changes. Before, the rules did not say where to put them, so you got a canvas one time and pictures in the chat the next.
+- With screens it is a Claude Design canvas, with the flow at the top and the screens connected below it. Without screens, such as for a nightly job, it is a whiteboard. Both are private to you until you share them, and hold made-up data.
+- Want it in Miro or Figma? Say so, and it goes there when that tool is connected.
+- When Claude cannot make artifacts where you use it, you get one web page with the same content.
+
 ## 1.18, 2026-12-31: several requests, one proposal
 - When you ask for several things in one message, Claude now looks at all of them first and brings you one proposal: how big each one is, what goes together, what comes first and what can be built at the same time, with the reasons. You approve it, change it or ask about it, and then it starts. Before, Claude decided the order by itself and went straight to questions about the first one.
 - Changes to the same page can be drawn, built and tested together, so you judge them in one look. Requests that share nothing can be built at the same time.

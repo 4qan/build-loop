@@ -34,7 +34,7 @@ The whole message has this shape and nothing after it:
 
 ```
 <the size, what you think they want, and your one objection if there is one: a few short sentences>
-<the drawing, when there is one. What you decided for them is marked in it and not listed again>
+<the link to the canvas, when something is on it. What you decided for them is marked there and not listed again>
 <the decision, in their words, as one question>
 - <what they get> (Recommended): <why it suits them>. <what it costs or rules out>. <easy or hard to change later>
 - <what they get>: <the same three things>
@@ -119,6 +119,13 @@ Size the answer to the project. A tool for one person needs their opinion after 
 | **Commands** (script, command line) | What they type and what comes back, failures included | A `general-purpose` agent that runs it | The same examples, in its `FEATURES.md` entry |
 | **Nothing directly** (background job, service, library) | What goes in, what comes out or changes, and what they notice when it fails | A `general-purpose` agent that feeds it input and looks at the result | The same examples, in its `FEATURES.md` entry |
 
+**The canvas** is where they see every flow and every screen, also for one changed screen. It is an artifact, private to them, that opens from a link. Each request has one, and you change it in place, so the link stays the same.
+- **With screens:** a Design canvas. The flow is at the top, and the screens join it below, connected in the order of the flow.
+- **Without screens:** a Whiteboard with the flow and the examples from the table. Examples without a flow are text and stay in the chat.
+- It needs no yes before you make it, because only they can open it. It does leave this computer, so fill it with made-up names, amounts and messages.
+- **Another place,** when they or the "Tools" line name one, such as Miro or Figma. Then the rules for connected tools count.
+- **When you cannot make artifacts here,** make one web page with the same content, save it next to the brief, open it for them, and say so in one line. Pictures in the chat never take its place.
+
 ## 4. The steps
 
 **Reproduce.** Make the bug happen in a copy with practice data, and find the cause before changing anything. Write the test that fails because of it. When practice data does not show it, use a separate copy of the real data. If it still cannot be reproduced, say what you tried and ask for the one detail that is missing.
@@ -128,7 +135,7 @@ Size the answer to the project. A tool for one person needs their opinion after 
 **Flow.** For something new, and for a change that adds, removes or moves a step or a decision. Leave it out when only the look or the place of things changes. Work out how it goes before you design anything:
 - Follow it as the person would, from everything that starts it to every way it ends. At each step ask what happens when there is nothing there yet, something fails, it is interrupted halfway, it is slow, two things happen at once, or they go back or do it twice. Keep only what can really happen here, and see how the product already handles the same thing.
 - Settle what the product or common sense answers. What is left is open.
-- Draw it as a picture with branches: the steps, each decision with what leads down each side, and the endings. Mark what you decided for them and what is open. Put it on the canvas where the screens will go, or in the chat when there are no screens or no project yet.
+- Draw it as a picture with branches: the steps, each decision with what leads down each side, and the endings. Mark what you decided for them and what is open. Put it on the canvas (section 3), also when there is no project yet.
 - Then ask about what is open, starting with what changes the most. They see the drawing before the first question, so they know where it belongs.
 - For a full change, get their yes on the flow before you start on the screens. For a medium one, go on when no question is open, and show both together.
 
@@ -277,7 +284,8 @@ Asked for: "<their words>"
 Goal: <what the person can do afterward, and why it matters to them>
 Out of scope: <what stays as it is>
 Features and screens: <the entries it changes or adds>
-Flow: <where the picture is, and what was decided. Leave out when there is none>
+Canvas: <the link. Leave out when there is none>
+Flow: <what was decided. Leave out when there is none>
 Run it: <how to start a copy with practice data>
 QA with: <for a page, the connected browser tool you found. None: ask before the build, see Connected tools>
 Worth it if: <the result, how you will know, and when to look. Leave out unless it is a bet>

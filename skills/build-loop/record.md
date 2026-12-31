@@ -1,6 +1,6 @@
 # The record
 
-It belongs to the project, and exists for you and the agents: what to read before a change, what to test, and what happened before. The three `design/screens` lines and everything about pictures and the canvas are only for a product with screens. Without them, a feature's examples stand in its `FEATURES.md` entry, and a test runs them.
+It belongs to the project, and exists for you and the agents: what to read before a change, what to test, and what happened before. The three `design/screens` lines and everything about pictures and the map are only for a product with screens. Without them, a feature's examples stand in its `FEATURES.md` entry, and a test runs them.
 
 | File | Holds | Written |
 |---|---|---|
@@ -20,7 +20,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 - **Read only the entries you need.** Do not load the whole file into every chat.
 - **The script is also a test.** It opens every screen on the list in a running copy and fails when one cannot be reached, does not say what it must, or lacks a button the list names. The builder creates the list and the script with the first build that changes a screen. Only the screens a build touches go on the list, so it fills up as the product changes.
 - **Drawings are for what is not built yet.** Once built, pictures replace them.
-- **The canvas for the user is generated** from the same list, pictures and history: one map per flow plus the versions with before and after. Never draw it by hand. Bring it up to date when a version is finished, and send only the maps that changed.
+- **The map of the product is generated** from the same list, pictures and history: one sheet per flow plus the versions with before and after. It is an artifact of its own, apart from the canvas of a request. Never draw it by hand. Bring it up to date when a version is finished, and send only the sheets that changed.
 - **One number per version:** the entry in `HISTORY.md` and the version saved at Go live carry the same one.
 - **Versions:** x.0 for a redesign or a new area, 1.x for a new feature or a changed screen. A fix that changes no screen gets a line in the current entry, with its size.
 
