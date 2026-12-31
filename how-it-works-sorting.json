@@ -67,7 +67,7 @@
       "icon": "person",
       "label": "You ask",
       "sublabel": "in your own words",
-      "detail": "A message with several requests is split, and each one gets its own path."
+      "detail": "For several requests at once, Claude sizes each one and proposes what to combine and in which order. You approve that or change it."
     },
     {
       "id": "answer",

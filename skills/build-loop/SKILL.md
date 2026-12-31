@@ -57,7 +57,7 @@ Questions for later, how you will build it and how you will test it come when it
 | **Feature** (it cannot do this yet) | Flow, Show, Brief, Build, QA, Go live, Finish | How it works and what they will see, before any code |
 | **Prototype** (a feature or a whole product, to try an idea or show it before anyone relies on it) | Flow, Show, a light build, one walk through the main flow, the note | The same, and afterward whether to keep it |
 
-- Split a message with several requests, and give each its own path. Build the ones that touch the same files one after the other, the ones that need no answer first.
+- Split a message with several requests. Each has its own kind, size and path, and how you do them together is the user's to approve: see Several requests below.
 - When a bug turns out to be a missing feature, say so and switch.
 
 **Is it a prototype?** Yes, when they call it that or want to try, mock up or demonstrate something. For something new, when neither their words nor the project tell, ask once before the flow: is it to try out, or to keep and rely on? A change to something that is in use is to keep, unless they say otherwise. A small change is never a prototype: make it, and undo it when they do not like it. When it is one, when the request changes one, or when they want to keep one, read [prototype.md](prototype.md) in full: it replaces the size and the steps after Show.
@@ -78,6 +78,17 @@ Questions for later, how you will build it and how you will test it come when it
 - Doubt makes a change medium and never full. The exception is harm: look until you know whether it could do any.
 
 **Say it before you start,** in the first line the user reads: the size, the reason in a few words, what happens, and what is left out. For example: "Small change, only the text of one button: I make it, test it and switch it on. Nobody else tests it." Or: "Medium change, because the invoices use the same number: ..." They can ask for another size. Say it again in one line when you are done, or a small change looks as if the loop was skipped.
+
+**Several requests.** Look at all of them and size each one before you propose anything, and ask nothing about a single one yet. Find out which change the same place, which needs another one first, and which wait for an answer. From that, pick for each:
+- **Together,** when they change the same place and the user would judge them in one look. They share the drawings, the builder and the tester. Size the group as one change, never below its largest part. Each keeps its own checks, and the limit of 5 counts for each.
+- **One after the other,** when they touch the same files, or one needs the other. First what another one needs, then the small ones and those without open questions.
+- **At the same time,** only when they share no files, no saved data and no running copy, and each is big enough to gain from it. Each builder gets its own copy. Bring them back one by one, and run the tests on the result.
+
+Then bring one proposal, before any drawing, design question or code. One line for each request: what they will get, its size, and with what or after what it is done and why. The one question is whether to do it this way. The options are your proposal and the one or two other ways that make sense here, each with what it changes for them: how soon they get something, how much they look at in one go, what waits for what. They can move, split, combine or drop any of it. A yes covers the order and what goes together, and nothing about how a request will work: those questions come after, when it is its turn.
+- **All of them small:** no question. Say the list in the first line and do them.
+- **Each goes live when it is ready.** When one gets stuck, take it out where that is possible, also when they were built together. Bring the others live first, with their own question when they need one, and only then ask about the stuck one.
+- **One that comes in while you work on another:** say in one line where it goes in the order. Look into it and ask its questions while the builder works, and build it when its turn comes. It never slips into the change that is being built: when it belongs there, propose that, and look at the size again.
+- With `WORK.md`, put the agreed order there, so that none is lost when the chat ends.
 
 **Look at the size again once it is built,** before QA or going live, from what really changed. When it needs a bigger one, say so and do what that adds. It never goes down on the way.
 

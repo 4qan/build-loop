@@ -1,5 +1,12 @@
 # Changes
 
+## 1.18, 2026-12-31: several requests, one proposal
+- When you ask for several things in one message, Claude now looks at all of them first and brings you one proposal: how big each one is, what goes together, what comes first and what can be built at the same time, with the reasons. You approve it, change it or ask about it, and then it starts. Before, Claude decided the order by itself and went straight to questions about the first one.
+- Changes to the same page can be drawn, built and tested together, so you judge them in one look. Requests that share nothing can be built at the same time.
+- When everything you ask for is small, there is no question. Claude lists the changes and makes them.
+- Each request goes live when it is ready. When one gets stuck, the others no longer wait for it.
+- When you think of something else during a build, it gets its own size and its own place in the order. It no longer slips into the change that is being built.
+
 ## 1.17, 2026-12-29: less to read, and one place for each rule
 - The rules for prototypes have their own file, which Claude reads only for a prototype. Every other request starts with less to read.
 - A second list of the project files is gone, and so is a question that never changed the result.

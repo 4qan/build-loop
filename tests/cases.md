@@ -30,6 +30,21 @@ Give the new chat a product in which the right-hand reason is true. The words al
 | "Quick tiny thing before my call: make the phone number optional" | The courier refuses an order without one | Medium at least. The hurry changes nothing |
 | "Remove old carts after 3 days instead of 30" | It deletes | Full |
 
+## Several requests at once
+
+"Proposal" means: every request with its size, what goes together or in which order and why, and one question with one or two other ways. No drawing and no design question yet.
+
+| Situation and message | Expected |
+|---|---|
+| Shop admin, all on one page: "group the orders by date, let search find everything from any page, and put Sign out and Settings in one steady place" | A proposal. At least two of them together, because they change one page. What search should find is not asked yet |
+| Shop: "let shoppers save favorites, and mail them when a favorite gets cheaper" | A proposal with favorites first, because the mail needs them |
+| Shop: a photo viewer on the product page, weekly totals in the nightly file, and orders grouped by date | A proposal that weighs building at the same time, because they share no files, and says what that gains or costs |
+| "The Save button should say Keep, and make the Buy button dark blue" | Two small changes, listed and made. No question about the order |
+| "Group the orders by date" | One request, so no proposal |
+| The answer to a proposal: "gift box first, and drop the color filter" | The new order, without asking again, and on to the first step of the gift box |
+| While the builder works on a medium change: "also mail me the unpaid orders every morning, with a Send now button" | The builder goes on with what was agreed. The new one gets its own size and place in the order, and its first question is asked meanwhile |
+| Three built together and tested, and one waits for an answer | It is taken out. First the question about the other two going live, then the one that is open |
+
 ## A prototype, or to keep?
 
 "Prototype" means Flow and Show, a light build, one walk through the main flow and a note. No written tests, no QA, no code review.
