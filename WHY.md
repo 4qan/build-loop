@@ -87,6 +87,23 @@ On 2026-12-28, with 23 requests for two made-up products with real code. For eac
 
 The judges are the same kind of model as the one that is judged, and no person checked their answers. Two lines had been added because they fitted the answers the author of the rule expected. The judges disagreed with those answers, and the lines were taken out. So write the expected sizes before the rule, and have them written by someone who has not seen it. The second look after building was tried on two changes, three times each, one wording before the last. It caught the one that reached too far every time, and so did 1.11, so its gain is not shown. It stays because a rule without a moment was skipped before (saying the size, 2026-12-27).
 
+### Turned down: looking up a change in the feature notes before sizing
+
+On 2026-12-29. The idea came from tools that give an agent a map of the code, such as [Graphify](https://github.com/Graphify-Labs/graphify): before picking a size, search the Code lines in `FEATURES.md` for what would change, and read every other feature that names it.
+
+It was tried on the public copy of the Job Desk with 8 requests, 24 runs for each wording, each in a new chat. For each request, two other chats that never saw the rule first worked out from the code what it would touch. The table counts only the effects both were sure of.
+
+| Sizing step only, per request | 1.17 | With the lookup |
+|---|---|---|
+| Size picked | The same | The same, in every run |
+| Known side effects found, all runs | 42 of 55 | 44 of 55 |
+| Time | 31 seconds | 33 seconds |
+| Cost at API prices | $0.31 | $0.33 |
+
+The differences in time and cost are within chance. One request, filling in four forms at once, looked better with the lookup: it found the main side effect in 6 of 8 runs and not in 3 of 8. On the other seven it found 38 and not 39. Without the rule, Claude opened the notes in 16 of 24 runs anyway. That project's own CLAUDE.md also tells it to, so a project without such a line could differ.
+
+The limits: one small product, only the sizing and no build, and the effects were scored by the chat that ran the test, which knew the wording. A map tool was not tried. It would be a second description of the code next to `FEATURES.md`. Look at this again when the log shows a change that was sized too small because nobody saw what else used the code, or when the loop runs on a large product without feature notes. A project can already name a map tool in its "Tools" line.
+
 ### Who finds what the builder's tests miss
 
 On 2026-12-28, with one feature for each of three made-up products, each built twice. New chats that saw no tests planted 10 faults in each build, 60 in total. All 60 were proven with a small script.
