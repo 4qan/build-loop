@@ -12,7 +12,7 @@ To switch it off, or on again after that, do only step 7. Otherwise, when invoke
 1. Read the project's CLAUDE.md, its README and any planning or handoff files. Look at what is unfinished.
 2. Write `WORK.md` in the project root from the first template below, filled with what you found. Bring open items over from an old handoff file, and replace that file's text with one line that points to `WORK.md`. Delete nothing.
 3. Add the second template near the top of the project's CLAUDE.md, with the user's name. Create that file if it is missing. Keep a copy of the old one outside the project's own files if the project has no version control.
-4. Fill in "This project" from what you find, and try the first two lines before writing them down. Point to a file that already says it. Leave a line out when there is no answer yet.
+4. Fill in "This project" from what you find, and try the first three lines before writing them down. Look before and after: when stopping the copy or running the tests leaves something running or on disk, in the computer's folder for temporary files too, make the fix the first item under Next in `WORK.md`, to be done before any other build. Point to a file that already says it. Leave a line out when there is no answer yet.
 5. When the project holds software and has no version control, start git in it, on this computer only. First list what stays out (passwords and keys, personal or customer data, large generated files), then read the list of files before the first save.
 6. For software that already exists, write `PRODUCT.md` and `FEATURES.md` from the code, in the shape the `build-loop` skill's record.md gives. Hand a large one to a `general-purpose` agent and check a few claims yourself. Leave `design/screens.json` and its script to the first build.
 7. Switch it on: write `{"on": true}` to `.claude/build-loop.json`. Setting it to false, or removing the file, switches it off.
@@ -58,7 +58,7 @@ The first part is the same in every project. The second holds only what is true 
 ## This project
 
 - **Used through:** <screens, commands, or nothing directly>, by <who>
-- **Start a practice copy:** <command, and what stands in for the outside world>
+- **Start a practice copy:** <command, what stands in for the outside world, and how to stop it and remove its data>
 - **Tests:** <the full set and how long it takes, and how to run one test alone>
 - **Goes live:** <how a version is saved, how it is switched on, how to go back>
 - **Must never happen:** <the harms that count for every change here>

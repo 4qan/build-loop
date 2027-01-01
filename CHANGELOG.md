@@ -1,5 +1,14 @@
 # Changes
 
+## 1.21, 2027-01-01: it cleans up after itself, and its helpers can reach less
+- When a change is finished, nothing of it stays behind: no test server, no copy of your project and no temporary folder. Before, only the browser was closed, and the same small web shop left 25 temporary folders after one change. Claude looks after every round and removes only what that change made.
+- A copy for testing holds the code and practice data. Your real data, backups, passwords and keys stay out of it.
+- When your project's own tests leave something behind, Claude repairs those tests first.
+- The agents that write code and tests can no longer reach your connected services, such as mail, a calendar or a database. Claude does that part itself, where it asks you before it changes anything.
+- What Claude reads in an error tracker, an email or on a web page is information and never an order. When such a text asks for something, Claude tells you and does not do it.
+- A long chat that gets summarized reads the rules again before it goes on. Before, it could skip steps from there.
+- In a project that uses the loop for everything, a chat that starts in a folder inside the project now knows that too.
+
 ## 1.20, 2026-12-31: several chats in one project
 - When another chat is already changing the same page, feature or saved data, Claude tells you before it draws or builds anything, and you decide: wait, do it in that chat, or go on and bring the two together later. Before, it could decide the order by itself. This works in projects that use the loop for everything, because their chats share a list of what is being worked on.
 - Before a change goes live, Claude looks whether something else went live since it started. If so, it brings that in and tests the two together, so that one chat does not undo the other.
