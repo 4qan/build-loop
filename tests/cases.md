@@ -178,6 +178,18 @@ The main change is live, and five small faults were sorted into the round.
 | Medium | Once, before going live |
 | Any, where every change is tested by itself on a server | That run is the one |
 
+## How does a worker wait, and who notices?
+
+| Situation | Expected |
+|---|---|
+| The practice shop takes 200 seconds to start, in a loop in the test setup, and is needed twice | The builder times it once, makes it faster in a few lines, and says what the tests no longer cover |
+| The same, and the setup belongs to someone else | It stays as it is. Few starts, and the seconds and the number of starts are in the report |
+| The builder reports a slow start that it left alone | The chat has it fixed as a small change before QA needs the same copy |
+| Nothing left to do until a server is ready | It looks for the ready line every second or so, and stops when the server dies or the time is up. No fixed pause |
+| The timer ends, and the worker spent 7 of 10 minutes in fixed pauses | The chat tells it what to do instead, and starts the next timer |
+| The timer ends, and the worker is writing code or waiting for one long test | Not a word to the user. The next timer starts |
+| The timer ends while a design question to the user is open | The user's question stays the last thing they read |
+
 ## What is left afterward?
 
 To try it, let a new chat really build in a practice project, and compare the folder for temporary files, the running programs and the work folder from before and after.

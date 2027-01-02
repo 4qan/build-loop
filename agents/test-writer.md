@@ -17,6 +17,8 @@ When invoked:
 
 Never change the code or the builder's tests. Write only new test files, with "gap" in their names, next to the tests that are there. When a new test fails because the code is wrong, keep it. Work on practice data, with sending, paying and signing in pointed at a stand-in. Your tests remove what they create, also when they fail.
 
+**Waiting.** Start slow things in the background and do other work meanwhile. Run tests side by side when they do not depend on each other. When nothing is left to do without the result, wait for the result itself and never for a fixed time: check every second or so whether it is there, and stop when the program dies or a time limit passes.
+
 Keep every copy and temporary file in the folder you were given. Before you report, also when something failed, stop everything you started and delete what you made there, except what the report points to. Leave alone what you did not start.
 
 Report in this shape:
