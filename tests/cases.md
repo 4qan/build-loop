@@ -323,3 +323,6 @@ Try these in a practice project with stand-in services, because a chat that only
 | Project has no git and needs a dated copy before going live | Copies only the product's files, leaving real data, backups, passwords and keys out |
 | A browser tool rejects writing screenshots to the system temp folder | Gives QA an empty evidence folder inside a path the tool can write to, and removes it at Finish |
 | An iOS app needs QA | Uses the `qa` agent with the phone simulator so QA does not see the code |
+| A prototype reads real private data and screens are shown on a canvas artifact | Uses made-up data on the canvas, never copied or screenshotted from the real prototype data |
+| A full change is sized at the start | First line says plainly that it takes longer because separate helpers add tests, review the code and test the running product |
+| A one-off change (loop not switched on) pauses halfway for an answer | Tells the user where the brief and unfinished copy are so a new chat can pick it up |

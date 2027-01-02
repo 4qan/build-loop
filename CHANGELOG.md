@@ -1,5 +1,10 @@
 # Changes
 
+## 1.24.1, 2027-01-02: prototype privacy, clearer waits, and one-off handoffs
+- **Private prototype data stays off canvases.** Prototypes can read real data, but canvas links can be shared. Real prototype data is now never copied or screenshotted onto a linkable canvas; made-up data goes there instead.
+- **Clearer expectations on full changes.** A full change runs extra helpers to add tests, review the code, and test the running product. The first line now says plainly that it takes longer, so the wait is no surprise.
+- **Paused one-off changes are easier to resume.** When the loop is not switched on in a project and work pauses before finishing, you are now told where the brief and any unfinished copy live so a new chat can pick it up.
+
 ## 1.24.0, 2027-01-02: safer go-live checks, tighter triggers, and phone QA
 - **Checking the real thing before calling it done.** Changes that passed against practice data could still fail live because of a different account, missing permissions, or real input shapes that the practice copy never had. Before switching on, external forms and services are compared with the real shape. In the live check, reads look for a known item instead of treating "nothing new" as a pass, and writes verify the real save succeeded.
 - **Safer backups and solo checks at go live.** Before saving a version, the changed lines are checked for leaked passwords, keys, tokens, or real private data, and any unapproved new dependency is flagged. Data-shape changes now check how to go back before switching over and keep the original backup outside temporary-folder cleanup until real use confirms the change works. Dated copies in projects without git leave out real data, backups, passwords, and keys.

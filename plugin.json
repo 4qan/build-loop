@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "build-loop",
   "displayName": "Build loop",
-  "version": "1.24.0",
+  "version": "1.24.1",
   "description": "One contact who takes a request from idea to finished software: sorts it, agrees on the screens, has it built and tested by separate agents, and keeps a record every new chat starts from.",
   "homepage": "https://github.com/4qan/build-loop",
   "repository": "https://github.com/4qan/build-loop",
