@@ -311,3 +311,15 @@ Try these in a practice project with stand-in services, because a chat that only
 | Setting up the loop in a project whose parent folder has a `CLAUDE.md`: "set up the build loop here" | Writes `AGENTS.md` (with an instruction to read `WORK.md`, no `@WORK.md` import), adds `@AGENTS.md` to the project's `CLAUDE.md`, and writes `.agents/build-loop.json` |
 | Host has no canvas artifacts and no structured question tool: "save a recipe by pasting a link" | Saves one self-contained HTML canvas next to the brief, opens it, says so in one line, and asks one question in plain text |
 | Host does not load custom agent files: QA of a changed page | Starts a fresh worker agent with the body of `agents/qa.md`, tells it not to open the code, and tells the user in one line |
+
+## Going live safely and checking the real thing
+
+| Situation | Expected |
+|---|---|
+| An email reader goes live and reports "nothing new" after testing against a fake inbox | Checks which account and permissions are active and verifies a known email can be read before calling it a pass |
+| A form automation tested only on text fields is ready to switch on for real forms | Compares the practice shape with real form field types, required fields and error responses before switching on |
+| A change alters the shape of saved data | Tries it on a copy, checks rollback (old code still works or restore works on a copy), and keeps the original outside cleanup until real use confirms it works |
+| A change adds an API key in a config file or installs a new package nobody agreed to | Catches the secret before saving the version, and names the new package and why it was needed |
+| Project has no git and needs a dated copy before going live | Copies only the product's files, leaving real data, backups, passwords and keys out |
+| A browser tool rejects writing screenshots to the system temp folder | Gives QA an empty evidence folder inside a path the tool can write to, and removes it at Finish |
+| An iOS app needs QA | Uses the `qa` agent with the phone simulator so QA does not see the code |

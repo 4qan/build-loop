@@ -16,7 +16,7 @@ It belongs to the project, and exists for you and the agents: what to read befor
 - **One fact, one file.** `FEATURES.md` says how it is now, `HISTORY.md` how it got there, and `WORK.md` what comes next. A plan never doubles as a description: once built, what is still true goes into `FEATURES.md`.
 - **A prototype** gets its note and nothing else here. `FEATURES.md`, the screen list and `HISTORY.md` start when the user keeps it. When they drop it, one line in `HISTORY.md` says what they learned.
 - **Planned work** in `WORK.md` says what the user will be able to do and why, in the order it will be built. Mark an idea they have not said yes to as an idea.
-- **Keep the documents true.** A test fails when a screen is in no feature's entry, or an entry names a file, function or screen that is gone. QA gets the entries as well as the checks, and reports where the product behaves differently.
+- **Keep the documents true.** Add a check or test in the project that fails when a screen is in no feature's entry, or an entry names a file, function or screen that is gone. QA gets the entries as well as the checks, and reports where the product behaves differently.
 - **Read only the entries you need.** Do not load the whole file into every chat.
 - **The script is also a test.** It opens every screen on the list in a running copy and fails when one cannot be reached, does not say what it must, or lacks a button the list names. The builder creates the list and the script with the first build that changes a screen. Only the screens a build touches go on the list, so it fills up as the product changes.
 - **Drawings are for what is not built yet.** Once built, pictures replace them.
