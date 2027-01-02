@@ -1,10 +1,9 @@
 # Changes
 
 ## 1.22, 2027-01-02: less time lost to waiting
-- When a test copy of your product is slow to start, the builder now finds out why and makes it faster if that takes a few lines. It tells you what the tests no longer cover because of that. Otherwise it reports the slow start, and Claude fixes it before the next step that needs it. Before, the builder carried on, and in one real build it started a copy that took about 3 minutes 10 times.
-- The builder and the test writer go on as soon as a result is there, and do other work in the meantime. In that same build, 52 of 78 minutes went into fixed pauses.
-- While a build runs, Claude looks every 10 minutes at where the time goes, and corrects the builder when it is being wasted. You hear about it only when something needs you, and you can keep sending messages.
-- This is tried on a small made-up shop and not yet on a real change. The look every 10 minutes was tried with a shorter timer, and not yet while someone keeps sending messages.
+- **Slow test copies.** When a test copy of your product was slow to start, the builder put up with it every time. Now it makes the start faster when that is a small fix, and tells you what the tests no longer cover because of it. Otherwise Claude has it fixed before the next step that needs it.
+- **Waiting too long.** The builder could keep waiting after a test had already finished. Now it goes on as soon as the result is there, and does other work in the meantime.
+- **Nobody noticed.** A build could lose a lot of time before anyone saw it. Now Claude looks every 10 minutes at where the time goes and corrects the builder when it is being wasted. You can keep sending messages, and you hear about it only when something needs you.
 
 ## 1.21, 2027-01-01: it cleans up after itself, and its helpers can reach less
 - When a change is finished, nothing of it stays behind: no test server, no copy of your project and no temporary folder. Before, only the browser was closed, and the same small web shop left 25 temporary folders after one change. Claude looks after every round and removes only what that change made.

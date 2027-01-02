@@ -20,7 +20,7 @@ When there is a `WORK.md`, it is the shared memory between chats. Update it in t
 
 ## Releasing
 
-1. Raise the version in `.claude-plugin/plugin.json` and add an entry at the top of `CHANGELOG.md`: what changed for the person using it, and why.
+1. Raise the version in `.claude-plugin/plugin.json` and add an entry at the top of `CHANGELOG.md`: for the person using it, what the problem was and what happens now. Figures and stories from one project or from our own trials belong in `WHY.md`.
 2. Look for private details in everything that would go public: the changed lines, the pictures, the commit messages and the release text. That means names of people, clients and their projects, email addresses, paths on this computer, passwords and keys. Read it yourself as well as searching for it. Take out what you find before the commit, because someone can keep a copy of what was public once.
 3. Commit and tag it with the same number, such as `1.6`.
 4. Ask before publishing, and say what the check found. Then push the commit and the tag, and make a GitHub release from that entry.
