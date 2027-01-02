@@ -1,15 +1,17 @@
 #!/bin/sh
 # Runs on every message, and with "summarized" after a long chat was summarized. Says something only when the user asks for the loop or its skills in words, or the project is switched on
-# with .claude/build-loop.json: {"on": true}. It never blocks.
+# with .agents/build-loop.json (or .claude/build-loop.json): {"on": true}. It never blocks.
 said=$(cat)
-here="$(cd "$(dirname "$0")/.." && pwd)/skills"
+here="$(CDPATH= cd "$(dirname "$0")/.." && pwd)/skills"
 asks() { printf '%s' "$said" | grep -qiE "$1"; }
 
 # The switch is in the project's main folder, and a chat can start in a folder below it. The nearest one counts.
 on() {
   d=${CLAUDE_PROJECT_DIR:-$PWD}
   while :; do
-    [ -f "$d/.claude/build-loop.json" ] && { grep -qE '"on"[[:space:]]*:[[:space:]]*true' "$d/.claude/build-loop.json"; return; }
+    for f in "$d/.agents/build-loop.json" "$d/.claude/build-loop.json"; do
+      [ -f "$f" ] && { grep -qE '"on"[[:space:]]*:[[:space:]]*true' "$f"; return; }
+    done
     if [ -e "$d/.git" ] || [ "$d" = "$HOME" ] || [ "$d" = "$(dirname "$d")" ]; then return 1; fi
     d=$(dirname "$d")
   done

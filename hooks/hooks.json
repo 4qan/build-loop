@@ -1,5 +1,5 @@
 {
-  "description": "Points Claude to the loop when the user asks for it, when it is switched on for the project, or when a summary removed its rules from the chat. Silent everywhere else.",
+  "description": "Points the agent to the loop when the user asks for it, when it is switched on for the project, or when a summary removed its rules from the chat. Silent everywhere else.",
   "hooks": {
     "UserPromptSubmit": [
       { "hooks": [ { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/called.sh\"", "timeout": 5 } ] }

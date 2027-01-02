@@ -1,5 +1,10 @@
 # Changes
 
+## 1.23, 2027-01-02: works beyond Claude Code
+- **Portable skills and packaging.** Before, the loop only shipped as a Claude Code plugin and named Claude-specific tools, models and paths in its rules. Now it also includes a root `plugin.json` (Agent Plugins) and shared skill instructions designed for other coding agents. Claude Code is the verified integration; other agents have not been tested end to end. Automatic reminder hooks stay in Claude Code for now; in other agents you start the skill directly.
+- **Shared project instructions.** Setting up a new project now writes `AGENTS.md` (with an explicit instruction to read `WORK.md`) and `.agents/build-loop.json`, and adds `@AGENTS.md` to `CLAUDE.md` (and `GEMINI.md` where present) when needed so Claude Code always loads it. Existing projects using `CLAUDE.md`, `.claude/build-loop.json` and `~/.claude/build-loop-skills.md` keep working with no changes.
+- **Claude Code guardrails stay intact.** Claude Code still enforces the builder, test-writer and QA tool limits, uses its built-in canvas artifacts when available, and checks long-running workers with `worker.py`. Other agents fall back cleanly to a local HTML canvas, plain-text questions and fresh worker agents.
+
 ## 1.22, 2027-01-02: less time lost to waiting
 - **Slow test copies.** When a test copy of your product was slow to start, the builder put up with it every time. Now it makes the start faster when that is a small fix, and tells you what the tests no longer cover because of it. Otherwise Claude has it fixed before the next step that needs it.
 - **Waiting too long.** The builder could keep waiting after a test had already finished. Now it goes on as soon as the result is there, and does other work in the meantime.

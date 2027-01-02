@@ -6,14 +6,18 @@ from datetime import datetime, timedelta, timezone
 def when(s): return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 now, minutes = datetime.now(timezone.utc), float(sys.argv[2]) if len(sys.argv) > 2 else 10
-since, open_, rows = now - timedelta(minutes=minutes), {}, []
+since, open_, rows, seen = now - timedelta(minutes=minutes), {}, [], False
 for line in open(sys.argv[1], errors="replace"):
     try: d = json.loads(line)
     except ValueError: continue
     c = d["message"].get("content") if isinstance(d.get("message"), dict) and "timestamp" in d else None
+    if isinstance(c, list): seen = True
     for x in c if isinstance(c, list) else []:
         if x.get("type") == "tool_use": open_[x["id"]] = (when(d["timestamp"]), x["name"], x["input"])
         if x.get("type") == "tool_result" and x.get("tool_use_id") in open_: rows.append((*open_.pop(x["tool_use_id"]), when(d["timestamp"])))
+if not seen:
+    print("No recognized worker tool events in this file; skipping.")
+    sys.exit(0)
 rows += [(*o, None) for o in open_.values()]
 paused = []
 for start, name, given, end in sorted(rows, key=lambda r: r[0]):
