@@ -6,7 +6,7 @@
 - **Nobody noticed.** A build could lose a lot of time before anyone saw it. Now Claude looks every 10 minutes at where the time goes and corrects the builder when it is being wasted. You can keep sending messages, and you hear about it only when something needs you.
 
 ## 1.21, 2027-01-01: it cleans up after itself, and its helpers can reach less
-- When a change is finished, nothing of it stays behind: no test server, no copy of your project and no temporary folder. Before, only the browser was closed, and the same small web shop left 25 temporary folders after one change. Claude looks after every round and removes only what that change made.
+- When a change is finished, nothing of it stays behind: no test server, no copy of your project and no temporary folder. Before, only the browser was closed, and the rest piled up on your computer. Claude looks after every round and removes only what that change made.
 - A copy for testing holds the code and practice data. Your real data, backups, passwords and keys stay out of it.
 - When your project's own tests leave something behind, Claude repairs those tests first.
 - The agents that write code and tests can no longer reach your connected services, such as mail, a calendar or a database. Claude does that part itself, where it asks you before it changes anything.
@@ -114,12 +114,12 @@
 
 ## 1.5, 2026-12-27: it tells you the size first
 - The first line says how big the change is and what is left out. A small change had looked as if the loop was skipped.
-- A small change that only you use, and that is easy to undo, goes live before the full test run. That run had taken 6.5 of its 8 minutes.
+- A small change that only you use, and that is easy to undo, goes live before the full test run. Before, you waited for that run, which could take far longer than the change itself.
 - Every full change gets a code review by someone who did not write it. Before, only risky ones did.
 - Every rule is compared with the leading harnesses in `WHY.md`.
 
 ## 1.4, 2026-12-27: small changes stay small
-- Three sizes: small, medium and full. A menu change had gone through every step and taken 78 minutes.
+- Three sizes: small, medium and full. Before, even a simple change went through every step.
 - Faults are sorted by whether they matter and who caused them.
 - Only related tests run while building, and the full set runs once.
 
@@ -130,7 +130,7 @@
 - One install serves every project. It starts when you call it, or in a project where you switched it on.
 
 ## 1.1, 2026-12-27: general rules
-- The rules were separated from the first project, so they fit products with and without screens.
+- The rules were written around one product. Now they fit any product, with or without screens.
 
 ## 1.0, 2026-12-27
 - One contact, a builder and a separate QA.
